@@ -1,10 +1,13 @@
-{{- $pctx := . }}
-{{- if .IsHome }}{{ $pctx = site }}{{ end }}
 {{- $pages := slice }}
-{{- if or $.IsHome $.IsSection }}
-{{- $pages = $pctx.RegularPages }}
+{{- if .IsHome }}
+  {{- $articles := where site.RegularPages "Type" "in" site.Params.mainSections }}
+  {{- $notes := where site.RegularPages "Section" (site.Params.notesSection | default "notes") }}
+  {{- $pages = union $articles $notes }}
+  {{- $pages = $pages.ByDate.Reverse }}
+{{- else if .IsSection }}
+  {{- $pages = .RegularPages }}
 {{- else }}
-{{- $pages = $pctx.Pages }}
+  {{- $pages = .Pages }}
 {{- end }}
 {{- $limit := site.Config.Services.RSS.Limit }}
 {{- if ge $limit 1 }}
