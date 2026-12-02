@@ -1471,9 +1471,9 @@
       "slug": "no-skin-in-the-game"
     },
     "content/ai/agent_reconciliation_loop.md": {
-      "contentHash": "7cf1d050b130c0f27882fb505b841a4b6429d2230f89f3a8ee42e762dadf72ce",
+      "contentHash": "f60989001ba1845afd989a075473d274eca21312a779bda97c55c54f66c4b532",
       "atUri": "at://did:plc:fgtm2c26vfcj74rfmeggbyqj/site.standard.document/3n3psqr2sjo2d",
-      "lastPublished": "2026-12-02T22:29:34.857Z",
+      "lastPublished": "2026-12-02T22:34:58.631Z",
       "slug": "agent-reconciliation-loop"
     }
   },
