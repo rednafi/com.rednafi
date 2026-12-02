@@ -85,7 +85,7 @@ func TestRobotsNoIndex(t *testing.T) {
 	pages := []string{
 		"/archive/", "/maxims/",
 		"/blogroll/",
-		"/python/", "/go/", "/misc/", "/zephyr/", "/shards/",
+		"/ai/", "/python/", "/go/", "/misc/", "/zephyr/", "/shards/",
 		"/page/2/",
 		"/tags/", "/tags/go/",
 		"/feed/2025/",

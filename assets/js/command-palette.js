@@ -68,6 +68,7 @@
     var section = normalizedURL(value).split("/").filter(Boolean)[0] || "Page"
     return (
       {
+        ai: "AI",
         go: "Go",
         javascript: "JavaScript",
         misc: "Misc",

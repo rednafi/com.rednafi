@@ -196,6 +196,7 @@ func TestCommandPaletteIndexCoverage(t *testing.T) {
 		{query: "Chesterton's fence", selector: `[href="/maxims/"]`},
 		{query: "goroutine", selector: `[href^="/go/"]`},
 		{query: "decorator", selector: `[href^="/python/"]`},
+		{query: "reconciliation", selector: `[href^="/ai/"]`},
 	}
 
 	for _, tc := range cases {
