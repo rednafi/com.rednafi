@@ -13,7 +13,7 @@ discussions: []
 mermaid: false
 type_label: ""
 atprotoPath: /ai/agent-reconciliation-loop/
-atUri: ""
+atUri: "at://did:plc:fgtm2c26vfcj74rfmeggbyqj/site.standard.document/3n3psqr2sjo2d"
 ---
 
 Over the past year, I've written a handful of agents. Some of them handle production traffic

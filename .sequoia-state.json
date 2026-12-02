@@ -1351,9 +1351,9 @@
       "slug": "dataclasses"
     },
     "content/misc/standard_site.md": {
-      "contentHash": "a3b4831e6fca2174c0172bbc898cd988ada300f186b929fda8977038156cd631",
+      "contentHash": "d52b063631bd3a8f8a124df77686492b1ab968ad05732b92d4351d5440f94b05",
       "atUri": "at://did:plc:fgtm2c26vfcj74rfmeggbyqj/site.standard.document/3mnpdinpxqp2r",
-      "lastPublished": "2026-11-09T05:50:53.550Z",
+      "lastPublished": "2026-12-02T22:29:36.859Z",
       "slug": "standard-site"
     },
     "content/misc/chezmoi.md": {
@@ -1453,22 +1453,28 @@
       "slug": "go-untyped-composite-literals"
     },
     "content/ai/pi_harness.md": {
-      "contentHash": "490e0d3513baf828ba739fd103cb2758f813f4b4f4d8737141bae2027fd660b2",
+      "contentHash": "ac84bf861f323b05529a282009a0126b9be863159ff644a53a61c6f947ff583a",
       "atUri": "at://did:plc:fgtm2c26vfcj74rfmeggbyqj/site.standard.document/3mustaxyvn62c",
-      "lastPublished": "2026-11-09T05:50:47.435Z",
+      "lastPublished": "2026-12-02T22:29:35.728Z",
       "slug": "pi-harness"
     },
     "content/ai/carry_the_pager.md": {
-      "contentHash": "1005099dcdd462d9916cdefeb57bdc69e4b0266629656263c4ce8a3e21337091",
+      "contentHash": "50791637408ba106896a020e3965fd13f3ef9579718fb3ddc833d95e7e824efa",
       "atUri": "at://did:plc:fgtm2c26vfcj74rfmeggbyqj/site.standard.document/3mnl6iapia32u",
-      "lastPublished": "2026-11-09T05:50:54.004Z",
+      "lastPublished": "2026-12-02T22:29:37.293Z",
       "slug": "carry-the-pager"
     },
     "content/ai/no_skin_in_the_game.md": {
-      "contentHash": "96e6c2bc2cbdc24316a711cacc810846613ad69b808a8f3d99a669b4a691e436",
+      "contentHash": "23aa9d390f74e0aa792962505812788f28f136f3422bfcc84ef699d033e94cb5",
       "atUri": "at://did:plc:fgtm2c26vfcj74rfmeggbyqj/site.standard.document/3mvupfboad52g",
-      "lastPublished": "2026-11-09T05:50:46.945Z",
+      "lastPublished": "2026-12-02T22:29:35.324Z",
       "slug": "no-skin-in-the-game"
+    },
+    "content/ai/agent_reconciliation_loop.md": {
+      "contentHash": "7cf1d050b130c0f27882fb505b841a4b6429d2230f89f3a8ee42e762dadf72ce",
+      "atUri": "at://did:plc:fgtm2c26vfcj74rfmeggbyqj/site.standard.document/3n3psqr2sjo2d",
+      "lastPublished": "2026-12-02T22:29:34.857Z",
+      "slug": "agent-reconciliation-loop"
     }
   },
   "publication": {
