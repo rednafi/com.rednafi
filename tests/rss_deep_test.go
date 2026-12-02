@@ -309,7 +309,7 @@ func TestRSSFeedDoesNotIncludeArchive(t *testing.T) {
 // TestAllSectionRSSFeeds verifies every content section has a valid RSS feed.
 func TestAllSectionRSSFeeds(t *testing.T) {
 	t.Parallel()
-	sections := []string{"python", "go", "misc", "zephyr", "javascript", "typescript", "system"}
+	sections := []string{"python", "go", "misc", "zephyr", "javascript", "typescript", "system", "ai"}
 	for _, section := range sections {
 		t.Run(section, func(t *testing.T) {
 			resp := httpGetResp(t, baseURL+"/"+section+"/index.xml")

@@ -10,11 +10,12 @@ tags:
     - AI
     - LLMs
     - Culture
-aliases: []
+aliases:
+    - /zephyr/carry-the-pager/
 discussions: []
 mermaid: false
 type_label: ""
-atprotoPath: /zephyr/carry-the-pager/
+atprotoPath: /ai/carry-the-pager/
 atUri: "at://did:plc:fgtm2c26vfcj74rfmeggbyqj/site.standard.document/3mnl6iapia32u"
 ---
 
@@ -211,7 +212,7 @@ Oh look, the good ol' [Goodhart's law] is laughing at us again!
     https://www.youtube.com/watch?v=u3GjIXP9N0s
 
 [image_1]:
-    https://blob.rednafi.com/zephyr/carry-the-pager/image-01-287c03215d4c.jpg
+    https://blob.rednafi.com/ai/carry-the-pager/image-01-287c03215d4c.jpg
 
 [programming as theory building]:
     https://pages.cs.wisc.edu/~remzi/Naur.pdf

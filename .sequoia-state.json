@@ -1,11 +1,5 @@
 {
   "posts": {
-    "content/zephyr/carry_the_pager.md": {
-      "contentHash": "1005099dcdd462d9916cdefeb57bdc69e4b0266629656263c4ce8a3e21337091",
-      "atUri": "at://did:plc:fgtm2c26vfcj74rfmeggbyqj/site.standard.document/3mnl6iapia32u",
-      "lastPublished": "2026-11-09T05:50:54.004Z",
-      "slug": "carry-the-pager"
-    },
     "content/go/testscript_cli.md": {
       "contentHash": "ad8b662fd3a525247d2a672e0fdc7c9d4abba2b8939d7e60eeec0713924d5ba7",
       "atUri": "at://did:plc:fgtm2c26vfcj74rfmeggbyqj/site.standard.document/3mnl6iapyv72e",
@@ -1440,18 +1434,6 @@
       "lastPublished": "2026-11-09T05:50:47.949Z",
       "slug": "pg-isolation-ref"
     },
-    "content/misc/pi_harness.md": {
-      "contentHash": "490e0d3513baf828ba739fd103cb2758f813f4b4f4d8737141bae2027fd660b2",
-      "atUri": "at://did:plc:fgtm2c26vfcj74rfmeggbyqj/site.standard.document/3mustaxyvn62c",
-      "lastPublished": "2026-11-09T05:50:47.435Z",
-      "slug": "pi-harness"
-    },
-    "content/zephyr/no_skin_in_the_game.md": {
-      "contentHash": "96e6c2bc2cbdc24316a711cacc810846613ad69b808a8f3d99a669b4a691e436",
-      "atUri": "at://did:plc:fgtm2c26vfcj74rfmeggbyqj/site.standard.document/3mvupfboad52g",
-      "lastPublished": "2026-11-09T05:50:46.945Z",
-      "slug": "no-skin-in-the-game"
-    },
     "content/go/patch_field_mask.md": {
       "contentHash": "031438c8e04acae2b953d38a114817cd22f5111f3889b9a5cb68e90a1dc00efb",
       "atUri": "at://did:plc:fgtm2c26vfcj74rfmeggbyqj/site.standard.document/3mxplcfemlb2q",
@@ -1469,6 +1451,24 @@
       "atUri": "at://did:plc:fgtm2c26vfcj74rfmeggbyqj/site.standard.document/3n2hbb2vv362p",
       "lastPublished": "2026-11-23T07:05:27.891Z",
       "slug": "go-untyped-composite-literals"
+    },
+    "content/ai/pi_harness.md": {
+      "contentHash": "490e0d3513baf828ba739fd103cb2758f813f4b4f4d8737141bae2027fd660b2",
+      "atUri": "at://did:plc:fgtm2c26vfcj74rfmeggbyqj/site.standard.document/3mustaxyvn62c",
+      "lastPublished": "2026-11-09T05:50:47.435Z",
+      "slug": "pi-harness"
+    },
+    "content/ai/carry_the_pager.md": {
+      "contentHash": "1005099dcdd462d9916cdefeb57bdc69e4b0266629656263c4ce8a3e21337091",
+      "atUri": "at://did:plc:fgtm2c26vfcj74rfmeggbyqj/site.standard.document/3mnl6iapia32u",
+      "lastPublished": "2026-11-09T05:50:54.004Z",
+      "slug": "carry-the-pager"
+    },
+    "content/ai/no_skin_in_the_game.md": {
+      "contentHash": "96e6c2bc2cbdc24316a711cacc810846613ad69b808a8f3d99a669b4a691e436",
+      "atUri": "at://did:plc:fgtm2c26vfcj74rfmeggbyqj/site.standard.document/3mvupfboad52g",
+      "lastPublished": "2026-11-09T05:50:46.945Z",
+      "slug": "no-skin-in-the-game"
     }
   },
   "publication": {

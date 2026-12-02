@@ -8,11 +8,12 @@ description: >-
 tags:
     - LLM
     - CLI
-aliases: []
+aliases:
+    - /misc/pi-harness/
 discussions: []
 mermaid: false
 type_label: ""
-atprotoPath: /misc/pi-harness/
+atprotoPath: /ai/pi-harness/
 atUri: "at://did:plc:fgtm2c26vfcj74rfmeggbyqj/site.standard.document/3mustaxyvn62c"
 ---
 
@@ -184,6 +185,6 @@ flicker while I'm working. Maybe that's because it's a frikkin TUI and [not a ga
 
 <!-- pi running in ghostty -->
 [image_1]:
-    https://blob.rednafi.com/misc/pi-harness/cover-62823da84914.png
+    https://blob.rednafi.com/ai/pi-harness/cover-62823da84914.png
 
 <!-- prettier-ignore-end -->

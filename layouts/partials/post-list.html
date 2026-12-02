@@ -9,7 +9,7 @@
   {{- $cat := .Section }}
   {{- if eq .Section $notes }}{{ $cat = "shards" }}{{ end }}
   {{- with .Params.type_label }}{{ $cat = . }}{{ end }}
-  {{- $label := replace (replace (humanize $cat) "Javascript" "JavaScript") "Typescript" "TypeScript" }}
+  {{- $label := replace (replace (replace (humanize $cat) "Javascript" "JavaScript") "Typescript" "TypeScript") "Ai" "AI" }}
   <article class="post" role="listitem">
     <div class="post-meta-line">
       <time class="date" datetime="{{ .Date.Format "2006-01-02" }}">{{ .Date.Format site.Params.DateFormat }}</time>

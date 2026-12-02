@@ -191,7 +191,7 @@
 {{- /* BreadcrumbList JSON-LD */ -}}
 {{- if and $isArticlePage .Section }}
 {{- /* humanized section label ("Go", "JavaScript") — this is the crumb Google shows */}}
-{{- $sectionLabel := replace (replace (humanize .Section) "Javascript" "JavaScript") "Typescript" "TypeScript" }}
+{{- $sectionLabel := replace (replace (replace (humanize .Section) "Javascript" "JavaScript") "Typescript" "TypeScript") "Ai" "AI" }}
 {{- $items := slice (dict "@type" "ListItem" "position" 1 "name" "Home" "item" site.BaseURL) (dict "@type" "ListItem" "position" 2 "name" $sectionLabel "item" (printf "%s/" .Section | absURL)) (dict "@type" "ListItem" "position" 3 "name" .Title) }}
 {{- $bc := dict "@context" "https://schema.org" "@type" "BreadcrumbList" "itemListElement" $items }}
 {{ printf `<script type="application/ld+json">%s</script>` ($bc | jsonify) | safeHTML }}

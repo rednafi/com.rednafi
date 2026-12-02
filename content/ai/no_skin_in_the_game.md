@@ -8,11 +8,12 @@ description: >-
 tags:
     - Essay
     - AI
-aliases: []
+aliases:
+    - /zephyr/no-skin-in-the-game/
 discussions: []
 mermaid: false
 type_label: ""
-atprotoPath: /zephyr/no-skin-in-the-game/
+atprotoPath: /ai/no-skin-in-the-game/
 atUri: "at://did:plc:fgtm2c26vfcj74rfmeggbyqj/site.standard.document/3mvupfboad52g"
 ---
 
@@ -107,7 +108,7 @@ This makes me wonder: why do we listen to people who have no skin in the game?
     https://en.wikipedia.org/wiki/Skin_in_the_Game_(book)
 
 [image_1]:
-    https://blob.rednafi.com/zephyr/no-skin-in-the-game/megaphone-b0b0c559cf0b.jpg
+    https://blob.rednafi.com/ai/no-skin-in-the-game/megaphone-b0b0c559cf0b.jpg
 
 <!-- image_1: Photo by Franck V on Unsplash: https://unsplash.com/photos/tiNCpHudGrw -->
 

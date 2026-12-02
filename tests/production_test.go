@@ -71,7 +71,7 @@ func TestAllContentSectionsReturn200(t *testing.T) {
 	sections := []string{
 		"/python/", "/go/", "/misc/",
 		"/javascript/", "/typescript/",
-		"/system/", "/zephyr/", "/shards/",
+		"/system/", "/zephyr/", "/shards/", "/ai/",
 	}
 
 	for _, section := range sections {

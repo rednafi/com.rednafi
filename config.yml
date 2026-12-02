@@ -87,6 +87,7 @@ params:
   DateFormat: "January 2, 2006"
 
   mainSections:
+    - ai
     - javascript
     - misc
     - zephyr

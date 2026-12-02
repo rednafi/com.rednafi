@@ -39,10 +39,10 @@ sequenceDiagram
     participant S as rednafi.com
     participant P as PDS
 
-    R->>S: GET /zephyr/carry-the-pager/
+    R->>S: GET /ai/carry-the-pager/
     S-->>R: HTML + a site.standard.document link tag
     R->>P: resolve that document record
-    P-->>R: site = publication URI, path = /zephyr/carry-the-pager/
+    P-->>R: site = publication URI, path = /ai/carry-the-pager/
     R->>S: GET /.well-known/site.standard.publication
     S-->>R: the same publication URI
     Note over R: URIs match, so it's provably rednafi.com's
@@ -127,7 +127,7 @@ a live, clickable one right here instead of a screenshot:
 <!-- prettier-ignore-start -->
 
 {{< bskycard
-    url="https://rednafi.com/zephyr/carry-the-pager/"
+    url="https://rednafi.com/ai/carry-the-pager/"
     title="If you won't carry the pager, maybe don't push to mainline"
     description="Drive-by AI changes break the shared model a team builds around its code, and the ICs end up cleaning up the mess. Why pushing to mainline should come with the pager."
     date="May 30, 2026"
