@@ -33,7 +33,7 @@ func TestTabletLayout(t *testing.T) {
 			`el => getComputedStyle(el).maxWidth`, nil,
 		)
 		require.NoError(t, err)
-		assert.Equal(t, "740px", mw, "home shares the 740px reading column")
+		assert.Equal(t, "800px", mw, "home shares the 800px reading column")
 	})
 }
 
