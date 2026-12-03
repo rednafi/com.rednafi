@@ -114,6 +114,9 @@
     border: 0;
     outline: 0;
     font: inherit;
+    /* iOS Safari zooms into any field under 16px on focus; the mobile type
+       scale would otherwise put this at 14.67px */
+    font-size: max(16px, 1em);
   }
 
   .command-palette__input::placeholder {
