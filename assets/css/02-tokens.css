@@ -68,7 +68,10 @@
     --fs-sm: max(13px, calc(14px * var(--k)));
     --lh-compact: calc(20px * var(--k));
     /* Fenced code: 14.3/21 desktop; 13.5/20 scaled by 17/16.64 at <=960px. */
-    --fs-code: max(13px, calc(14px * var(--k))); /* deliberate deviation: vercel uses 13/20 */
+    --fs-code: max(
+      13px,
+      calc(14px * var(--k))
+    ); /* deliberate deviation: vercel uses 13/20 */
     --lh-code: calc(22px * var(--k));
     --fs-md: calc(16px * var(--k));
     --fs-base: calc(16px * var(--k));
