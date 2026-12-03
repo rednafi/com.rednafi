@@ -312,6 +312,14 @@
     border-radius: var(--radius-sm);
   }
 
+  /* vercel: header nav text is 14/20 on small screens, 16/24 on desktop */
+  @media (min-width: 961px) {
+    .command-trigger {
+      font-size: var(--fs-base);
+      line-height: 24px;
+    }
+  }
+
   body:has(.command-palette[open]) {
     overflow: hidden;
   }

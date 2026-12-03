@@ -188,20 +188,25 @@
     padding-top: 0;
   }
 
+  /* vercel list rhythm: date → title gap is 16px on desktop, 20px at <=960px.
+     The row is taller than the 20px date line (the category's tap target), so
+     the margin subtracts half the difference: 16 - (24 - 20) / 2 = 14. */
   .post-meta-line {
     display: flex;
     align-items: center;
     gap: var(--space-3);
-    margin: 0 0 var(--space-3);
+    margin: 0 0 14px;
+  }
+  @media (max-width: 960px) {
+    .post-meta-line {
+      margin-bottom: 18px; /* 20 - (24 - 20) / 2 */
+    }
   }
 
   .post-list .date {
-    color: var(--faint);
-    font-size: var(--fs-2xs);
-    font-weight: var(--fw-medium);
-    text-transform: uppercase;
-    letter-spacing: 0.04em;
-    line-height: var(--lh-none);
+    color: var(--text);
+    font-size: var(--fs-sm);
+    line-height: var(--lh-compact);
     white-space: nowrap;
     font-variant-numeric: tabular-nums;
   }
@@ -213,12 +218,9 @@
     align-items: center;
     min-height: 24px;
     padding-left: var(--space-3);
-    color: var(--faint);
-    font-size: var(--fs-2xs);
-    font-weight: var(--fw-medium);
-    text-transform: uppercase;
-    letter-spacing: 0.04em;
-    line-height: var(--lh-none);
+    color: var(--text);
+    font-size: var(--fs-sm);
+    line-height: var(--lh-compact);
     text-decoration: none;
     transition: color var(--motion-fast);
   }
@@ -233,7 +235,7 @@
     background: var(--border-strong);
   }
   .post-cat:visited {
-    color: var(--faint);
+    color: var(--text);
   }
   .post-cat:hover {
     color: var(--link);
@@ -245,12 +247,17 @@
     display: block;
     color: var(--text);
     font-size: var(--fs-list-title);
-    font-weight: var(--fw-normal);
-    line-height: 1.2;
+    font-weight: var(--fw-display);
+    line-height: 32px;
     letter-spacing: -0.04em;
-    text-wrap: balance;
+    text-wrap: pretty;
     text-decoration: none;
     transition: color var(--motion-fast);
+  }
+  @media (min-width: 961px) {
+    .post-list .post > a {
+      text-wrap: balance;
+    }
   }
   .post-list .post > a:visited {
     color: var(--text);
@@ -271,7 +278,7 @@
     overflow: hidden;
     color: var(--muted);
     font-size: var(--fs-md);
-    line-height: var(--lh-relaxed);
+    line-height: 24px;
   }
 
   /* Homepage stream: the newest dispatch is a stark cover, followed by an
@@ -329,39 +336,6 @@
     color: color-mix(in srgb, var(--bg) 72%, transparent);
   }
 
-  @media (min-width: 700px) {
-    .recent-writing--featured .post-list-rich > .post:not(:first-child) {
-      display: grid;
-      grid-template-columns: 150px minmax(0, 1fr);
-      column-gap: var(--space-6);
-      align-items: start;
-      padding-block: var(--space-6);
-    }
-
-    .recent-writing--featured .post-list-rich > .post:not(:first-child) .post-meta-line {
-      grid-column: 1;
-      grid-row: 1 / span 2;
-      flex-direction: column;
-      align-items: flex-start;
-      gap: var(--space-2);
-      margin: var(--space-1) 0 0;
-    }
-
-    .recent-writing--featured .post-list-rich > .post:not(:first-child) .post-cat {
-      min-height: 0;
-      padding-left: 0;
-    }
-
-    .recent-writing--featured .post-list-rich > .post:not(:first-child) .post-cat::before {
-      content: none;
-    }
-
-    .recent-writing--featured .post-list-rich > .post:not(:first-child) > a,
-    .recent-writing--featured .post-list-rich > .post:not(:first-child) > p {
-      grid-column: 2;
-    }
-  }
-
   @media (max-width: 640px) {
     .post-list .post {
       padding: var(--space-4) 0;
@@ -371,7 +345,7 @@
     }
     .post-meta-line {
       gap: var(--space-2);
-      margin-bottom: var(--space-2);
+      margin-bottom: 14px; /* 20 - (32 - 20) / 2 */
     }
     .post-cat {
       min-height: 32px;
@@ -463,6 +437,11 @@
   }
   .article-content li {
     padding-left: 8px;
+  }
+  /* vercel: prose list items stay 16/24 at every width (paragraphs step 16 → 18) */
+  .article-content > :is(ul, ol) li {
+    font-size: 16px;
+    line-height: 24px;
   }
   .content-column li {
     margin-bottom: var(--space-2);

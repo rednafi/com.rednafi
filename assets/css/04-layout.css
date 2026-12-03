@@ -12,8 +12,7 @@
     /* even vertical padding → consistent bar height */
     padding-block: var(--space-3);
     /* full-width bar: the rail gutter sits the title/actions on the main
-     frame's rail edge (the reading column centers inside that frame, so on
-     wide viewports it's inset further than the title) */
+     frame's rail edge, in line with the framed content below */
     max-width: none;
     padding-inline: var(--rail);
     background: var(--bg);
@@ -27,12 +26,10 @@
     overflow: hidden;
     text-overflow: ellipsis;
     white-space: nowrap;
-    font-family: "Geist Mono", ui-monospace, monospace;
-    font-weight: var(--fw-normal);
-    font-size: var(--fs-base);
+    font-weight: var(--fw-semibold);
+    font-size: 18px;
     line-height: 32px;
-    letter-spacing: 0.01em;
-    text-transform: uppercase;
+    letter-spacing: -0.01em;
     text-decoration: none;
     color: var(--text);
     transition: color var(--motion-fast);
@@ -164,7 +161,8 @@
     }
 
     .nav-toggle {
-      justify-content: center;
+      /* icon sits flush with the column's right edge; the 44px target extends left */
+      justify-content: flex-end;
     }
   }
 

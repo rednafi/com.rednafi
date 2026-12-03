@@ -116,8 +116,8 @@ func TestMobileTypographyConsistent(t *testing.T) {
 	t.Run("reading body matches the vercel scale", func(t *testing.T) {
 		assert.InDelta(t, 18.0, fontSize(desktop, ".article-content p"), 0.5,
 			"desktop article body should be 18px")
-		assert.InDelta(t, 17.0, fontSize(mobile, ".article-content p"), 0.5,
-			"mobile article body should be 17px")
+		assert.InDelta(t, 16.0, fontSize(mobile, ".article-content p"), 0.5,
+			"mobile article body should be 16px")
 	})
 
 	t.Run("pre keeps the Vercel declaration at both breakpoints", func(t *testing.T) {
@@ -128,8 +128,7 @@ func TestMobileTypographyConsistent(t *testing.T) {
 }
 
 // TestPostListTitleTypographyTokens verifies post-list titles use the vercel
-// display-type scale: large + weight-400 + tight tracking (--fs-list-title:
-// 26px desktop, 23px mobile), not small + bold.
+// blog list scale: a fixed 24px/32px title at weight 450 on every width.
 func TestPostListTitleTypographyTokens(t *testing.T) {
 	t.Parallel()
 	desktop := newPage(t)
@@ -153,12 +152,12 @@ func TestPostListTitleTypographyTokens(t *testing.T) {
 		return s
 	}
 
-	assert.InDelta(t, 26.0, size(desktop), 0.5,
-		"desktop post-list title should use --fs-list-title (26px)")
-	assert.InDelta(t, 23.0, size(mobile), 0.5,
-		"mobile post-list title should keep the Vercel --fs-list-title declaration")
-	assert.Equal(t, "400", weight(desktop),
-		"vercel list titles are weight-400, not bold")
+	assert.InDelta(t, 24.0, size(desktop), 0.5,
+		"desktop post-list title should be 24px")
+	assert.InDelta(t, 24.0, size(mobile), 0.5,
+		"mobile post-list title should be 24px")
+	assert.Equal(t, "450", weight(desktop),
+		"vercel list titles are weight-450")
 }
 
 // TestStackedHomeFrameNoRail verifies the home frame drops its inner vertical
@@ -245,5 +244,5 @@ func TestMobileHeroKeepsCompactIntroduction(t *testing.T) {
 		`el => getComputedStyle(el).fontWeight`, nil,
 	)
 	require.NoError(t, err)
-	assert.Equal(t, "400", weight, "the wordmark should keep its width with a thinner stroke")
+	assert.Equal(t, "600", weight, "the wordmark is semibold title case")
 }
