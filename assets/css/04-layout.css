@@ -27,8 +27,8 @@
     text-overflow: ellipsis;
     white-space: nowrap;
     font-weight: var(--fw-semibold);
-    font-size: 18px;
-    line-height: 32px;
+    font-size: calc(18px * var(--k));
+    line-height: calc(32px * var(--k));
     letter-spacing: -0.01em;
     text-decoration: none;
     color: var(--text);

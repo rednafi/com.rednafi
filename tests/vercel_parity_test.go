@@ -40,35 +40,39 @@ func TestVercelArticleTypographyAndRhythmParity(t *testing.T) {
 					close(s.lineHeight, line, label + " line-height");
 				};
 
-				close(style("html").fontSize, 16, "root font-size");
-				checkType(".site-title", 18, 32, "site title");
-				checkType(".command-trigger", mobile ? 14 : 16, mobile ? 20 : 24, "search trigger");
-				checkType(".article-body h1", mobile ? 40 : 48, mobile ? 48 : 56, "article h1");
-				checkType(".post-meta", 14, 20, "article metadata");
-				checkType(".article-content > p", mobile ? 16 : 18, mobile ? 24 : 28, "article body");
-				checkType(".article-content > ul > li", 16, 24, "article list item");
-				checkType(".article-content h2", 32, 35.2, "article h2");
-				checkType(".article-content h3", mobile ? 24 : 28, mobile ? 26.4 : 30.8, "article h3");
-				checkType(".article-content h4", 16, 17.6, "article h4");
+				// Mobile (<=960) is the desktop scale shrunk by k = 16.5 / 18, with
+				// code and metadata floored at 13px.
+				const k = mobile ? 16.5 / 18 : 1;
+				const floor13 = v => Math.max(13, v * k);
+				close(style("html").fontSize, 16 * k, "root font-size");
+				checkType(".site-title", 18 * k, 32 * k, "site title");
+				checkType(".command-trigger", mobile ? 13 : 16, mobile ? 20 * k : 24, "search trigger");
+				checkType(".article-body h1", 48 * k, 56 * k, "article h1");
+				checkType(".post-meta", floor13(14), 20 * k, "article metadata");
+				checkType(".article-content > p", 18 * k, 28 * k, "article body");
+				checkType(".article-content > ul > li", 18 * k, 28 * k, "article list item");
+				checkType(".article-content h2", 32 * k, 35.2 * k, "article h2");
+				checkType(".article-content h3", 28 * k, 30.8 * k, "article h3");
+				checkType(".article-content h4", 16 * k, 17.6 * k, "article h4");
 
 				const h1 = style(".article-body h1");
-				close(h1.letterSpacing, mobile ? -2.4 : -2.88, "h1 tracking");
+				close(h1.letterSpacing, -2.88 * k, "h1 tracking");
 				if (h1.fontWeight !== "450") problems.push("h1 weight: " + h1.fontWeight + " != 450");
 				const h2 = style(".article-content h2");
-				close(h2.paddingTop, 48, "h2 lead padding");
-				close(h2.marginBottom, 24, "h2 trailing rhythm");
+				close(h2.paddingTop, 48 * k, "h2 lead padding");
+				close(h2.marginBottom, 24 * k, "h2 trailing rhythm");
 				const h3 = style(".article-content h3");
-				close(h3.paddingTop, 40, "h3 lead padding");
-				close(h3.marginBottom, 24, "h3 trailing rhythm");
+				close(h3.paddingTop, 40 * k, "h3 lead padding");
+				close(h3.marginBottom, 24 * k, "h3 trailing rhythm");
 				const h4 = style(".article-content h4");
-				close(h4.letterSpacing, 1.6, "h4 tracking");
+				close(h4.letterSpacing, 1.6 * k, "h4 tracking");
 				if (h4.fontWeight !== "450") problems.push("h4 weight: " + h4.fontWeight + " != 450");
 				if (!h4.fontFamily.toLowerCase().includes("geist mono")) problems.push("h4 is not Geist Mono");
 
-				checkType(".article-content pre", 16, 24, "code frame");
+				checkType(".article-content pre", 16 * k, 24 * k, "code frame");
 				// Deliberate deviation: code blocks are 14/22 (vercel: 13/20).
-				checkType(".article-content pre code", 14, 22, "fenced code");
-				checkType(".article-content p > code", 14, 20, "inline code");
+				checkType(".article-content pre code", floor13(14), 22 * k, "fenced code");
+				checkType(".article-content p > code", floor13(14), 20 * k, "inline code");
 				const pre = style(".article-content pre");
 				close(pre.paddingTop, 20, "code top padding");
 				close(pre.paddingRight, 0, "code right frame padding");

@@ -188,19 +188,14 @@
     padding-top: 0;
   }
 
-  /* vercel list rhythm: date → title gap is 16px on desktop, 20px at <=960px.
-     The row is taller than the 20px date line (the category's tap target), so
-     the margin subtracts half the difference: 16 - (24 - 20) / 2 = 14. */
+  /* list rhythm: 16px date → title gap (scaled on mobile). The row is taller
+     than the 20px date line (the category's tap target), so the margin
+     subtracts half the difference: 16 - (24 - 20) / 2 = 14. */
   .post-meta-line {
     display: flex;
     align-items: center;
     gap: var(--space-3);
-    margin: 0 0 14px;
-  }
-  @media (max-width: 960px) {
-    .post-meta-line {
-      margin-bottom: 18px; /* 20 - (24 - 20) / 2 */
-    }
+    margin: 0 0 calc(14px * var(--k));
   }
 
   .post-list .date {
@@ -248,7 +243,7 @@
     color: var(--text);
     font-size: var(--fs-list-title);
     font-weight: var(--fw-display);
-    line-height: 32px;
+    line-height: calc(32px * var(--k));
     letter-spacing: -0.04em;
     text-wrap: pretty;
     text-decoration: none;
@@ -278,7 +273,7 @@
     overflow: hidden;
     color: var(--muted);
     font-size: var(--fs-md);
-    line-height: 24px;
+    line-height: calc(24px * var(--k));
   }
 
   /* Homepage stream: the newest dispatch is a stark cover, followed by an
@@ -374,7 +369,7 @@
 
   .article-content h4 {
     font-family: "Geist Mono", ui-monospace, monospace;
-    font-size: 16px;
+    font-size: var(--fs-base);
     font-weight: 450;
     line-height: 1.1;
     letter-spacing: 0.1em;
@@ -438,11 +433,6 @@
   .article-content li {
     padding-left: 8px;
   }
-  /* vercel: prose list items stay 16/24 at every width (paragraphs step 16 → 18) */
-  .article-content > :is(ul, ol) li {
-    font-size: 16px;
-    line-height: 24px;
-  }
   .content-column li {
     margin-bottom: var(--space-2);
   }
@@ -500,7 +490,7 @@
    chip fill + border stay. border mixes toward --border-strong (plain --border
    vanishes on --code-bg); ligatures off so =>, !=, -> read literally */
   code {
-    font-size: 14px;
+    font-size: var(--fs-code);
     line-height: var(--lh-compact);
     background-color: var(--code-bg);
     padding: 4px 5px;
@@ -559,8 +549,8 @@
     background-color: var(--code-bg);
     /* vercel's 20px pre inset at every width */
     padding: var(--pre-pad) 0;
-    font-size: 16px;
-    line-height: 24px;
+    font-size: calc(16px * var(--k));
+    line-height: calc(24px * var(--k));
     margin: var(--article-gap) 0;
     max-width: 100%;
     overflow-x: auto;

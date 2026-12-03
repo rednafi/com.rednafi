@@ -200,8 +200,10 @@ func TestAdversarialArticleMetadataResponsiveMatrix(t *testing.T) {
 					if (box.left < containmentBox.left - tolerance || box.right > containmentBox.right + tolerance)
 						problems.push(name + " escapes article metadata region");
 				}
-				if (parseFloat(style.fontSize) !== 14 || parseFloat(style.lineHeight) !== 20)
-					problems.push("metadata type is not Vercel's 14/20 baseline");
+				// mobile shrinks the desktop 14/20 by k = 16.5 / 18, floored at 13px
+				const metaK = (innerWidth <= 960 ? 16.5 / 18 : 1);
+				if (Math.abs(parseFloat(style.fontSize) - Math.max(13, 14 * metaK)) > 0.05 || Math.abs(parseFloat(style.lineHeight) - 20 * metaK) > 0.05)
+					problems.push("metadata type is not the scaled 14/20 baseline");
 				if (!style.fontFamily.toLowerCase().includes("geist") || style.fontFamily.toLowerCase().includes("mono"))
 					problems.push("metadata is not Geist Sans");
 				if (style.textTransform !== "none" || style.letterSpacing !== "normal")
@@ -293,13 +295,15 @@ func TestAdversarialArticleShellResponsiveMatrix(t *testing.T) {
 				within("TOC panel", tocNav, toc);
 
 				const crumbStyle = getComputedStyle(el(".breadcrumbs"));
-				if (parseFloat(crumbStyle.fontSize) !== 14 || parseFloat(crumbStyle.lineHeight) !== 20)
-					problems.push("breadcrumbs are not Vercel's 14/20 baseline");
+				const shellK = (innerWidth <= 960 ? 16.5 / 18 : 1);
+				const scaled1420 = s => Math.abs(parseFloat(s.fontSize) - Math.max(13, 14 * shellK)) <= 0.05 && Math.abs(parseFloat(s.lineHeight) - 20 * shellK) <= 0.05;
+				if (!scaled1420(crumbStyle))
+					problems.push("breadcrumbs are not the scaled 14/20 baseline");
 				if (crumbStyle.fontFamily.toLowerCase().includes("mono") || crumbStyle.textTransform !== "none")
 					problems.push("breadcrumbs use the wrong type treatment");
 				const summaryStyle = getComputedStyle(el("details.toc > summary"));
-				if (parseFloat(summaryStyle.fontSize) !== 14 || parseFloat(summaryStyle.lineHeight) !== 20)
-					problems.push("TOC summary is not Vercel's 14/20 baseline");
+				if (!scaled1420(summaryStyle))
+					problems.push("TOC summary is not the scaled 14/20 baseline");
 				if (summary.height < 40 - tolerance) problems.push("TOC target is shorter than 40px");
 				if (tocNav.scrollHeight > tocNav.clientHeight && getComputedStyle(el("details.toc > nav")).overflowY !== "auto")
 					problems.push("long TOC cannot scroll internally");
@@ -388,9 +392,10 @@ func TestAdversarialContinuousResponsiveSweep(t *testing.T) {
 						}
 						const mobile = innerWidth <= 960;
 						const type = selector => getComputedStyle(document.querySelector(selector));
-						if (parseFloat(type(".article-body h1").fontSize) !== (mobile ? 40 : 48)) problems.push("h1 breakpoint drift");
-						if (Math.abs(parseFloat(type(".article-content > p").fontSize) - (mobile ? 16 : 18)) > 0.05) problems.push("body breakpoint drift");
-						if (Math.abs(parseFloat(type(".article-content pre code").fontSize) - 14) > 0.05) problems.push("fenced-code breakpoint drift");
+						const k = mobile ? 16.5 / 18 : 1;
+						if (Math.abs(parseFloat(type(".article-body h1").fontSize) - 48 * k) > 0.05) problems.push("h1 breakpoint drift");
+						if (Math.abs(parseFloat(type(".article-content > p").fontSize) - 18 * k) > 0.05) problems.push("body breakpoint drift");
+						if (Math.abs(parseFloat(type(".article-content pre code").fontSize) - Math.max(13, 14 * k)) > 0.05) problems.push("fenced-code breakpoint drift");
 					}
 					return problems;
 				}`, target.name)

@@ -91,11 +91,11 @@ func TestMobileTypographyConsistent(t *testing.T) {
 		return toFloat(size)
 	}
 
-	// Heading declarations stay matched to vercel.com/blog; body copy has one
-	// deliberate mobile font-size exception below.
+	// Mobile (<=960) is the desktop scale shrunk by k = 16.5 / 18.
+	const k = 16.5 / 18
 	t.Run("h1 matches the vercel scale on desktop and mobile", func(t *testing.T) {
 		assert.InDelta(t, 48.0, fontSize(desktop, "h1"), 0.5, "desktop h1 should be 48px")
-		assert.InDelta(t, 40.0, fontSize(mobile, "h1"), 0.5, "mobile h1 should be 40px")
+		assert.InDelta(t, 48.0*k, fontSize(mobile, "h1"), 0.1, "mobile h1 should be 44px")
 	})
 
 	t.Run("article h2 stays larger than h3", func(t *testing.T) {
@@ -108,21 +108,21 @@ func TestMobileTypographyConsistent(t *testing.T) {
 		assert.InDelta(t, 28.0, desktopH3, 0.5, "desktop h3 should be 28px")
 		assert.Greater(t, desktopH2, desktopH3, "desktop h2 should be larger than h3")
 
-		assert.InDelta(t, 32.0, mobileH2, 0.5, "mobile h2 should be 32px")
-		assert.InDelta(t, 24.0, mobileH3, 0.5, "mobile h3 should be 24px")
+		assert.InDelta(t, 32.0*k, mobileH2, 0.1, "mobile h2 should be desktop h2 scaled")
+		assert.InDelta(t, 28.0*k, mobileH3, 0.1, "mobile h3 should be desktop h3 scaled")
 		assert.Greater(t, mobileH2, mobileH3, "mobile h2 should be larger than h3")
 	})
 
 	t.Run("reading body matches the vercel scale", func(t *testing.T) {
 		assert.InDelta(t, 18.0, fontSize(desktop, ".article-content p"), 0.5,
 			"desktop article body should be 18px")
-		assert.InDelta(t, 16.0, fontSize(mobile, ".article-content p"), 0.5,
-			"mobile article body should be 16px")
+		assert.InDelta(t, 16.5, fontSize(mobile, ".article-content p"), 0.05,
+			"mobile article body should be 16.5px")
 	})
 
-	t.Run("pre keeps the Vercel declaration at both breakpoints", func(t *testing.T) {
-		assert.InDelta(t, fontSize(desktop, "pre"), fontSize(mobile, "pre"), 0.2,
-			"pre should remain 16px before presentation zoom")
+	t.Run("pre scales with the rest of the type", func(t *testing.T) {
+		assert.InDelta(t, fontSize(desktop, "pre")*k, fontSize(mobile, "pre"), 0.1,
+			"mobile pre should be the desktop pre scaled")
 	})
 
 }
@@ -154,8 +154,8 @@ func TestPostListTitleTypographyTokens(t *testing.T) {
 
 	assert.InDelta(t, 24.0, size(desktop), 0.5,
 		"desktop post-list title should be 24px")
-	assert.InDelta(t, 24.0, size(mobile), 0.5,
-		"mobile post-list title should be 24px")
+	assert.InDelta(t, 22.0, size(mobile), 0.1,
+		"mobile post-list title should be 24px scaled to 22px")
 	assert.Equal(t, "450", weight(desktop),
 		"vercel list titles are weight-450")
 }
@@ -227,8 +227,8 @@ func TestMobileArticleBreadcrumbs(t *testing.T) {
 		`el => parseFloat(getComputedStyle(el).fontSize)`, nil,
 	)
 	require.NoError(t, err)
-	assert.Equal(t, 14.0, toFloat(fontSize),
-		"breadcrumbs should keep Vercel's 14px category trail declaration")
+	assert.Equal(t, 13.0, toFloat(fontSize),
+		"mobile breadcrumbs scale from 14px and stop at the 13px floor")
 }
 
 func TestMobileHeroKeepsCompactIntroduction(t *testing.T) {

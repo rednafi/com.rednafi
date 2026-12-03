@@ -44,6 +44,11 @@
     --red-900: #cb2a2f;
 
     /* Spacing — modular .25rem step (the number ≈ px/4) */
+    /* type scale factor: 1 on desktop; <=960px shrinks the whole desktop scale
+       so body copy lands on 16.5px (16.5 / 18). Spacing is in rem and follows
+       the root font size, which scales by the same factor. Code and metadata
+       never drop below 13px. */
+    --k: 1;
     --space-1: 0.25rem;
     --space-2: 0.5rem;
     --space-3: 0.75rem;
@@ -60,33 +65,33 @@
     /* Vercel's rendered type steps; fixed pixels avoid rem-rounding drift. */
     --fs-2xs: 12px;
     --fs-xs: 13px;
-    --fs-sm: 14px;
-    --lh-compact: 20px;
+    --fs-sm: max(13px, calc(14px * var(--k)));
+    --lh-compact: calc(20px * var(--k));
     /* Fenced code: 14.3/21 desktop; 13.5/20 scaled by 17/16.64 at <=960px. */
-    --fs-code: 14px; /* deliberate deviation: vercel uses 13/20 */
-    --lh-code: 22px;
-    --fs-md: 16px;
-    --fs-base: 16px;
-    --fs-lg: 20px;
+    --fs-code: max(13px, calc(14px * var(--k))); /* deliberate deviation: vercel uses 13/20 */
+    --lh-code: calc(22px * var(--k));
+    --fs-md: calc(16px * var(--k));
+    --fs-base: calc(16px * var(--k));
+    --fs-lg: calc(20px * var(--k));
     /* list-title — vercel blog titles are large + tight tracking, not small +
        bold. Fluid 23px → 26px (exact at 390px / 1280px). */
-    --fs-list-title: 24px; /* vercel blog list: 24/32 at every width */
+    --fs-list-title: calc(24px * var(--k)); /* vercel blog list: 24/32 at every width */
 
     /* Display headings use hard responsive steps rather than fluid clamps. */
-    --fs-h1: 48px; /* article title / page h1 — 40px <=960 */
-    --fs-h2: 32px; /* vercel keeps h2 32px at every width */
-    --fs-h3: 28px; /* 24px <=960 */
+    --fs-h1: calc(48px * var(--k)); /* article title / page h1 — 40px <=960 */
+    --fs-h2: calc(32px * var(--k)); /* vercel keeps h2 32px at every width */
+    --fs-h3: calc(28px * var(--k)); /* 24px <=960 */
     /* Vercel article body: 18px/28 desktop, 16px/24 at <=960px. */
-    --fs-article: 18px;
+    --fs-article: calc(18px * var(--k));
     --lh-article: calc(28 / 18); /* vercel-exact 28px leading */
     --pre-pad: 20px; /* vercel pre padding; .line.hl full-bleed mirrors it */
     --lh-display: 1.1; /* heading leading */
     /* article vertical rhythm — vercel exact (introducing-eve): 24px base gap
        between every block; headings add padding-top ON TOP of that gap, so the
        rendered lead-in is 24+48=72px above an h2 and 24+40=64px above an h3 */
-    --article-gap: 24px;
-    --article-h2-lead: 48px; /* vercel h2 padding-top */
-    --article-h3-lead: 40px; /* vercel h3 padding-top */
+    --article-gap: calc(24px * var(--k));
+    --article-h2-lead: calc(48px * var(--k)); /* vercel h2 padding-top */
+    --article-h3-lead: calc(40px * var(--k)); /* vercel h3 padding-top */
 
     /* Weights */
     --fw-normal: 400;
@@ -170,15 +175,10 @@
     --backdrop: rgba(0, 0, 0, 0.68);
   }
 
-  /* Vercel's hard article type step at 960px. */
+  /* mobile/tablet: the desktop scale, shrunk proportionally */
   @media (max-width: 960px) {
     :root {
-      /* Deliberate mobile exception: body copy is 17px. */
-      --fs-article: 16px; /* vercel: 16/24 <=960 */
-      --lh-article: 24px;
-      --fs-h1: 40px; /* vercel: h1 40px <=960, 48px above */
-      --fs-h3: 24px; /* vercel: h3 24px <=960, 28px above */
-      /* code grows by the same 16.64 → 17 factor as the body */
+      --k: calc(16.5 / 18);
     }
   }
 }

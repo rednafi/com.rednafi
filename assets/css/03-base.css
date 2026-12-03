@@ -7,7 +7,7 @@
 
   html {
     font-family: "Geist", sans-serif;
-    font-size: 16px;
+    font-size: calc(16px * var(--k));
     color: var(--text);
     background: var(--bg);
     /* Keep programmatic scrolling immediate. Read-aloud tools repeatedly move the
@@ -133,14 +133,6 @@
     letter-spacing: -0.0457em; /* vercel's -1.28px at 28px, in em like h1/h2 */
   }
   /* after the base h1/h3 rules so the overrides win on source order */
-  @media (max-width: 960px) {
-    h1 {
-      line-height: 1.2;
-    }
-    h3 {
-      letter-spacing: -0.04em; /* vercel-measured -0.96px at the 24px mobile size */
-    }
-  }
   h4 {
     font-size: var(--fs-base);
     line-height: var(--lh-ui);
