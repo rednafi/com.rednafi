@@ -200,8 +200,8 @@ func TestAdversarialArticleMetadataResponsiveMatrix(t *testing.T) {
 					if (box.left < containmentBox.left - tolerance || box.right > containmentBox.right + tolerance)
 						problems.push(name + " escapes article metadata region");
 				}
-				// mobile shrinks the desktop 14/20 by k = 16.5 / 18, floored at 13px
-				const metaK = (innerWidth <= 960 ? 16.5 / 18 : 1);
+				// phones (<=640) shrink the desktop 14/20 by k = 16.5 / 18, floored at 13px
+				const metaK = (innerWidth <= 640 ? 16.5 / 18 : 1);
 				if (Math.abs(parseFloat(style.fontSize) - Math.max(13, 14 * metaK)) > 0.05 || Math.abs(parseFloat(style.lineHeight) - 20 * metaK) > 0.05)
 					problems.push("metadata type is not the scaled 14/20 baseline");
 				if (!style.fontFamily.toLowerCase().includes("geist") || style.fontFamily.toLowerCase().includes("mono"))
@@ -285,7 +285,8 @@ func TestAdversarialArticleShellResponsiveMatrix(t *testing.T) {
 				const toc = box("details.toc");
 				const summary = box("details.toc > summary");
 				const tocNav = box("details.toc > nav");
-				const mobile = innerWidth <= 960;
+				// phones: 18px rails; tablets (641-960): 24px body pad + 24px rail
+				const gutter = innerWidth <= 640 ? 36 : innerWidth <= 960 ? 96 : 48;
 				within("article shell", outer, viewportBox);
 				within("article header", articleHeader, outer);
 				within("article content", content, outer);
@@ -295,7 +296,7 @@ func TestAdversarialArticleShellResponsiveMatrix(t *testing.T) {
 				within("TOC panel", tocNav, toc);
 
 				const crumbStyle = getComputedStyle(el(".breadcrumbs"));
-				const shellK = (innerWidth <= 960 ? 16.5 / 18 : 1);
+				const shellK = (innerWidth <= 640 ? 16.5 / 18 : 1);
 				const scaled1420 = s => Math.abs(parseFloat(s.fontSize) - Math.max(13, 14 * shellK)) <= 0.05 && Math.abs(parseFloat(s.lineHeight) - 20 * shellK) <= 0.05;
 				if (!scaled1420(crumbStyle))
 					problems.push("breadcrumbs are not the scaled 14/20 baseline");
@@ -308,7 +309,7 @@ func TestAdversarialArticleShellResponsiveMatrix(t *testing.T) {
 				if (tocNav.scrollHeight > tocNav.clientHeight && getComputedStyle(el("details.toc > nav")).overflowY !== "auto")
 					problems.push("long TOC cannot scroll internally");
 
-				const expectedOuterWidth = Math.min(innerWidth - (mobile ? 36 : 48), 800);
+				const expectedOuterWidth = Math.min(innerWidth - gutter, 800);
 				if (Math.abs(outer.width - expectedOuterWidth) > tolerance)
 					problems.push("article shell width drifted: " + outer.width + " / " + expectedOuterWidth);
 				const expectedContentWidth = expectedOuterWidth;
@@ -390,7 +391,7 @@ func TestAdversarialContinuousResponsiveSweep(t *testing.T) {
 							if (rect.left < content.left - tolerance || rect.right > content.right + tolerance)
 								problems.push(block.tagName.toLowerCase() + " escapes reading column");
 						}
-						const mobile = innerWidth <= 960;
+						const mobile = innerWidth <= 640;
 						const type = selector => getComputedStyle(document.querySelector(selector));
 						const k = mobile ? 16.5 / 18 : 1;
 						if (Math.abs(parseFloat(type(".article-body h1").fontSize) - 48 * k) > 0.05) problems.push("h1 breakpoint drift");

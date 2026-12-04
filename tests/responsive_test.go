@@ -91,7 +91,7 @@ func TestMobileTypographyConsistent(t *testing.T) {
 		return toFloat(size)
 	}
 
-	// Mobile (<=960) is the desktop scale shrunk by k = 16.5 / 18.
+	// Phones (<=640) get the desktop scale shrunk by k = 16.5 / 18.
 	const k = 16.5 / 18
 	t.Run("h1 matches the vercel scale on desktop and mobile", func(t *testing.T) {
 		assert.InDelta(t, 48.0, fontSize(desktop, "h1"), 0.5, "desktop h1 should be 48px")

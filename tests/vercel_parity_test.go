@@ -28,7 +28,8 @@ func TestVercelArticleTypographyAndRhythmParity(t *testing.T) {
 
 			problems, err := page.Evaluate(`() => {
 				const problems = [];
-				const mobile = innerWidth <= 960;
+				const mobile = innerWidth <= 640;
+				const tablet = !mobile && innerWidth <= 960;
 				const close = (actual, expected, label, tolerance = 0.11) => {
 					if (Math.abs(parseFloat(actual) - expected) > tolerance)
 						problems.push(label + ": " + actual + " != " + expected + "px");
@@ -40,13 +41,13 @@ func TestVercelArticleTypographyAndRhythmParity(t *testing.T) {
 					close(s.lineHeight, line, label + " line-height");
 				};
 
-				// Mobile (<=960) is the desktop scale shrunk by k = 16.5 / 18, with
+				// Phones (<=640) get the desktop scale shrunk by k = 16.5 / 18, with
 				// code and metadata floored at 13px.
 				const k = mobile ? 16.5 / 18 : 1;
 				const floor13 = v => Math.max(13, v * k);
 				close(style("html").fontSize, 16 * k, "root font-size");
 				checkType(".site-title", 18 * k, 32 * k, "site title");
-				checkType(".command-trigger", mobile ? 13 : 16, mobile ? 20 * k : 24, "search trigger");
+				checkType(".command-trigger", innerWidth <= 960 ? floor13(14) : 16, innerWidth <= 960 ? 20 * k : 24, "search trigger");
 				checkType(".article-body h1", 48 * k, 56 * k, "article h1");
 				checkType(".post-meta", floor13(14), 20 * k, "article metadata");
 				checkType(".article-content > p", 18 * k, 28 * k, "article body");
@@ -86,11 +87,12 @@ func TestVercelArticleTypographyAndRhythmParity(t *testing.T) {
 				close(inline.paddingRight, 5, "inline-code horizontal padding");
 
 				const body = document.querySelector(".article-content").getBoundingClientRect();
-				const expectedWidth = Math.min(innerWidth - (mobile ? 36 : 48), 800);
+				const expectedWidth = Math.min(innerWidth - (mobile ? 36 : tablet ? 96 : 48), 800);
 				close(body.width, expectedWidth, "reading column width", 0.6);
 				if (Math.abs(body.left - (innerWidth - body.right)) > 0.6)
 					problems.push("reading column is not horizontally centered");
 				if (mobile) close(style("main").paddingLeft, 18, "mobile rail");
+				if (tablet) close(style("main").paddingLeft, 24, "tablet rail");
 				const block = document.querySelector(".codeblock").getBoundingClientRect();
 				const preBox = document.querySelector(".codeblock pre").getBoundingClientRect();
 				close(preBox.left - block.left, 2, "code frame inner left inset", 0.6);

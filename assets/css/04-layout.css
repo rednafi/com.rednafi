@@ -663,6 +663,11 @@
       margin-inline: 0;
     }
 
+    /* stacked hero shares the reading column's edge, like the content below */
+    .hero {
+      padding-inline: 0;
+    }
+
     .hero__grid {
       grid-template-columns: 1fr;
       row-gap: 0;
@@ -695,10 +700,6 @@
 
     .home-intro {
       margin-bottom: var(--space-10);
-    }
-
-    .hero {
-      padding-inline: 0;
     }
 
     .hero__lead {

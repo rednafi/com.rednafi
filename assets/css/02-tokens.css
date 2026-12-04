@@ -44,7 +44,7 @@
     --red-900: #cb2a2f;
 
     /* Spacing — modular .25rem step (the number ≈ px/4) */
-    /* type scale factor: 1 on desktop; <=960px shrinks the whole desktop scale
+    /* type scale factor: 1 on desktop and tablet; <=640px shrinks the whole desktop scale
        so body copy lands on 16.5px (16.5 / 18). Spacing is in rem and follows
        the root font size, which scales by the same factor. Code and metadata
        never drop below 13px. */
@@ -59,7 +59,7 @@
     --space-10: 2.5rem;
     --space-12: 3rem;
     /* viewport-driven structural bands + grid gutter */
-    --rail: clamp(0.5rem, 2vw, 2rem);
+    --rail: clamp(24px, 2vw, 2rem); /* + 24px body pad: text >=48px from the edge */
     --content-top-band: clamp(1.5rem, 3vw, 2rem);
 
     /* Vercel's rendered type steps; fixed pixels avoid rem-rounding drift. */
@@ -67,7 +67,7 @@
     --fs-xs: 13px;
     --fs-sm: max(13px, calc(14px * var(--k)));
     --lh-compact: calc(20px * var(--k));
-    /* Fenced code: 14.3/21 desktop; 13.5/20 scaled by 17/16.64 at <=960px. */
+    /* Fenced code: 14/22 desktop; scaled by k at <=640px. */
     --fs-code: max(
       13px,
       calc(14px * var(--k))
@@ -81,10 +81,10 @@
     --fs-list-title: calc(24px * var(--k)); /* vercel blog list: 24/32 at every width */
 
     /* Display headings use hard responsive steps rather than fluid clamps. */
-    --fs-h1: calc(48px * var(--k)); /* article title / page h1 — 40px <=960 */
+    --fs-h1: calc(48px * var(--k)); /* article title / page h1 — scaled by k <=640 */
     --fs-h2: calc(32px * var(--k)); /* vercel keeps h2 32px at every width */
-    --fs-h3: calc(28px * var(--k)); /* 24px <=960 */
-    /* Vercel article body: 18px/28 desktop, 16px/24 at <=960px. */
+    --fs-h3: calc(28px * var(--k)); /* scaled by k <=640 */
+    /* Vercel article body: 18px/28 desktop, scaled by k at <=640px. */
     --fs-article: calc(18px * var(--k));
     --lh-article: calc(28 / 18); /* vercel-exact 28px leading */
     --pre-pad: 20px; /* vercel pre padding; .line.hl full-bleed mirrors it */
@@ -178,8 +178,9 @@
     --backdrop: rgba(0, 0, 0, 0.68);
   }
 
-  /* mobile/tablet: the desktop scale, shrunk proportionally */
-  @media (max-width: 960px) {
+  /* phones: the desktop scale, shrunk proportionally. Tablets (641–960px,
+     e.g. an 11" iPad in portrait) keep the full desktop type. */
+  @media (max-width: 640px) {
     :root {
       --k: calc(16.5 / 18);
     }

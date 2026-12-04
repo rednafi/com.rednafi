@@ -115,7 +115,7 @@
   h1 {
     font-size: var(--fs-h1);
     font-weight: var(--fw-display);
-    /* vercel: 56/48 desktop, steps to 48/40 = 1.2 at <=960 (below); -0.06em */
+    /* vercel: 56/48 desktop, scaled by k at <=640 (below); -0.06em */
     line-height: calc(56 / 48);
     letter-spacing: -0.06em;
     margin-top: 0;
@@ -168,11 +168,11 @@
     scroll-margin-top: var(--space-4);
   }
 
-  @media (max-width: 960px) {
+  @media (max-width: 640px) {
     :root {
-      /* Uniform 18px side gutter through the mobile/tablet layout step.
+      /* phones: a minimal uniform 18px side gutter to maximize reading area.
        The main rail alone carries this gutter; retaining the body's desktop pad
-       here double-inset tablets and made the article look squeezed. */
+       here would double-inset the column. */
       --rail: 18px;
     }
     body {
