@@ -8,9 +8,9 @@
     align-items: center;
     flex-wrap: nowrap;
     gap: var(--space-2) var(--space-3);
-    margin-bottom: var(--space-6);
-    /* even vertical padding → consistent bar height */
-    padding-block: var(--space-3);
+    /* the frame's top row: its bottom border is the frame's top line */
+    padding-block: var(--space-5);
+    border-bottom: 1px solid var(--border);
     /* full-width bar: the rail gutter sits the title/actions on the main
      frame's rail edge, in line with the framed content below */
     max-width: none;
@@ -166,6 +166,17 @@
     }
   }
 
+  /* Geist ships ↓ but not → or ↗; rotating ↓ keeps every arrow in the site
+     font instead of a per-OS fallback glyph. Nudge with translate, which
+     moves in screen axes regardless of the rotation. */
+  .arrow-e {
+    rotate: -90deg;
+  }
+
+  .arrow-ne {
+    rotate: -135deg;
+  }
+
   /* Compact popover anchored to the menu trigger. */
   .nav-menu {
     position: relative;
@@ -293,11 +304,13 @@
   }
 
   .site-menu__group li a::after {
-    content: "↗";
+    content: "↓"; /* fallback: browsers without alt text drop the next line */
+    content: "↓" / "";
     color: var(--faint);
     font-size: var(--fs-sm);
-    transform: translate(-2px, 2px);
-    transition: transform var(--motion-fast);
+    rotate: -135deg; /* ↗; see .arrow-ne */
+    translate: -2px 2px;
+    transition: translate var(--motion-fast);
   }
 
   .site-menu__group li a:visited {
@@ -322,7 +335,7 @@
 
   .site-menu__group li a:hover::after,
   .site-menu__group li a:focus-visible::after {
-    transform: translate(1px, -1px);
+    translate: 1px -1px;
   }
 
   .site-menu__group li strong {
@@ -522,7 +535,7 @@
     filter: grayscale(1) contrast(1.08);
   }
 
-  @media (min-width: 961px) {
+  @media (min-width: 1024px) {
     .hero__grid {
       /* Reserve the image's left bleed so it can never enter the text column. */
       column-gap: calc(var(--hero-gutter) + var(--space-3));
@@ -548,7 +561,7 @@
     }
   }
 
-  @media (min-width: 961px) and (max-width: 1100px) {
+  @media (min-width: 1024px) and (max-width: 1100px) {
     .hero__actions {
       flex-wrap: nowrap;
       gap: var(--space-2);
@@ -633,11 +646,11 @@
   }
 
   .recent-writing__archive span {
-    transition: transform var(--motion-fast);
+    transition: translate var(--motion-fast);
   }
 
   .recent-writing__archive:hover span {
-    transform: translateX(var(--space-1));
+    translate: var(--space-1) 0;
   }
 
   /* 404/recommendation eyebrow; the homepage uses the larger editorial h2 above. */
@@ -652,7 +665,7 @@
     letter-spacing: 0.04em;
   }
 
-  @media (max-width: 960px) {
+  @media (max-width: 1023px) {
     .home-intro {
       margin-inline: 0;
     }
@@ -792,7 +805,7 @@
     }
   }
 
-  @media (min-width: 900px) {
+  @media (min-width: 1024px) {
     .home-intro {
       margin-top: calc(-1 * var(--content-top-band));
     }
@@ -806,37 +819,34 @@
 
   /* geist grid: framed <main> — one frame shared by every page kind */
   main {
-    --cross: 10px;
-    --gx: var(--grid-cross);
     container-type: inline-size;
     flex: 1;
     position: relative;
-    /* header→line exactly 44px (header margin + this) */
-    margin-top: calc(44px - var(--space-6));
     /* responsive inner gutter so content never touches the rails; rails stay at frame edge */
     padding-inline: var(--rail);
     /* bottom breathing room inside the frame, two steps deeper than the top band */
     padding-bottom: calc(2 * var(--content-top-band));
-    background-image:
-      linear-gradient(var(--border), var(--border)),
-      linear-gradient(var(--border), var(--border)),
-      linear-gradient(var(--border), var(--border)),
-      linear-gradient(var(--border), var(--border));
-    background-repeat: no-repeat;
-    /* top + bottom frame lines, left + right rails */
-    background-position:
-      0 0,
-      0 100%,
-      0 0,
-      100% 0;
-    background-size:
-      100% 1px,
-      100% 1px,
-      1px 100%,
-      1px 100%;
+    /* bottom frame line; the top line is the header's border */
+    background: linear-gradient(var(--border), var(--border)) 0 100% / 100% 1px no-repeat;
   }
 
-  main::before,
+  /* desktop: side rails start at the header line and run down to the footer */
+  @media (min-width: 1024px) {
+    main {
+      background:
+        linear-gradient(var(--border), var(--border)) 0 100% / 100% 1px no-repeat,
+        linear-gradient(var(--border), var(--border)) 0 0 / 1px 100% no-repeat,
+        linear-gradient(var(--border), var(--border)) 100% 0 / 1px 100% no-repeat;
+    }
+  }
+
+  /* crosshair geometry, shared by the header (top-left) and main (bottom-right) */
+  .page-content {
+    --cross: 10px;
+    --gx: var(--grid-cross);
+  }
+
+  .site-header::after,
   main::after {
     content: "";
     position: absolute;
@@ -846,8 +856,11 @@
     background-repeat: no-repeat;
   }
 
-  main::before {
-    top: calc(-1 * var(--cross));
+  /* the top line is the header's border, so its crosshair lives on the header;
+     on main it would sit under the header's background */
+  .site-header::after {
+    /* -1px: offsets resolve from the padding box, inside the 1px border */
+    bottom: calc(-1 * var(--cross) - 1px);
     left: calc(-1 * var(--cross));
     background-image:
       linear-gradient(var(--gx), var(--gx)), linear-gradient(var(--gx), var(--gx));
@@ -872,17 +885,19 @@
       100% 1px;
   }
 
-  /* mobile: drop the decorative grid frame (rails + corner crosshairs) — it crowds a
-   narrow screen; content runs clean to the uniform 18px gutter (--rail) */
+  /* below desktop: rails and corner crosshairs crowd the screen; only the
+   horizontal lines stay */
+  @media (max-width: 1023px) {
+    .site-header::after,
+    main::after {
+      content: none;
+    }
+  }
+
   @media (max-width: 640px) {
     main {
       --content-top-band: var(--space-5);
       background-image: none;
-      margin-top: 0;
-    }
-    main::before,
-    main::after {
-      content: none;
     }
   }
 
@@ -918,10 +933,15 @@
     color: var(--muted);
   }
 
+  @media (max-width: 1023px) {
+    .site-footer {
+      border-inline: 0;
+    }
+  }
+
   @media (max-width: 640px) {
     .site-footer {
       padding: var(--space-8) var(--rail) var(--space-6);
-      border-inline: 0;
     }
   }
 

@@ -6,7 +6,7 @@
       color: #171717 !important;
       background: #fafafa !important;
     }
-    main::before,
+    .site-header::after,
     main::after {
       display: none !important;
     }

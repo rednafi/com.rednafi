@@ -28,7 +28,7 @@
           </div>
           <div class="hero__actions">
             <a class="hero__cta hero__cta--primary" href="#recent-writing">Read the latest <span aria-hidden="true">↓</span></a>
-            <a class="hero__cta" href="/about/">About Redowan <span aria-hidden="true">↗</span></a>
+            <a class="hero__cta" href="/about/">About Redowan <span class="arrow-ne" aria-hidden="true">↓</span></a>
           </div>
         </div>
         <div class="hero__art">
@@ -37,7 +37,7 @@
               class="hero__image"
               src="https://blob.rednafi.com/home/bare-tree-720-94d8aede5a87.jpg"
               srcset="https://blob.rednafi.com/home/bare-tree-720-94d8aede5a87.jpg 720w, https://blob.rednafi.com/home/bare-tree-1440-4d255ba67226.jpg 1440w, https://blob.rednafi.com/home/bare-tree-2400-a9e2a45476dd.jpg 2400w"
-              sizes="(max-width: 960px) calc(100vw - 2rem), 46vw"
+              sizes="(max-width: 1023px) calc(100vw - 2rem), 46vw"
               width="1200"
               height="1800"
               alt="Weathered bare tree against a pale sky"
@@ -59,7 +59,7 @@
   <section class="recent-writing{{ if $isFirstPage }} recent-writing--featured{{ end }}" aria-labelledby="recent-writing">
     <div class="recent-writing__head">
       <h2 id="recent-writing" class="recent-writing-title">Recent writing</h2>
-      <a class="recent-writing__archive" href="/archive/">Browse the archive <span aria-hidden="true">→</span></a>
+      <a class="recent-writing__archive" href="/archive/">Browse the archive <span class="arrow-e" aria-hidden="true">↓</span></a>
     </div>
     {{ partial "post-list.html" (dict "pages" $paginator.Pages "showExcerpt" true) }}
     {{ partial "pagination.html" $paginator }}

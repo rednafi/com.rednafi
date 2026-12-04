@@ -29,7 +29,7 @@ func TestVercelArticleTypographyAndRhythmParity(t *testing.T) {
 			problems, err := page.Evaluate(`() => {
 				const problems = [];
 				const mobile = innerWidth <= 640;
-				const tablet = !mobile && innerWidth <= 960;
+				const tablet = !mobile && innerWidth <= 1023;
 				const close = (actual, expected, label, tolerance = 0.11) => {
 					if (Math.abs(parseFloat(actual) - expected) > tolerance)
 						problems.push(label + ": " + actual + " != " + expected + "px");
@@ -87,12 +87,12 @@ func TestVercelArticleTypographyAndRhythmParity(t *testing.T) {
 				close(inline.paddingRight, 5, "inline-code horizontal padding");
 
 				const body = document.querySelector(".article-content").getBoundingClientRect();
-				const expectedWidth = Math.min(innerWidth - (mobile ? 36 : tablet ? 96 : 48), 800);
+				const expectedWidth = Math.min(innerWidth - (mobile ? 36 : 96), 800);
 				close(body.width, expectedWidth, "reading column width", 0.6);
 				if (Math.abs(body.left - (innerWidth - body.right)) > 0.6)
 					problems.push("reading column is not horizontally centered");
 				if (mobile) close(style("main").paddingLeft, 18, "mobile rail");
-				if (tablet) close(style("main").paddingLeft, 24, "tablet rail");
+				if (tablet) close(style("main").paddingLeft, 48, "tablet rail");
 				const block = document.querySelector(".codeblock").getBoundingClientRect();
 				const preBox = document.querySelector(".codeblock pre").getBoundingClientRect();
 				close(preBox.left - block.left, 2, "code frame inner left inset", 0.6);

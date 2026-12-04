@@ -69,8 +69,9 @@
   body {
     max-width: var(--page-width);
     margin: 0 auto;
-    /* horizontal padding clears notches/rounded corners in landscape (safe-area) */
-    padding-block: var(--space-6);
+    /* horizontal padding clears notches/rounded corners in landscape (safe-area);
+       no top pad: the header is the frame's top row */
+    padding-block: 0 var(--space-6);
     padding-left: max(var(--space-6), env(safe-area-inset-left));
     padding-right: max(var(--space-6), env(safe-area-inset-right));
     line-height: var(--lh-normal);
@@ -168,6 +169,18 @@
     scroll-margin-top: var(--space-4);
   }
 
+  /* tablet: no side rails, so the gutter moves from the body pad to the rail
+     and the header/footer lines run edge to edge */
+  @media (min-width: 641px) and (max-width: 1023px) {
+    :root {
+      --rail: 48px;
+    }
+    body {
+      padding-left: env(safe-area-inset-left);
+      padding-right: env(safe-area-inset-right);
+    }
+  }
+
   @media (max-width: 640px) {
     :root {
       /* phones: a minimal uniform 18px side gutter to maximize reading area.
@@ -176,7 +189,7 @@
       --rail: 18px;
     }
     body {
-      padding-block: var(--space-3);
+      padding-block: 0 var(--space-3);
       /* gutter now lives on --rail; body padding only clears the notch (safe-area) */
       padding-left: env(safe-area-inset-left);
       padding-right: env(safe-area-inset-right);

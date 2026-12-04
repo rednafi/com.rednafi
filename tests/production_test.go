@@ -236,9 +236,9 @@ func TestHeroImageFitsItsStageAcrossViewports(t *testing.T) {
 				const footerItems = [...document.querySelectorAll('.hero__footer a')];
 				const scene = document.querySelector('.hero__image').getBoundingClientRect();
 				const image = document.querySelector('.hero__image');
-				const balancedStackedSpacing = window.innerWidth > 960 ||
+				const balancedStackedSpacing = window.innerWidth > 1023 ||
 					Math.abs((stage.top - actions.bottom) - (footer.top - stage.bottom)) < 0.5;
-				const stageShapeFits = window.innerWidth > 960
+				const stageShapeFits = window.innerWidth > 1023
 					? Math.abs(stage.top - art.top) < 0.5 &&
 						Math.abs(stage.bottom - art.bottom) < 0.5 &&
 						stage.left >= body.right &&

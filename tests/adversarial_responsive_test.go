@@ -96,7 +96,7 @@ func TestAdversarialHomepageResponsiveMatrix(t *testing.T) {
 				if (imageStyle.objectFit !== "cover") problems.push("hero image must use object-fit cover");
 				if (imageStyle.objectPosition !== "50% 100%") problems.push("hero crop anchor drifted: " + imageStyle.objectPosition);
 
-				if (innerWidth <= 960) {
+				if (innerWidth <= 1023) {
 					const actionBox = actions;
 					const topGap = stage.top - actionBox.bottom;
 					const bottomGap = footer.top - stage.bottom;
@@ -285,8 +285,8 @@ func TestAdversarialArticleShellResponsiveMatrix(t *testing.T) {
 				const toc = box("details.toc");
 				const summary = box("details.toc > summary");
 				const tocNav = box("details.toc > nav");
-				// phones: 18px rails; tablets (641-960): 24px body pad + 24px rail
-				const gutter = innerWidth <= 640 ? 36 : innerWidth <= 960 ? 96 : 48;
+				// phones: 18px rails; tablets: 48px rails; desktop: 24px body pad + 24px rail
+				const gutter = innerWidth <= 640 ? 36 : 96;
 				within("article shell", outer, viewportBox);
 				within("article header", articleHeader, outer);
 				within("article content", content, outer);
@@ -378,7 +378,7 @@ func TestAdversarialContinuousResponsiveSweep(t *testing.T) {
 						for (const selector of [".hero", ".hero__body", ".hero__actions", ".hero__art-stage", ".hero__footer", ".recent-writing"])
 							insideViewport(selector, box(selector));
 						const stage = box(".hero__art-stage");
-						if (innerWidth > 960) {
+						if (innerWidth > 1023) {
 							for (const selector of [".hero__lead", ".hero__tagline", ".hero__actions"])
 								if (box(selector).right > stage.left + tolerance) problems.push(selector + " overlaps image");
 						}
@@ -508,5 +508,38 @@ func TestAdversarialCommandPaletteViewportMatrix(t *testing.T) {
 			require.NoError(t, err)
 			assert.Empty(t, problems, "%dx%d palette failures: %v", viewport.Width, viewport.Height, problems)
 		})
+	}
+}
+
+// Tablet and small-desktop widths keep the site title on a 48px edge with no
+// jump across the 1023/1024 frame switch, and the stacked hero on the column edge.
+func TestAdversarialTabletEdgeAlignment(t *testing.T) {
+	for _, width := range []int{641, 744, 834, 960, 961, 1000, 1023, 1024, 1100} {
+		for _, path := range []string{"/", "/go/request-coalescing/"} {
+			t.Run(fmt.Sprintf("%d%s", width, path), func(t *testing.T) {
+				ctx, err := browser.NewContext(playwright.BrowserNewContextOptions{Viewport: &playwright.Size{Width: width, Height: 900}})
+				require.NoError(t, err)
+				t.Cleanup(func() { ctx.Close() })
+				page, err := ctx.NewPage()
+				require.NoError(t, err)
+				goto_(t, page, path)
+
+				edges, err := page.Evaluate(`() => {
+					const left = sel => { const el = document.querySelector(sel); return el ? el.getBoundingClientRect().left : null; };
+					return { title: left(".site-title"), lead: left(".hero__lead"), body: left(".article-content") };
+				}`)
+				require.NoError(t, err)
+				e := edges.(map[string]any)
+				// the 800px column centres once the viewport leaves 48px gutters
+				column := max(48.0, float64(width-800)/2)
+				assert.InDelta(t, 48.0, toFloat(e["title"]), 0.6, "site title edge")
+				if e["lead"] != nil && width <= 1023 {
+					assert.InDelta(t, column, toFloat(e["lead"]), 0.6, "stacked hero edge")
+				}
+				if e["body"] != nil {
+					assert.InDelta(t, column, toFloat(e["body"]), 0.6, "reading column edge")
+				}
+			})
+		}
 	}
 }
