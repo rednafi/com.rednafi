@@ -59,10 +59,7 @@
   <section class="recent-writing{{ if $isFirstPage }} recent-writing--featured{{ end }}" aria-labelledby="recent-writing">
     <div class="recent-writing__head">
       <h2 id="recent-writing" class="recent-writing-title">Recent writing</h2>
-      <div class="recent-writing__intro">
-        <p>Longer articles, short notes, and things I'll probably need to look up again.</p>
-        <a href="/archive/">Browse the archive <span aria-hidden="true">→</span></a>
-      </div>
+      <a class="recent-writing__archive" href="/archive/">Browse the archive <span aria-hidden="true">→</span></a>
     </div>
     {{ partial "post-list.html" (dict "pages" $paginator.Pages "showExcerpt" true) }}
     {{ partial "pagination.html" $paginator }}
