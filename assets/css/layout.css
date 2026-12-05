@@ -1,0 +1,484 @@
+.page {
+  min-height: 100vh;
+  min-height: 100dvh;
+  display: flex;
+  flex-direction: column;
+}
+
+.page-content {
+  --cross: 10px;
+  --gx: var(--grid-cross);
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+}
+
+/* Reading column centred inside <main>. */
+.content-column {
+  max-width: var(--content-width);
+  margin: var(--content-top-band) auto 0;
+}
+
+/* Geist grid frame — one shared frame across every page kind. */
+main {
+  container-type: inline-size;
+  flex: 1;
+  position: relative;
+  padding-inline: var(--rail);
+  padding-bottom: calc(2 * var(--content-top-band));
+  background: linear-gradient(var(--border), var(--border)) 0 100% / 100% 1px no-repeat;
+
+  /* Desktop: side rails start at the header line and run down to the footer. */
+  @media (width >= 1024px) {
+    background:
+      linear-gradient(var(--border), var(--border)) 0 100% / 100% 1px no-repeat,
+      linear-gradient(var(--border), var(--border)) 0 0 / 1px 100% no-repeat,
+      linear-gradient(var(--border), var(--border)) 100% 0 / 1px 100% no-repeat;
+  }
+
+  @media (width <= 640px) {
+    --content-top-band: var(--space-5);
+    background-image: none;
+  }
+}
+
+.site-header {
+  position: relative;
+  z-index: 20;
+  display: flex;
+  align-items: center;
+  flex-wrap: nowrap;
+  gap: var(--space-2) var(--space-3);
+  padding-block: var(--space-5);
+  padding-inline: var(--rail);
+  max-width: none;
+  border-bottom: 1px solid var(--border);
+  background: var(--bg);
+  transition:
+    background-color var(--motion),
+    border-color var(--motion);
+}
+
+/* Crosshairs live on header (top-left) and main (bottom-right) on desktop. */
+.site-header::after,
+main::after {
+  content: "";
+  position: absolute;
+  width: calc(2 * var(--cross) + 1px);
+  height: calc(2 * var(--cross) + 1px);
+  pointer-events: none;
+  background-image:
+    linear-gradient(var(--gx), var(--gx)), linear-gradient(var(--gx), var(--gx));
+  background-size:
+    1px calc(2 * var(--cross) + 1px),
+    100% 1px;
+  background-repeat: no-repeat;
+}
+
+@media (width <= 1023px) {
+  .site-header::after,
+  main::after {
+    content: none;
+  }
+}
+
+.site-header::after {
+  /* -1px aligns with the header's 1px bottom border (padding-box origin). */
+  bottom: calc(-1 * var(--cross) - 1px);
+  left: calc(-1 * var(--cross));
+  background-position:
+    var(--cross) top,
+    0 var(--cross);
+}
+
+main::after {
+  right: calc(-1 * var(--cross));
+  bottom: calc(-1 * var(--cross));
+  background-position:
+    var(--cross) bottom,
+    0 var(--cross);
+}
+
+.site-title {
+  height: 32px;
+  min-width: 0;
+  display: block;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  font-weight: var(--fw-semibold);
+  font-size: calc(18px * var(--k));
+  line-height: calc(32px * var(--k));
+  letter-spacing: -0.01em;
+  text-decoration: none;
+  color: var(--text);
+
+  &:visited {
+    color: var(--text);
+  }
+
+  &:hover {
+    color: var(--muted);
+  }
+}
+
+.header-actions {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+  margin-inline-start: auto;
+
+  @media (width <= 1023px) {
+    gap: 0;
+  }
+}
+
+/* Three-state Geist theme switcher */
+.theme-switcher {
+  height: 32px;
+  display: inline-flex;
+  align-items: center;
+  position: relative;
+  gap: 2px;
+  padding: 2px;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+}
+
+.theme-toggle {
+  width: 26px;
+  height: 26px;
+  flex: none;
+  padding: 0;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  background: none;
+  border: none;
+  border-radius: var(--radius-sm);
+  color: var(--muted);
+  cursor: pointer;
+  transition: var(--transition-control);
+
+  svg {
+    width: 14px;
+    height: 14px;
+  }
+
+  &:hover {
+    color: var(--text);
+    background-color: var(--surface-2);
+  }
+
+  &:active {
+    background-color: var(--surface-2);
+  }
+
+  &[aria-checked="true"] {
+    color: var(--text);
+    background-color: var(--toggle-active);
+    box-shadow: var(--shadow-sm);
+  }
+
+  &:focus-visible {
+    outline: none;
+    color: var(--text);
+    box-shadow: var(--ring);
+  }
+}
+
+/* 44px menu trigger within the 32px header row */
+.nav-toggle {
+  width: 44px;
+  height: 44px;
+  margin-block: -6px;
+  flex: none;
+  padding: 0;
+  display: inline-flex;
+  align-items: center;
+  justify-content: flex-end;
+  background: none;
+  border: 0;
+  border-radius: var(--radius);
+  color: var(--text);
+  cursor: pointer;
+
+  &:focus-visible {
+    outline: none;
+    color: var(--text);
+    box-shadow: var(--ring);
+  }
+
+  &[aria-expanded="true"] .nav-toggle__icon {
+    path:first-child {
+      transform: translateY(5px) rotate(45deg);
+    }
+
+    path:last-child {
+      transform: translateY(-5px) rotate(-45deg);
+    }
+  }
+}
+
+.nav-toggle__icon {
+  width: 16px;
+  height: 16px;
+
+  path {
+    transform-box: fill-box;
+    transform-origin: center;
+    transition: transform var(--motion-fast);
+  }
+}
+
+/* Geist ships ↓ but not → or ↗; rotating ↓ keeps every arrow in Geist across OSes. */
+.arrow-e {
+  rotate: -90deg;
+}
+
+.arrow-ne {
+  rotate: -135deg;
+}
+
+/* Navigation popover anchored to the menu trigger */
+.nav-menu {
+  position: relative;
+  display: inline-flex;
+}
+
+.site-menu {
+  position: absolute;
+  top: calc(100% + var(--space-2));
+  right: 0;
+  z-index: 5;
+  width: min(420px, calc(100vw - 2 * var(--space-4)));
+  max-height: calc(100dvh - 88px);
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  padding: var(--space-3);
+  color: var(--text);
+  background: var(--bg-2);
+  border: 1px solid var(--border-strong);
+  border-radius: var(--radius-lg);
+  box-shadow: 0 18px 48px color-mix(in srgb, var(--text) 16%, transparent);
+  transform-origin: top right;
+  transition:
+    opacity var(--motion-fast),
+    transform var(--motion-fast),
+    background-color var(--motion),
+    border-color var(--motion);
+
+  &[hidden] {
+    display: none;
+  }
+
+  &:not(.is-open) {
+    opacity: 0;
+    transform: translateY(-6px) scale(0.985);
+    pointer-events: none;
+  }
+
+  &.is-open {
+    opacity: 1;
+    transform: none;
+  }
+
+  ul {
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+    list-style: none;
+    margin: 0;
+    padding: 0;
+  }
+
+  @media (width <= 640px) {
+    width: calc(100vw - 2 * var(--rail));
+    max-height: calc(100dvh - 76px);
+  }
+}
+
+.site-menu__theme {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-4);
+  margin-bottom: var(--space-3);
+  padding: 0 0 var(--space-3);
+  border-bottom: 1px solid var(--border);
+
+  .site-menu__eyebrow {
+    padding: 0;
+  }
+}
+
+.site-menu__links {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3);
+  counter-reset: site-menu-item;
+}
+
+.site-menu__eyebrow {
+  margin: 0;
+  padding: 0 var(--space-2) var(--space-1);
+  color: var(--faint);
+  font-family: var(--font-mono);
+  font-size: var(--fs-2xs);
+  font-weight: var(--fw-normal);
+  letter-spacing: 0.04em;
+  line-height: var(--lh-tight);
+  text-transform: uppercase;
+}
+
+.site-menu__group {
+  min-width: 0;
+
+  & + & {
+    padding-top: var(--space-3);
+    border-top: 1px solid var(--border);
+  }
+
+  li {
+    min-width: 0;
+    counter-increment: site-menu-item;
+
+    strong {
+      min-width: 0;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+      font-size: var(--fs-sm);
+      font-weight: var(--fw-normal);
+      letter-spacing: -0.025em;
+      line-height: var(--lh-ui);
+
+      @media (width <= 640px) {
+        font-size: var(--fs-base);
+      }
+    }
+
+    a {
+      min-height: 48px;
+      display: grid;
+      grid-template-columns: 24px minmax(0, 1fr) 14px;
+      align-items: center;
+      gap: var(--space-2);
+      padding: var(--space-2) var(--space-3);
+      color: var(--text);
+      border: 1px solid transparent;
+      border-radius: var(--radius-pill);
+      text-decoration: none;
+      transition:
+        color var(--motion-fast),
+        background-color var(--motion-fast);
+
+      &:visited {
+        color: var(--text);
+      }
+
+      &::before {
+        content: "0" counter(site-menu-item);
+        color: var(--faint);
+        font-family: var(--font-mono);
+        font-size: var(--fs-2xs);
+        letter-spacing: 0.02em;
+      }
+
+      &::after {
+        content: "↓";
+        content: "↓" / "";
+        color: var(--faint);
+        font-size: var(--fs-sm);
+        rotate: -135deg;
+        translate: -2px 2px;
+        transition: translate var(--motion-fast);
+      }
+
+      &:is(:hover, [aria-current="page"]) {
+        color: var(--bg);
+        background: var(--text);
+        border-color: var(--text);
+
+        &::before,
+        &::after {
+          color: inherit;
+          opacity: 0.72;
+        }
+      }
+
+      &:is(:hover, :focus-visible)::after {
+        translate: 1px -1px;
+      }
+
+      @media (width <= 640px) {
+        min-height: 50px;
+        grid-template-columns: 22px minmax(0, 1fr) 12px;
+        padding-inline: var(--space-2);
+      }
+    }
+  }
+}
+
+.site-footer {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  gap: var(--space-3);
+  padding: var(--space-10) var(--rail) var(--space-8);
+  font-family: var(--font-mono);
+  font-size: var(--fs-2xs);
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: var(--faint);
+  background: color-mix(in srgb, var(--surface) 72%, var(--bg));
+  border-inline: 1px solid var(--border);
+  border-bottom: 1px solid var(--border);
+  transition:
+    background-color var(--motion),
+    border-color var(--motion);
+
+  .footer-byline {
+    margin: 0;
+  }
+
+  a {
+    text-decoration: none;
+    color: var(--muted);
+
+    &:visited {
+      color: var(--muted);
+    }
+
+    &:is(:hover, [aria-current="page"]) {
+      color: var(--text);
+      text-decoration: underline;
+      text-decoration-thickness: 1px;
+      text-decoration-color: var(--faint);
+      text-underline-offset: 0.23em;
+    }
+  }
+
+  @media (width <= 1023px) {
+    border-inline: 0;
+  }
+
+  @media (width <= 640px) {
+    padding: var(--space-8) var(--rail) var(--space-6);
+  }
+}
+
+/* Shared focus ring for layout chrome controls */
+:is(
+  .site-title,
+  .hero__cta,
+  .site-menu__group li a,
+  .connect-icons a,
+  .site-footer a
+):focus-visible {
+  outline: none;
+  border-radius: var(--radius-sm);
+  box-shadow: var(--ring);
+}

@@ -2,7 +2,8 @@
   (function () {
     var preference = "system";
     try {
-      preference = localStorage.getItem("theme") || "system";
+      var stored = localStorage.getItem("theme");
+      if (stored === "light" || stored === "dark") preference = stored;
     } catch (e) {}
     var media = window.matchMedia("(prefers-color-scheme: dark)");
     var resolved =
@@ -11,5 +12,7 @@
         : "light";
     document.documentElement.setAttribute("data-theme", resolved);
     document.documentElement.setAttribute("data-theme-preference", preference);
+    var scheme = document.querySelector('meta[name="color-scheme"]');
+    if (scheme) scheme.content = preference === "system" ? "light dark" : preference;
   })();
 </script>

@@ -62,8 +62,8 @@
 <link rel="preload" href="/fonts/geist-latin.woff2?v=3" as="font" type="font/woff2" crossorigin="anonymous">
 <link rel="preload" href="/fonts/geist-mono-latin.woff2?v=3" as="font" type="font/woff2" crossorigin="anonymous">
 
-{{- /* Styles — concatenate the layered css/*.css sources (sorted: 00-layers first). */ -}}
-{{- $style := resources.Match "css/*.css" | resources.Concat "css/style.css" | minify | fingerprint }}
+{{- /* Styles — bundle and minify the layered CSS entry point via Hugo's esbuild pipeline. */ -}}
+{{- $style := resources.Get "css/main.css" | css.Build (dict "targetPath" "css/style.min.css" "minify" true "externals" (slice "/fonts/*")) | fingerprint }}
 <link rel="stylesheet" href="{{ $style.RelPermalink }}">
 
 {{- /* Favicons — content-hash query busts the browser's sticky favicon cache when the icon changes */ -}}
@@ -76,6 +76,7 @@
 <link rel="icon" type="image/svg+xml" href="{{ printf "%s?v=%d" $svg $svgV | safeURL }}">
 <link rel="icon" type="image/png" href="{{ printf "%s?v=%d" $png $pngV | safeURL }}">
 <link rel="apple-touch-icon" href="{{ printf "%s?v=%d" $png $pngV | safeURL }}">
+<meta name="color-scheme" content="light dark">
 <meta name="theme-color" content="#fafafa" data-theme-color>
 <meta name="theme-color" content="#fafafa" media="(prefers-color-scheme: light)">
 <meta name="theme-color" content="#141414" media="(prefers-color-scheme: dark)">

@@ -1,4 +1,17 @@
-/* Geist — variable font for body text */
+/* Cascade layer order — earlier layers have lower priority. */
+@layer tokens, base, layout, components, chroma, print;
+
+@import "./tokens.css" layer(tokens);
+@import "./base.css" layer(base);
+@import "./layout.css" layer(layout);
+@import "./home.css" layer(layout);
+@import "./prose.css" layer(components);
+@import "./lists.css" layer(components);
+@import "./command-palette.css" layer(components);
+@import "./chroma.css" layer(chroma);
+@import "./print.css" layer(print) print;
+
+/* Geist — variable body & mono fonts (top-level so @font-face stays outside layers). */
 @font-face {
   font-family: "Geist";
   font-style: normal;
@@ -15,7 +28,6 @@
   src: url("/fonts/geist-latin-italic.woff2?v=3") format("woff2");
 }
 
-/* Geist Mono — code */
 @font-face {
   font-family: "Geist Mono";
   font-style: normal;

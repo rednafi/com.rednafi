@@ -3,11 +3,13 @@
     var root = document.documentElement
     var media = window.matchMedia("(prefers-color-scheme: dark)")
     var themeMeta = document.querySelector('meta[name="theme-color"][data-theme-color]')
+    var schemeMeta = document.querySelector('meta[name="color-scheme"]')
     var buttons = Array.prototype.slice.call(document.querySelectorAll("[data-theme-set]"))
 
     function storedPreference() {
       try {
-        return localStorage.getItem("theme") || "system"
+        var stored = localStorage.getItem("theme")
+        return stored === "light" || stored === "dark" ? stored : "system"
       } catch (e) {
         return "system"
       }
@@ -41,6 +43,12 @@
         root.setAttribute("data-theme-preference", preference)
       }
       if (persist) writePreference(preference)
+      if (schemeMeta) {
+        var scheme = preference === "system" ? "light dark" : preference
+        if (schemeMeta.getAttribute("content") !== scheme) {
+          schemeMeta.setAttribute("content", scheme)
+        }
+      }
       if (
         themeMeta &&
         themeMeta.getAttribute("content") !== (theme === "dark" ? "#141414" : "#fafafa")
@@ -90,6 +98,10 @@
         }
       })
     }
+
+    window.addEventListener("storage", function (event) {
+      if (event.key === "theme" || event.key === null) applyTheme(storedPreference(), false)
+    })
 
     applyTheme(storedPreference(), false)
   }
