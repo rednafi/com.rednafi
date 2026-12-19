@@ -114,10 +114,10 @@ func TestMobileTypographyConsistent(t *testing.T) {
 	})
 
 	t.Run("reading body matches the vercel scale", func(t *testing.T) {
-		assert.InDelta(t, 18.0, fontSize(desktop, ".article-content p"), 0.5,
-			"desktop article body should be 18px")
-		assert.InDelta(t, 16.5, fontSize(mobile, ".article-content p"), 0.05,
-			"mobile article body should be 16.5px")
+		assert.InDelta(t, 17.75, fontSize(desktop, ".article-content p"), 0.05,
+			"desktop article body should be 17.75px")
+		assert.InDelta(t, 16.75, fontSize(mobile, ".article-content p"), 0.05,
+			"mobile article body should be 16.75px")
 	})
 
 	t.Run("pre scales with the rest of the type", func(t *testing.T) {

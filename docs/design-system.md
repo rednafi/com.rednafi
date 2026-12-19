@@ -77,9 +77,9 @@ else is tokens.
 `--fs-2xs .72rem` (eyebrows/meta) · `--fs-sm .85rem` (nav/meta/code/tables) ·
 `--fs-md .9rem` (toc/excerpt) · `--fs-base 1rem` (body/h4/site title) · `--fs-lg 1.1rem` ·
 `--fs-list-title clamp(23→26px)`. Display: `--fs-h1` steps 40→48px, `--fs-h2` stays 32px,
-and `--fs-h3` steps 24→28px. Article body steps down to **17px/25.5 at ≤960px** (phones +
-iPad portrait), **18px/28 above** (`--fs-article`/`--lh-article`, hard `max-width:960`
-step).
+and `--fs-h3` steps 24→28px. Article body is **17.75px above 640px** (desktop + tablet) and
+**16.75px at ≤640px** (`--fs-article`, pinned outside `--k`), with line height
+`--lh-article` = 28/18.
 
 ### Radii / weights / motion
 

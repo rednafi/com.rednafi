@@ -50,8 +50,10 @@ func TestVercelArticleTypographyAndRhythmParity(t *testing.T) {
 				checkType(".command-trigger", innerWidth <= 960 ? floor13(14) : 16, innerWidth <= 960 ? 20 * k : 24, "search trigger");
 				checkType(".article-body h1", 48 * k, 56 * k, "article h1");
 				checkType(".post-meta", floor13(14), 20 * k, "article metadata");
-				checkType(".article-content > p", 18 * k, 28 * k, "article body");
-				checkType(".article-content > ul > li", 18 * k, 28 * k, "article list item");
+				// Article body is pinned outside k: 17.75px desktop/tablet, 16.75px phones.
+				const articleBody = mobile ? 16.75 : 17.75;
+				checkType(".article-content > p", articleBody, articleBody * 28 / 18, "article body");
+				checkType(".article-content > ul > li", articleBody, articleBody * 28 / 18, "article list item");
 				checkType(".article-content h2", 32 * k, 35.2 * k, "article h2");
 				checkType(".article-content h3", 28 * k, 30.8 * k, "article h3");
 				checkType(".article-content h4", 16 * k, 17.6 * k, "article h4");
