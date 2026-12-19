@@ -65,9 +65,11 @@
   --fs-base: calc(16px * var(--k));
   --fs-lg: calc(20px * var(--k));
   --fs-list-title: calc(24px * var(--k));
-  --fs-h1: calc(48px * var(--k));
-  --fs-h2: calc(32px * var(--k));
-  --fs-h3: calc(28px * var(--k));
+  /* Headings pinned outside --k on a ~1.25 step over the 17px body; phones override below. */
+  --fs-h1: 40px;
+  --fs-h2: 26px;
+  --fs-h3: 21px;
+  --fs-h4: 18px;
   /* Article body is pinned outside --k: 17px desktop/tablet, 16.75px on phones. */
   --fs-article: 17px;
   --lh-article: calc(28 / 18);
@@ -100,7 +102,7 @@
   --radius: 6px;
   --radius-lg: 12px;
   --radius-pill: 9999px;
-  --content-width: 800px;
+  --content-width: 760px;
   --page-width: 1150px;
   --motion: 0.2s ease;
   --motion-fast: 0.15s ease;
@@ -158,5 +160,9 @@
   @media (width <= 640px) {
     --k: calc(16.5 / 18);
     --fs-article: 16.75px;
+    --fs-h1: 32px;
+    --fs-h2: 23px;
+    --fs-h3: 19px;
+    --fs-h4: 17px;
   }
 }

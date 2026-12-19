@@ -122,11 +122,11 @@ h2 {
 
 h3 {
   font-size: var(--fs-h3);
-  letter-spacing: -0.0457em; /* -1.28px at 28px */
+  letter-spacing: -0.0457em;
 }
 
 h4 {
-  font-size: var(--fs-base);
+  font-size: var(--fs-h4);
   line-height: var(--lh-ui);
 }
 

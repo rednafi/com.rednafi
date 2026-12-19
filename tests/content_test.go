@@ -288,8 +288,8 @@ func TestAlertMarkdownSpacing(t *testing.T) {
 	)
 }
 
-// TestBlockquoteRendering verifies regular blockquotes (not alerts) render with
-// the decorative quotation mark and italic styling from the CSS.
+// TestBlockquoteRendering verifies regular blockquotes (not alerts) render as a
+// boxless pull quote: a left rule and Geist italic text.
 func TestBlockquoteRendering(t *testing.T) {
 	t.Parallel()
 	// Use an article that has regular blockquotes (not alerts)
@@ -320,12 +320,14 @@ func TestBlockquoteRendering(t *testing.T) {
 		assert.Equal(t, "italic", fontStyle)
 	})
 
-	t.Run("has background color", func(t *testing.T) {
-		bg, err := bq.First().Evaluate(
-			`el => getComputedStyle(el).backgroundColor`, nil,
+	t.Run("is a boxless Geist pull quote", func(t *testing.T) {
+		style, err := bq.First().Evaluate(
+			`el => { const s = getComputedStyle(el); return s.backgroundColor + "|" + s.fontFamily }`, nil,
 		)
 		require.NoError(t, err)
-		assert.NotEqual(t, "rgba(0, 0, 0, 0)", bg, "blockquote should have background")
+		parts := strings.SplitN(style.(string), "|", 2)
+		assert.Equal(t, "rgba(0, 0, 0, 0)", parts[0], "blockquote should have no background box")
+		assert.Contains(t, parts[1], "Geist", "blockquote should use the Geist body face")
 	})
 }
 
@@ -562,8 +564,8 @@ func TestSyntaxHighlightingDarkTheme(t *testing.T) {
 		"Chroma keyword color should change between light (%v) and dark (%v) themes",
 		lightColor, darkColor)
 
-	assert.Equal(t, "rgb(83, 23, 172)", lightColor,
-		"light keyword should be modus-operandi #5317ac")
-	assert.Equal(t, "rgb(182, 160, 255)", darkColor,
-		"dark keyword should be modus-vivendi #b6a0ff")
+	assert.Equal(t, "rgb(179, 29, 40)", lightColor,
+		"light keyword should be the AA-darkened Primer red #b31d28")
+	assert.Equal(t, "rgb(255, 123, 114)", darkColor,
+		"dark keyword should be Primer dark red #ff7b72")
 }

@@ -309,7 +309,7 @@ func TestAdversarialArticleShellResponsiveMatrix(t *testing.T) {
 				if (tocNav.scrollHeight > tocNav.clientHeight && getComputedStyle(el("details.toc > nav")).overflowY !== "auto")
 					problems.push("long TOC cannot scroll internally");
 
-				const expectedOuterWidth = Math.min(innerWidth - gutter, 800);
+				const expectedOuterWidth = Math.min(innerWidth - gutter, 760);
 				if (Math.abs(outer.width - expectedOuterWidth) > tolerance)
 					problems.push("article shell width drifted: " + outer.width + " / " + expectedOuterWidth);
 				const expectedContentWidth = expectedOuterWidth;
@@ -394,7 +394,7 @@ func TestAdversarialContinuousResponsiveSweep(t *testing.T) {
 						const mobile = innerWidth <= 640;
 						const type = selector => getComputedStyle(document.querySelector(selector));
 						const k = mobile ? 16.5 / 18 : 1;
-						if (Math.abs(parseFloat(type(".article-body h1").fontSize) - 48 * k) > 0.05) problems.push("h1 breakpoint drift");
+						if (Math.abs(parseFloat(type(".article-body h1").fontSize) - (mobile ? 32 : 40)) > 0.05) problems.push("h1 breakpoint drift");
 						if (Math.abs(parseFloat(type(".article-content > p").fontSize) - (mobile ? 16.75 : 17)) > 0.05) problems.push("body breakpoint drift");
 						if (Math.abs(parseFloat(type(".article-content pre code").fontSize) - Math.max(13, 14 * k)) > 0.05) problems.push("fenced-code breakpoint drift");
 					}
@@ -530,8 +530,8 @@ func TestAdversarialTabletEdgeAlignment(t *testing.T) {
 				}`)
 				require.NoError(t, err)
 				e := edges.(map[string]any)
-				// the 800px column centres once the viewport leaves 48px gutters
-				column := max(48.0, float64(width-800)/2)
+				// the 760px column centres once the viewport leaves 48px gutters
+				column := max(48.0, float64(width-760)/2)
 				assert.InDelta(t, 48.0, toFloat(e["title"]), 0.6, "site title edge")
 				if e["lead"] != nil && width <= 1023 {
 					assert.InDelta(t, column, toFloat(e["lead"]), 0.6, "stacked hero edge")

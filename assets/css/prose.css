@@ -129,7 +129,7 @@
 
   h4 {
     font-family: var(--font-mono);
-    font-size: var(--fs-base);
+    font-size: var(--fs-h4);
     font-weight: 450;
     line-height: 1.1;
     letter-spacing: 0.1em;
@@ -270,13 +270,12 @@ article {
   font-feature-settings: normal;
 }
 
+/* Inline code: borderless chip tinted from --text, so it sits on any surface (page, alert, table). */
 code {
   font-size: var(--fs-code);
-  line-height: var(--lh-compact);
-  background-color: var(--code-bg);
-  padding: 4px 5px;
+  background-color: color-mix(in srgb, var(--text) 7%, transparent);
+  padding: 0.12em 0.34em;
   border-radius: var(--radius-sm);
-  border: 1px solid color-mix(in srgb, var(--border-strong) 60%, var(--code-bg));
   font-variant-ligatures: none;
   white-space: nowrap;
   -webkit-box-decoration-break: clone;
@@ -422,6 +421,21 @@ kbd {
     box-shadow: var(--ring);
   }
 
+  @media (hover: hover) {
+    opacity: 0;
+    border-color: transparent;
+    background-color: transparent;
+    transition:
+      var(--transition-control),
+      opacity var(--motion-fast);
+
+    .codeblock:hover &,
+    &:focus-visible,
+    &.copied {
+      opacity: 1;
+    }
+  }
+
   &.copied {
     color: var(--green-900);
     border-color: color-mix(in srgb, var(--green-900) 40%, var(--border));
@@ -469,10 +483,11 @@ kbd {
 }
 
 /* Alerts (Geist Notes) & blockquotes */
+/* Alerts: quiet card; the variant colour lives in a faint tint, the hairline and the label. */
 .alert {
-  --note-bg: var(--code-bg);
-  --note-border: var(--border);
   --note-title: var(--text);
+  --note-bg: color-mix(in srgb, var(--note-title) 4%, var(--bg));
+  --note-border: color-mix(in srgb, var(--note-title) 22%, var(--border));
   --note-icon: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Ccircle cx='12' cy='12' r='10'/%3E%3Cpath d='M12 16v-4'/%3E%3Cpath d='M12 8h.01'/%3E%3C/svg%3E");
   margin: var(--article-gap) 0;
   padding: var(--space-4) var(--space-5);
@@ -501,12 +516,6 @@ kbd {
     color: color-mix(in srgb, var(--note-title) 72%, var(--text));
   }
 
-  :not(pre) > code {
-    color: var(--text);
-    background-color: color-mix(in srgb, var(--code-bg) 78%, var(--note-bg));
-    border-color: color-mix(in srgb, var(--border-strong) 48%, var(--note-border));
-  }
-
   :is(pre, .codeblock) {
     border-color: color-mix(in srgb, var(--border-strong) 48%, var(--note-border));
   }
@@ -521,8 +530,12 @@ kbd {
   display: flex;
   align-items: center;
   gap: var(--space-2);
-  font-weight: var(--fw-semibold);
-  margin: 0 0 var(--space-3);
+  font-family: var(--font-mono);
+  font-size: var(--fs-xs);
+  font-weight: var(--fw-medium);
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  margin: 0 0 var(--space-2);
   line-height: var(--lh-ui);
   color: var(--note-title);
 
@@ -543,66 +556,41 @@ kbd {
 }
 
 .alert-note {
-  --note-bg: var(--blue-200);
-  --note-border: var(--blue-400);
   --note-title: var(--blue-900);
   --note-icon: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Ccircle cx='12' cy='12' r='10'/%3E%3Cpath d='M12 16v-4'/%3E%3Cpath d='M12 8h.01'/%3E%3C/svg%3E");
 }
 
 .alert-tip {
-  --note-bg: var(--green-200);
-  --note-border: var(--green-400);
   --note-title: var(--green-900);
   --note-icon: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='black'%3E%3Cpath d='M12 2.75 14.65 9.35 21.25 12 14.65 14.65 12 21.25 9.35 14.65 2.75 12 9.35 9.35 12 2.75Z'/%3E%3C/svg%3E");
 }
 
 .alert-important {
-  --note-bg: var(--purple-200);
-  --note-border: var(--purple-400);
   --note-title: var(--purple-900);
   --note-icon: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m12 3 9 9-9 9-9-9 9-9Z'/%3E%3Cpath d='M12 8v5'/%3E%3Cpath d='M12 16h.01'/%3E%3C/svg%3E");
 }
 
 .alert-warning {
-  --note-bg: var(--amber-200);
-  --note-border: var(--amber-400);
   --note-title: var(--amber-900);
   --note-icon: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m21.73 18-8-14a2 2 0 0 0-3.46 0l-8 14A2 2 0 0 0 4 21h16a2 2 0 0 0 1.73-3Z'/%3E%3Cpath d='M12 9v4'/%3E%3Cpath d='M12 17h.01'/%3E%3C/svg%3E");
 }
 
 .alert-caution {
-  --note-bg: var(--red-200);
-  --note-border: var(--red-400);
   --note-title: var(--red-900);
   --note-icon: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M7.86 2h8.28L22 7.86v8.28L16.14 22H7.86L2 16.14V7.86L7.86 2Z'/%3E%3Cpath d='M12 8v4'/%3E%3Cpath d='M12 16h.01'/%3E%3C/svg%3E");
 }
 
+/* Pull quote: a hairline rule and Geist italic; no box, so it reads as part of the prose. */
 blockquote:not(.alert) {
-  position: relative;
-  margin: var(--article-gap) 0;
-  padding: var(--space-4) var(--space-5) var(--space-4) var(--space-10);
-  background-color: var(--code-bg);
-  border: 1px solid var(--border);
-  border-inline-start: 3px solid var(--border-strong);
-  border-radius: var(--radius);
+  margin: calc(var(--article-gap) * 1.5) 0;
+  padding: 0.1em 0 0.1em var(--space-5);
+  border-inline-start: 2px solid var(--text);
   color: var(--text);
   font-size: var(--fs-article);
-  font-weight: var(--fw-normal);
   font-style: italic;
+  font-weight: var(--fw-normal);
   line-height: var(--lh-article);
   letter-spacing: normal;
-
-  &::before {
-    content: "\201C";
-    content: "\201C" / "";
-    position: absolute;
-    inset-inline-start: var(--space-4);
-    top: var(--space-3);
-    color: var(--border-strong);
-    font-size: 2.6em;
-    line-height: 1;
-    font-style: normal;
-  }
 
   & > p:first-child {
     margin-top: 0;
@@ -615,9 +603,13 @@ blockquote:not(.alert) {
   :is(cite, footer) {
     display: block;
     margin-top: var(--space-3);
-    font-size: var(--fs-md);
+    font-size: var(--fs-sm);
     font-style: normal;
     color: var(--muted);
+
+    &::before {
+      content: "\2014\00a0";
+    }
   }
 }
 

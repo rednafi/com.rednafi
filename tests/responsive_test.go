@@ -33,7 +33,7 @@ func TestTabletLayout(t *testing.T) {
 			`el => getComputedStyle(el).maxWidth`, nil,
 		)
 		require.NoError(t, err)
-		assert.Equal(t, "800px", mw, "home shares the 800px reading column")
+		assert.Equal(t, "760px", mw, "home shares the 760px reading column")
 	})
 }
 
@@ -94,8 +94,8 @@ func TestMobileTypographyConsistent(t *testing.T) {
 	// Phones (<=640) get the desktop scale shrunk by k = 16.5 / 18.
 	const k = 16.5 / 18
 	t.Run("h1 matches the vercel scale on desktop and mobile", func(t *testing.T) {
-		assert.InDelta(t, 48.0, fontSize(desktop, "h1"), 0.5, "desktop h1 should be 48px")
-		assert.InDelta(t, 48.0*k, fontSize(mobile, "h1"), 0.1, "mobile h1 should be 44px")
+		assert.InDelta(t, 40.0, fontSize(desktop, "h1"), 0.05, "desktop h1 should be 40px")
+		assert.InDelta(t, 32.0, fontSize(mobile, "h1"), 0.05, "mobile h1 should be 32px")
 	})
 
 	t.Run("article h2 stays larger than h3", func(t *testing.T) {
@@ -104,12 +104,12 @@ func TestMobileTypographyConsistent(t *testing.T) {
 		mobileH2 := fontSize(mobile, ".article-content h2")
 		mobileH3 := fontSize(mobile, ".article-content h3")
 
-		assert.InDelta(t, 32.0, desktopH2, 0.5, "desktop h2 should be 32px")
-		assert.InDelta(t, 28.0, desktopH3, 0.5, "desktop h3 should be 28px")
+		assert.InDelta(t, 26.0, desktopH2, 0.05, "desktop h2 should be 26px")
+		assert.InDelta(t, 21.0, desktopH3, 0.05, "desktop h3 should be 21px")
 		assert.Greater(t, desktopH2, desktopH3, "desktop h2 should be larger than h3")
 
-		assert.InDelta(t, 32.0*k, mobileH2, 0.1, "mobile h2 should be desktop h2 scaled")
-		assert.InDelta(t, 28.0*k, mobileH3, 0.1, "mobile h3 should be desktop h3 scaled")
+		assert.InDelta(t, 23.0, mobileH2, 0.05, "mobile h2 should be 23px")
+		assert.InDelta(t, 19.0, mobileH3, 0.05, "mobile h3 should be 19px")
 		assert.Greater(t, mobileH2, mobileH3, "mobile h2 should be larger than h3")
 	})
 

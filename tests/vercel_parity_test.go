@@ -48,18 +48,20 @@ func TestVercelArticleTypographyAndRhythmParity(t *testing.T) {
 				close(style("html").fontSize, 16 * k, "root font-size");
 				checkType(".site-title", 18 * k, 32 * k, "site title");
 				checkType(".command-trigger", innerWidth <= 960 ? floor13(14) : 16, innerWidth <= 960 ? 20 * k : 24, "search trigger");
-				checkType(".article-body h1", 48 * k, 56 * k, "article h1");
+				// Headings are pinned outside k on a ~1.25 step over the body.
+				const [h1Size, h2Size, h3Size, h4Size] = mobile ? [32, 23, 19, 17] : [40, 26, 21, 18];
+				checkType(".article-body h1", h1Size, h1Size * 56 / 48, "article h1");
 				checkType(".post-meta", floor13(14), 20 * k, "article metadata");
 				// Article body is pinned outside k: 17px desktop/tablet, 16.75px phones.
 				const articleBody = mobile ? 16.75 : 17;
 				checkType(".article-content > p", articleBody, articleBody * 28 / 18, "article body");
 				checkType(".article-content > ul > li", articleBody, articleBody * 28 / 18, "article list item");
-				checkType(".article-content h2", 32 * k, 35.2 * k, "article h2");
-				checkType(".article-content h3", 28 * k, 30.8 * k, "article h3");
-				checkType(".article-content h4", 16 * k, 17.6 * k, "article h4");
+				checkType(".article-content h2", h2Size, h2Size * 1.1, "article h2");
+				checkType(".article-content h3", h3Size, h3Size * 1.1, "article h3");
+				checkType(".article-content h4", h4Size, h4Size * 1.1, "article h4");
 
 				const h1 = style(".article-body h1");
-				close(h1.letterSpacing, -2.88 * k, "h1 tracking");
+				close(h1.letterSpacing, -0.06 * h1Size, "h1 tracking");
 				if (h1.fontWeight !== "450") problems.push("h1 weight: " + h1.fontWeight + " != 450");
 				const h2 = style(".article-content h2");
 				close(h2.paddingTop, 48 * k, "h2 lead padding");
@@ -68,14 +70,15 @@ func TestVercelArticleTypographyAndRhythmParity(t *testing.T) {
 				close(h3.paddingTop, 40 * k, "h3 lead padding");
 				close(h3.marginBottom, 24 * k, "h3 trailing rhythm");
 				const h4 = style(".article-content h4");
-				close(h4.letterSpacing, 1.6 * k, "h4 tracking");
+				close(h4.letterSpacing, 0.1 * h4Size, "h4 tracking");
 				if (h4.fontWeight !== "450") problems.push("h4 weight: " + h4.fontWeight + " != 450");
 				if (!h4.fontFamily.toLowerCase().includes("geist mono")) problems.push("h4 is not Geist Mono");
 
 				checkType(".article-content pre", 16 * k, 24 * k, "code frame");
 				// Deliberate deviation: code blocks are 14/22 (vercel: 13/20).
 				checkType(".article-content pre code", floor13(14), 22 * k, "fenced code");
-				checkType(".article-content p > code", floor13(14), 20 * k, "inline code");
+				// Inline code is a borderless chip that inherits the article line-height ratio.
+				checkType(".article-content p > code", floor13(14), floor13(14) * 28 / 18, "inline code");
 				const pre = style(".article-content pre");
 				close(pre.paddingTop, 20, "code top padding");
 				close(pre.paddingRight, 0, "code right frame padding");
@@ -85,11 +88,12 @@ func TestVercelArticleTypographyAndRhythmParity(t *testing.T) {
 				close(line.paddingLeft, 20, "code row left padding");
 				close(line.paddingRight, 20, "code row right padding");
 				const inline = style(".article-content p > code");
-				close(inline.paddingTop, 4, "inline-code vertical padding");
-				close(inline.paddingRight, 5, "inline-code horizontal padding");
+				close(inline.paddingTop, 0.12 * floor13(14), "inline-code vertical padding");
+				close(inline.paddingRight, 0.34 * floor13(14), "inline-code horizontal padding");
+				if (inline.borderTopStyle !== "none") problems.push("inline code should be borderless");
 
 				const body = document.querySelector(".article-content").getBoundingClientRect();
-				const expectedWidth = Math.min(innerWidth - (mobile ? 36 : 96), 800);
+				const expectedWidth = Math.min(innerWidth - (mobile ? 36 : 96), 760);
 				close(body.width, expectedWidth, "reading column width", 0.6);
 				if (Math.abs(body.left - (innerWidth - body.right)) > 0.6)
 					problems.push("reading column is not horizontally centered");
