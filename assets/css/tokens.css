@@ -68,8 +68,8 @@
   --fs-h1: calc(48px * var(--k));
   --fs-h2: calc(32px * var(--k));
   --fs-h3: calc(28px * var(--k));
-  /* Article body is pinned outside --k: 17.75px desktop/tablet, 16.75px on phones. */
-  --fs-article: 17.75px;
+  /* Article body is pinned outside --k: 17px desktop/tablet, 16.75px on phones. */
+  --fs-article: 17px;
   --lh-article: calc(28 / 18);
   --lh-display: 1.1;
 

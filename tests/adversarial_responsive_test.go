@@ -395,7 +395,7 @@ func TestAdversarialContinuousResponsiveSweep(t *testing.T) {
 						const type = selector => getComputedStyle(document.querySelector(selector));
 						const k = mobile ? 16.5 / 18 : 1;
 						if (Math.abs(parseFloat(type(".article-body h1").fontSize) - 48 * k) > 0.05) problems.push("h1 breakpoint drift");
-						if (Math.abs(parseFloat(type(".article-content > p").fontSize) - (mobile ? 16.75 : 17.75)) > 0.05) problems.push("body breakpoint drift");
+						if (Math.abs(parseFloat(type(".article-content > p").fontSize) - (mobile ? 16.75 : 17)) > 0.05) problems.push("body breakpoint drift");
 						if (Math.abs(parseFloat(type(".article-content pre code").fontSize) - Math.max(13, 14 * k)) > 0.05) problems.push("fenced-code breakpoint drift");
 					}
 					return problems;
