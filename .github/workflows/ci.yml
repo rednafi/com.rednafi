@@ -89,13 +89,10 @@ jobs:
           # go.sum pins playwright-go, which pins the browser build
           key: playwright-${{ runner.os }}-${{ hashFiles('go.sum') }}
 
+      # A cache hit skips system deps too: the runner image already ships Chrome's libraries.
       - name: Install Playwright browsers
         if: steps.cache-playwright.outputs.cache-hit != 'true'
         run: go run github.com/mxschmitt/playwright-go/cmd/playwright install --with-deps chromium
-
-      - name: Install Playwright deps
-        if: steps.cache-playwright.outputs.cache-hit == 'true'
-        run: go run github.com/mxschmitt/playwright-go/cmd/playwright install-deps chromium
 
       - name: Normalize post frontmatter
         run: go run ./scripts/frontmatter

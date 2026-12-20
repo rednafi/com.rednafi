@@ -518,6 +518,12 @@ func TestSiteNavigation(t *testing.T) {
 		assert.True(t, isOpen(), "clicking the search icon opens the palette")
 		require.NoError(t, page.Keyboard().Press("Escape"))
 		assert.Eventually(t, func() bool { return !isOpen() }, time.Second, 20*time.Millisecond)
+		// The close event hands focus back to the trigger a tick later; blur only after that,
+		// or the refocus lands after the blur and / is typed into a button.
+		assert.Eventually(t, func() bool {
+			v, err := page.Evaluate(`() => document.activeElement.matches(".command-trigger")`)
+			return err == nil && v == true
+		}, time.Second, 20*time.Millisecond)
 		require.NoError(t, page.Locator(".command-trigger:visible").Blur())
 		require.NoError(t, page.Keyboard().Press("/"))
 		assert.True(t, isOpen(), "/ opens the palette")
