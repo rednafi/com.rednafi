@@ -1,1365 +1,1365 @@
 {
   "posts": {
     "content/go/testscript_cli.md": {
-      "contentHash": "ad8b662fd3a525247d2a672e0fdc7c9d4abba2b8939d7e60eeec0713924d5ba7",
+      "contentHash": "822e6305887e7b23adec41cf869396099d2049a284be16d9994117be7f3de52e",
       "atUri": "at://did:plc:fgtm2c26vfcj74rfmeggbyqj/site.standard.document/3mnl6iapyv72e",
-      "lastPublished": "2026-11-09T05:50:54.451Z",
+      "lastPublished": "2026-12-20T22:34:36.929Z",
       "slug": "testscript-cli"
     },
     "content/go/txtar.md": {
-      "contentHash": "7a5abea3ff6f6da24c0e963471891ca7f05748205405b6c930eda46baed76d41",
+      "contentHash": "df96e433e3f391150f8fe9225aa63587fdf68a2ee48ae3d4b37c8ce88cab80d8",
       "atUri": "at://did:plc:fgtm2c26vfcj74rfmeggbyqj/site.standard.document/3mnl6iaqkhp2e",
-      "lastPublished": "2026-11-09T05:50:54.869Z",
+      "lastPublished": "2026-12-20T22:34:37.161Z",
       "slug": "txtar"
     },
     "content/go/typesafe_slogging.md": {
-      "contentHash": "8e6d120a81b8ef7119e827e2dcce827b20c61eb67425cfd5525e5f6dcd5b53cb",
+      "contentHash": "d0686ee68f000de7468797890b15102db043c06dd2e4c9da439870f2a681ea7f",
       "atUri": "at://did:plc:fgtm2c26vfcj74rfmeggbyqj/site.standard.document/3mnl6iar24h2o",
-      "lastPublished": "2026-11-09T05:50:55.387Z",
+      "lastPublished": "2026-12-20T22:34:37.515Z",
       "slug": "typesafe-slogging"
     },
     "content/go/hoist_wire_plumb.md": {
-      "contentHash": "101f7ed7257d419726803fe03628371a18fc2a2d8f02994bd67968ebc68f5323",
+      "contentHash": "7b422cf2ec508d3ad5622826bad73c8a4a83e83de2f1421fbd26891f92784dc5",
       "atUri": "at://did:plc:fgtm2c26vfcj74rfmeggbyqj/site.standard.document/3mnl6iarjm42o",
-      "lastPublished": "2026-11-09T05:50:55.806Z",
+      "lastPublished": "2026-12-20T22:34:37.764Z",
       "slug": "hoist-wire-plumb"
     },
     "content/go/closure_mutable_refs.md": {
-      "contentHash": "2b55dce31b87f23307b6a16eb5b73fd1d012fa8fdbed0bb9f9433d8c0f9fef11",
+      "contentHash": "7066df8b1064dc4ff4129c8fae9ab759230727c79863998923e17244ac77c19b",
       "atUri": "at://did:plc:fgtm2c26vfcj74rfmeggbyqj/site.standard.document/3mnl6iaryep2a",
-      "lastPublished": "2026-11-09T05:50:56.343Z",
+      "lastPublished": "2026-12-20T22:34:38.049Z",
       "slug": "closure-mutable-refs"
     },
     "content/shards/2026/04/go_uuid.md": {
-      "contentHash": "6af2c6e583c5fb12373ef3f4025945fbe00f8d0f0fb642e466fcf78a65897272",
+      "contentHash": "bbec496529bc6f2a6f357aeae628003dcb875c936ea9e09d4b0b84765cc00b01",
       "atUri": "at://did:plc:fgtm2c26vfcj74rfmeggbyqj/site.standard.document/3mnl6iasgzl26",
-      "lastPublished": "2026-11-16T19:30:07.905Z",
+      "lastPublished": "2026-12-20T22:34:38.269Z",
       "slug": "go-uuid"
     },
     "content/go/struct_tags.md": {
-      "contentHash": "85fe991c41fa3ba2ee67c44898c6ed6fb051dbc587075737e36e0c6f07563259",
+      "contentHash": "4b58c580ec6bde36145fdeec373324c735a7d151269736de234b448c7b1210b9",
       "atUri": "at://did:plc:fgtm2c26vfcj74rfmeggbyqj/site.standard.document/3mnl6iasvmq2s",
-      "lastPublished": "2026-11-09T05:50:57.215Z",
+      "lastPublished": "2026-12-20T22:34:38.593Z",
       "slug": "struct-tags"
     },
     "content/go/error_translation.md": {
-      "contentHash": "ca7e9f0aac537497e96a2ed53d1717f3409492ff0d45c9b1b79f0b80d69b561c",
+      "contentHash": "dda5dc9d8bb679049239b938282357920d2c3e5b66ceaa25b5105314579788cc",
       "atUri": "at://did:plc:fgtm2c26vfcj74rfmeggbyqj/site.standard.document/3mnl6iate732j",
-      "lastPublished": "2026-11-09T05:50:57.677Z",
+      "lastPublished": "2026-12-20T22:34:38.819Z",
       "slug": "error-translation"
     },
     "content/shards/2026/04/dynamo.md": {
-      "contentHash": "0d124370ae9cc5d17f1916fb696ecb42ad2f93e5697333885fc441ae2a0d93a8",
+      "contentHash": "1318d6fa71329407f9acbe1f5396f47cf5e7cb39d2d679335f494935c603bd70",
       "atUri": "at://did:plc:fgtm2c26vfcj74rfmeggbyqj/site.standard.document/3mnl6iattwy2z",
-      "lastPublished": "2026-11-09T05:50:58.063Z",
+      "lastPublished": "2026-12-20T22:34:39.045Z",
       "slug": "dynamo"
     },
     "content/shards/2026/04/no_stacked_loglines.md": {
-      "contentHash": "075657c3b6b4f0a4a99e6fc869f13ca18570a246afc8ae2ecdf29d4a4784ee1d",
+      "contentHash": "b1a45c4c042bbd735a92a251aa4b1e06a6a56478aaaf517f3b010a19d6f9a7b8",
       "atUri": "at://did:plc:fgtm2c26vfcj74rfmeggbyqj/site.standard.document/3mnl6iaubml26",
-      "lastPublished": "2026-11-09T05:50:58.492Z",
+      "lastPublished": "2026-12-20T22:34:39.374Z",
       "slug": "no-stacked-loglines"
     },
     "content/shards/2026/03/ideal_dispatch_mechanism.md": {
-      "contentHash": "3c2d76d39c743fe6cdac7a9b6c8fdfc0ade14fabd7f6a6530d684c26a94973b1",
+      "contentHash": "e21758115f184736bfbe32118638cd40ca9eb074f316009dcb39eae02656efce",
       "atUri": "at://did:plc:fgtm2c26vfcj74rfmeggbyqj/site.standard.document/3mnl6iaupby2z",
-      "lastPublished": "2026-11-09T05:50:58.959Z",
+      "lastPublished": "2026-12-20T22:34:39.594Z",
       "slug": "ideal-dispatch-mechanism"
     },
     "content/shards/2026/03/background_jobs_inherited_fd.md": {
-      "contentHash": "b707014dfa7b4639870fed8f750517abb0c274ea672eb294b26c7bd99e0c5d8a",
+      "contentHash": "914fd97a78a95a79cd5232a0c4f77982f4042f8ba220c5078013a310c91a1694",
       "atUri": "at://did:plc:fgtm2c26vfcj74rfmeggbyqj/site.standard.document/3mnl6iav2we2u",
-      "lastPublished": "2026-11-09T05:50:59.385Z",
+      "lastPublished": "2026-12-20T22:34:39.811Z",
       "slug": "background-jobs-inherited-fd"
     },
     "content/go/testing_unary_grpc_services.md": {
-      "contentHash": "5b9b9fd16db34484840259a81b044df129d7230a19f102a339dcba5a9d1b04e1",
+      "contentHash": "af5127dec72ad26a9c8508faed191d7aed29a89de1b8041a1bf98d383b4e8aa5",
       "atUri": "at://did:plc:fgtm2c26vfcj74rfmeggbyqj/site.standard.document/3mnl6iavilu2u",
-      "lastPublished": "2026-11-09T05:50:59.882Z",
+      "lastPublished": "2026-12-20T22:34:40.056Z",
       "slug": "testing-unary-grpc-services"
     },
     "content/go/repo_txn_uow.md": {
-      "contentHash": "28ec14a9765d82b577b50d36844ee4fb73099da45d7109dcbe5af5cf81a1b01c",
+      "contentHash": "ceff34e4d489eafae9011ede3d85b856524c55881585aa14f554ab002a3c84cf",
       "atUri": "at://did:plc:fgtm2c26vfcj74rfmeggbyqj/site.standard.document/3mnl6iavwe326",
-      "lastPublished": "2026-11-09T05:51:00.381Z",
+      "lastPublished": "2026-12-20T22:34:40.310Z",
       "slug": "repo-txn-uow"
     },
     "content/shards/2026/03/transactions_with_repository_pattern.md": {
-      "contentHash": "ca9c2dcea37e2d908034c98141b6fbd309f9cbd759b21aa83cf7abf530a9db89",
+      "contentHash": "e1832281d255ecb848ed7255787e3eb1692c957290f6125fbb16c2df51342e0b",
       "atUri": "at://did:plc:fgtm2c26vfcj74rfmeggbyqj/site.standard.document/3mnl6ic7jg72o",
-      "lastPublished": "2026-11-09T05:51:00.833Z",
+      "lastPublished": "2026-12-20T22:34:40.544Z",
       "slug": "transactions-with-repository-pattern"
     },
     "content/shards/2026/03/user_id_through_context.md": {
-      "contentHash": "5597bc70475a5cbf6dc3fdeb9caa8afbc44571d24d3a1e4a703a4e878ed5256f",
+      "contentHash": "943584cb038d8452e0fb3852a173b4f261fdebf416c140aa447185cd5950befa",
       "atUri": "at://did:plc:fgtm2c26vfcj74rfmeggbyqj/site.standard.document/3mnl6iccmzp2o",
-      "lastPublished": "2026-11-09T05:51:01.261Z",
+      "lastPublished": "2026-12-20T22:34:40.768Z",
       "slug": "user-id-through-context"
     },
     "content/shards/2026/03/what_belongs_in_go_context_values.md": {
-      "contentHash": "92090527256b733a9ba58f679aff64fa2c5a68b61d9069acf2118c3880f1fdc1",
+      "contentHash": "ab6036006fda9d3af1f838ee93088412bdc1aac8def42cb9858ec508ad2e87b6",
       "atUri": "at://did:plc:fgtm2c26vfcj74rfmeggbyqj/site.standard.document/3mnl6icdmbd26",
-      "lastPublished": "2026-11-09T05:51:01.741Z",
+      "lastPublished": "2026-12-20T22:34:40.986Z",
       "slug": "what-belongs-in-go-context-values"
     },
     "content/shards/2026/03/repository_layer_over_sqlc.md": {
-      "contentHash": "4653d5eada5c4abae44c8115d64f62f3221e67a1ee71dfc05a82da53e8df76c3",
+      "contentHash": "71ed0aa7d58f8ade52c6d03bf075f169020e89bd2717cdf95801564c813b40b4",
       "atUri": "at://did:plc:fgtm2c26vfcj74rfmeggbyqj/site.standard.document/3mnl6icdzwq2z",
-      "lastPublished": "2026-11-09T05:51:02.128Z",
+      "lastPublished": "2026-12-20T22:34:41.213Z",
       "slug": "repository-layer-over-sqlc"
     },
     "content/go/wrap_grpc_client.md": {
-      "contentHash": "e411d306d864823df0aeb40b9e1385bcca95fc0b8b45382b3aed1c90f83d9312",
+      "contentHash": "206f76245e55aaf4e14c9bb8f89ead3b0e7839c4b75aff08dcb9ef02d73e741f",
       "atUri": "at://did:plc:fgtm2c26vfcj74rfmeggbyqj/site.standard.document/3mnl6icegj42o",
-      "lastPublished": "2026-11-09T05:51:02.589Z",
+      "lastPublished": "2026-12-20T22:34:41.427Z",
       "slug": "wrap-grpc-client"
     },
     "content/shards/2026/03/etcd_codebase.md": {
-      "contentHash": "6e8944797ea2e2426ce5ca67c60c8ef9460341900ee11aedd5a5434878934c33",
+      "contentHash": "aa6de5d419822204cf333b97b5e49b31b8ed7d565c9a3552b31dbb66d50c5a62",
       "atUri": "at://did:plc:fgtm2c26vfcj74rfmeggbyqj/site.standard.document/3mnl6iceuad2u",
-      "lastPublished": "2026-11-09T05:51:02.995Z",
+      "lastPublished": "2026-12-20T22:34:41.677Z",
       "slug": "etcd-codebase"
     },
     "content/go/to_wrap_or_not_to_wrap.md": {
-      "contentHash": "cda8c0b1d98fb5b2e702265c59f2970de0e13f8101b277e6f0011b4223753e16",
+      "contentHash": "3be56ffadec61f220c76b51494f591d7636cb19119de7c02617751cfaee87e3a",
       "atUri": "at://did:plc:fgtm2c26vfcj74rfmeggbyqj/site.standard.document/3mnl6icfcvq2s",
-      "lastPublished": "2026-11-09T05:51:03.446Z",
+      "lastPublished": "2026-12-20T22:34:41.931Z",
       "slug": "to-wrap-or-not-to-wrap"
     },
     "content/go/mutex_closure.md": {
-      "contentHash": "10084a8c51436eb76a4e72004b25419ec3ddc775abaf0b3ce456dce67da723a3",
+      "contentHash": "397fc565324f8a498233b0fa702d3fce7e2f3fed53b88d7e2eb89b9a38754e82",
       "atUri": "at://did:plc:fgtm2c26vfcj74rfmeggbyqj/site.standard.document/3mnl6icfpks2y",
-      "lastPublished": "2026-11-09T05:51:03.899Z",
+      "lastPublished": "2026-12-20T22:34:42.365Z",
       "slug": "mutex-closure"
     },
     "content/go/context_cancellation_cause.md": {
-      "contentHash": "c9506c4e39735031d4eb8fca5496add959d58492f31665cf3423dc9a365ecefa",
+      "contentHash": "99cd3400a19054c7ae94c84326b39eedd0731bc469e615848489bc8a4070a976",
       "atUri": "at://did:plc:fgtm2c26vfcj74rfmeggbyqj/site.standard.document/3mnl6icg5ae2u",
-      "lastPublished": "2026-11-09T05:51:04.327Z",
+      "lastPublished": "2026-12-20T22:34:42.630Z",
       "slug": "context-cancellation-cause"
     },
     "content/go/structured_concurrency.md": {
-      "contentHash": "c4bb90a95ab10ab42f82bf9c83d8054e25a26ec6a04973576a898f32b61278d2",
+      "contentHash": "59a742c76e46de1fa8d2948949b813e9c3a2ee5fa33c1c005eca9c7e08f0b3cc",
       "atUri": "at://did:plc:fgtm2c26vfcj74rfmeggbyqj/site.standard.document/3mnl6icgznp2o",
-      "lastPublished": "2026-11-09T05:51:04.764Z",
+      "lastPublished": "2026-12-20T22:34:42.906Z",
       "slug": "structured-concurrency"
     },
     "content/go/mocking_libraries_bleh.md": {
-      "contentHash": "4597c463469869497a301b0ab0aeb2bdde6bc9e6678b1f898abf5b5d31c7927f",
+      "contentHash": "04e0913a52c8b601aaec604d3febb6b209861260ebb00f1c8de66cff2a35cf84",
       "atUri": "at://did:plc:fgtm2c26vfcj74rfmeggbyqj/site.standard.document/3mnl6icho3l2e",
-      "lastPublished": "2026-11-09T05:51:05.762Z",
+      "lastPublished": "2026-12-20T22:34:43.159Z",
       "slug": "mocking-libraries-bleh"
     },
     "content/system/tap_compare_testing.md": {
-      "contentHash": "5d2d3e8429521394798994b8d07b2627d055c1ed45db01850ad3452c764fa110",
+      "contentHash": "869bf43a5afd7e5d6dda9fc9d6768399b3f90f061b6518f556021cc7490bddd7",
       "atUri": "at://did:plc:fgtm2c26vfcj74rfmeggbyqj/site.standard.document/3mnl6ici5pd2u",
-      "lastPublished": "2026-11-09T05:51:06.341Z",
+      "lastPublished": "2026-12-20T22:34:43.470Z",
       "slug": "tap-compare-testing"
     },
     "content/go/splintered_failure_modes.md": {
-      "contentHash": "2c03dbbd1b26f80d8d26cb3e9bdbd995249856858c10e592c41f7f0118f5b22b",
+      "contentHash": "afa4a5f659bd9b9058f4f8166462dc1e8a61fe254632b6f5452623a89bc46583",
       "atUri": "at://did:plc:fgtm2c26vfcj74rfmeggbyqj/site.standard.document/3mnl6idbtw72b",
-      "lastPublished": "2026-11-09T05:51:06.877Z",
+      "lastPublished": "2026-12-20T22:34:43.717Z",
       "slug": "splintered-failure-modes"
     },
     "content/go/test_subprocesses.md": {
-      "contentHash": "f611a51ab8343af49b79e75d8fe8386c381ffe6ee9f768de89531ebe44be34bc",
+      "contentHash": "5c98c82fc7162ae62f3d4ccf5b4772f21d9db46fdad136f2b3d3ec1702fdc335",
       "atUri": "at://did:plc:fgtm2c26vfcj74rfmeggbyqj/site.standard.document/3mnl6ideoqs2p",
-      "lastPublished": "2026-11-09T05:51:07.363Z",
+      "lastPublished": "2026-12-20T22:34:43.942Z",
       "slug": "test-subprocesses"
     },
     "content/go/interface_segregation.md": {
-      "contentHash": "f9233cadd6076362ead46ae7d80ed6a563ccded210a925406e88ff5624b6aefb",
+      "contentHash": "4b28aa0dba821de2cad7a980c6f0630a951d6f56f85f41234b5dc9ee9d5da2d8",
       "atUri": "at://did:plc:fgtm2c26vfcj74rfmeggbyqj/site.standard.document/3mnl6idf3h22p",
-      "lastPublished": "2026-11-09T05:51:07.900Z",
+      "lastPublished": "2026-12-20T22:34:44.156Z",
       "slug": "interface-segregation"
     },
     "content/go/avoid_context_key_collisions.md": {
-      "contentHash": "36aad7c4bb341be007cba1dcfbc9d0d9ed0ad37d70daeac0d5f81804275d72d2",
+      "contentHash": "f26b826eaa125d56e799346666b31a166e18d7f1e9dd231d6da26652194a02b8",
       "atUri": "at://did:plc:fgtm2c26vfcj74rfmeggbyqj/site.standard.document/3mnl6ieekd726",
-      "lastPublished": "2026-11-09T05:51:08.449Z",
+      "lastPublished": "2026-12-20T22:34:44.383Z",
       "slug": "avoid-context-key-collisions"
     },
     "content/go/organizing_tests.md": {
-      "contentHash": "b35a5440fd0a3172cd1b4cca14daa40274d8e284384e896f614a7d7ba618698b",
+      "contentHash": "d18967277597ca907473993911e2e4e270688a867f87d2084f210adb39e6235d",
       "atUri": "at://did:plc:fgtm2c26vfcj74rfmeggbyqj/site.standard.document/3mnl6ieh3gy2z",
-      "lastPublished": "2026-11-09T05:51:09.029Z",
+      "lastPublished": "2026-12-20T22:34:44.632Z",
       "slug": "organizing-tests"
     },
     "content/go/subtest_grouping.md": {
-      "contentHash": "03285928801791d2a90ecafddc8954ca8a5ed2c3faac7d522d65f8e6937c50af",
+      "contentHash": "d6f4defea8ab3e9e4b2f4109ab95a5c198849abc321c517366fabfa2f17760f3",
       "atUri": "at://did:plc:fgtm2c26vfcj74rfmeggbyqj/site.standard.document/3mnl6iehi4x2e",
-      "lastPublished": "2026-11-09T05:51:09.566Z",
+      "lastPublished": "2026-12-20T22:34:44.871Z",
       "slug": "subtest-grouping"
     },
     "content/go/app_structure.md": {
-      "contentHash": "715286cf65431be08f4de2da82e7985adc788581c350d184a0551fbda3025b48",
+      "contentHash": "dec0c846f46ab25f26457c06f1f71d6f8ad4d78681975a4d5000f837aaa8b7e9",
       "atUri": "at://did:plc:fgtm2c26vfcj74rfmeggbyqj/site.standard.document/3mnl6iehuqs2y",
-      "lastPublished": "2026-11-09T05:51:10.106Z",
+      "lastPublished": "2026-12-20T22:34:45.117Z",
       "slug": "app-structure"
     },
     "content/go/test_state_not_interactions.md": {
-      "contentHash": "166df5d968a36db50401ab039c5d70a48cda105ffab0f9d8130537e04ddd486c",
+      "contentHash": "cc011b8db19ba0d3298e557549e0da967ce7f2cda5ada6857bf9db95760998bb",
       "atUri": "at://did:plc:fgtm2c26vfcj74rfmeggbyqj/site.standard.document/3mnl6ieibh22y",
-      "lastPublished": "2026-11-09T05:51:10.612Z",
+      "lastPublished": "2026-12-20T22:34:45.403Z",
       "slug": "test-state-not-interactions"
     },
     "content/go/early_return_and_goroutine_leak.md": {
-      "contentHash": "e7e30312a43a5af837718e76757a08e83c062676bdac3e956aa2ae78cd277690",
+      "contentHash": "aed584100c75b52be103c93975ce454e8db72597cc5ca5a853a6a06a02a48c31",
       "atUri": "at://did:plc:fgtm2c26vfcj74rfmeggbyqj/site.standard.document/3mnl6ietlpt2e",
-      "lastPublished": "2026-11-09T05:51:11.176Z",
+      "lastPublished": "2026-12-20T22:34:45.646Z",
       "slug": "early-return-and-goroutine-leak"
     },
     "content/go/lifecycle_management_in_tests.md": {
-      "contentHash": "2df6adaaae8bedb271f03e09737875ef0672bae6b6271610fae71a48fd1b1948",
+      "contentHash": "3aebdcca8a4d4645bf091d704502a96d6eec49d33eece1f87819de347453bee9",
       "atUri": "at://did:plc:fgtm2c26vfcj74rfmeggbyqj/site.standard.document/3mnl6ievo5u2u",
-      "lastPublished": "2026-11-09T05:51:11.713Z",
+      "lastPublished": "2026-12-20T22:34:45.942Z",
       "slug": "lifecycle-management-in-tests"
     },
     "content/go/gateway_pattern.md": {
-      "contentHash": "7f4b6e0ab485ebd8a36c101a017762cfef8d692abe5a25e4c0aae6e4a8dedbe6",
+      "contentHash": "5aadcc09150777609fb0a7d4de5f0fb053363e2e8ecbedf4f90aefef1e48df2e",
       "atUri": "at://did:plc:fgtm2c26vfcj74rfmeggbyqj/site.standard.document/3mnl6iew3vp2e",
-      "lastPublished": "2026-11-09T05:51:12.234Z",
+      "lastPublished": "2026-12-20T22:34:46.198Z",
       "slug": "gateway-pattern"
     },
     "content/go/test_config_with_flags.md": {
-      "contentHash": "bd2b80b22664de89d69837c33ceb62e011fcd7462748b8a3632ba392e3a983c7",
+      "contentHash": "1b2fd6f6f2b5f11f2cfedd3a5eb0ae12de6a90ca51574d448f1ae5166dbbecd5",
       "atUri": "at://did:plc:fgtm2c26vfcj74rfmeggbyqj/site.standard.document/3mnl6ifk6gd2u",
-      "lastPublished": "2026-11-09T05:51:12.731Z",
+      "lastPublished": "2026-12-20T22:34:46.427Z",
       "slug": "test-config-with-flags"
     },
     "content/go/di_frameworks_bleh.md": {
-      "contentHash": "10d3ee42a75ac48d1e55417d2d71d4a373b59a88ef46b318b358676e83aed3c6",
+      "contentHash": "feac5e92c73bd10ca07be9bf4dbee456136da3bbe767eeab78dd2fbce5d536de",
       "atUri": "at://did:plc:fgtm2c26vfcj74rfmeggbyqj/site.standard.document/3mnl6ifouv326",
-      "lastPublished": "2026-11-09T05:51:13.268Z",
+      "lastPublished": "2026-12-20T22:34:46.711Z",
       "slug": "di-frameworks-bleh"
     },
     "content/go/prevent_struct_copies.md": {
-      "contentHash": "16232b24517ab6be5df15a8a72b6e499c9f2fd0701c5c46346d7536278c70578",
+      "contentHash": "e3fc9c7c86cda6b6bbb06c6cc53a6edd24430f1c320e2295ec01ae92558568fa",
       "atUri": "at://did:plc:fgtm2c26vfcj74rfmeggbyqj/site.standard.document/3mnl6ifpbkx2e",
-      "lastPublished": "2026-11-09T05:51:13.821Z",
+      "lastPublished": "2026-12-20T22:34:46.933Z",
       "slug": "prevent-struct-copies"
     },
     "content/go/tool_directive.md": {
-      "contentHash": "5bcdcb5eb00131f51fca5cb7996e4ae084021266127bb1223088ea294d25c840",
+      "contentHash": "64b7dd5468e5e47cd31b22712284dbab722bcaf4a2c7a7749b8bc099ed8633f3",
       "atUri": "at://did:plc:fgtm2c26vfcj74rfmeggbyqj/site.standard.document/3mnl6ifpp4x2b",
-      "lastPublished": "2026-11-09T05:51:14.353Z",
+      "lastPublished": "2026-12-20T22:34:47.184Z",
       "slug": "tool-directive"
     },
     "content/go/capture_console_output.md": {
-      "contentHash": "11617de6445fc63e34477cc5da2be300fc1aa9079cd109b0db6f36e2ab9f5b58",
+      "contentHash": "265fa16a1145f3758c24389fb2db079c25bcd781bfe38d1e250fedbdf62f440f",
       "atUri": "at://did:plc:fgtm2c26vfcj74rfmeggbyqj/site.standard.document/3mnl6ifq3uy26",
-      "lastPublished": "2026-11-09T05:51:14.841Z",
+      "lastPublished": "2026-12-20T22:34:47.386Z",
       "slug": "capture-console-output"
     },
     "content/go/deferred_teardown_closure.md": {
-      "contentHash": "134a9c4caa28915118bdf400704e83ae6ca00e13ace36418256ddcb5edc4c289",
+      "contentHash": "4ddc9863a38b9a1b8f78e1209022f89030d894d37c165ca289904404764754e8",
       "atUri": "at://did:plc:fgtm2c26vfcj74rfmeggbyqj/site.standard.document/3mnl6ifqina2z",
-      "lastPublished": "2026-11-09T05:51:15.508Z",
+      "lastPublished": "2026-12-20T22:34:47.638Z",
       "slug": "deferred-teardown-closure"
     },
     "content/go/sort_slice.md": {
-      "contentHash": "18459e4edeabb0b40946f2e982b9fca5e064294f1ccd7215b420e176797e5852",
+      "contentHash": "17c1e935253ce757ed80b0c7a4903c80f895881bfe05571c3314748977fd3e77",
       "atUri": "at://did:plc:fgtm2c26vfcj74rfmeggbyqj/site.standard.document/3mnl6igauwn2o",
-      "lastPublished": "2026-11-09T05:51:16.072Z",
+      "lastPublished": "2026-12-20T22:34:47.929Z",
       "slug": "sort-slice"
     },
     "content/go/nil_interface_comparison.md": {
-      "contentHash": "339fedd50fabbfb5d81661e2248c4785bdf3784a4c7529b0c22539a902487b17",
+      "contentHash": "4ce6479cc8ea2af70a0aa674d5a58ffee1526d6eb9c2dd9f3c952c9b7b1bd507",
       "atUri": "at://did:plc:fgtm2c26vfcj74rfmeggbyqj/site.standard.document/3mnl6ige4h52o",
-      "lastPublished": "2026-11-09T05:51:16.541Z",
+      "lastPublished": "2026-12-20T22:34:48.171Z",
       "slug": "nil-interface-comparison"
     },
     "content/go/middleware_vs_delegation.md": {
-      "contentHash": "beba72c4f5eb12c3d38468b4a8067d041e8ba2a5c9bc3792ef604e6bb7f693ce",
+      "contentHash": "a6304b4315e6eeeed4317246e09d0330b6e2ff9e0a4e93ccc6c598d8d8b327a4",
       "atUri": "at://did:plc:fgtm2c26vfcj74rfmeggbyqj/site.standard.document/3mnl6igen442u",
-      "lastPublished": "2026-11-09T05:51:17.075Z",
+      "lastPublished": "2026-12-20T22:34:48.417Z",
       "slug": "middleware-vs-delegation"
     },
     "content/go/io_reader_signature.md": {
-      "contentHash": "3264fccdf110e3cf7f1bbbccb5d6de3ddea3b0b7d4de7908e001f63a949a84d8",
+      "contentHash": "ad534028b40c2feb3a2ae15bbf96b742637ecf4e3ab2976cce6e591cb959635f",
       "atUri": "at://did:plc:fgtm2c26vfcj74rfmeggbyqj/site.standard.document/3mnl6igf4pk2y",
-      "lastPublished": "2026-11-09T05:51:17.582Z",
+      "lastPublished": "2026-12-20T22:34:48.650Z",
       "slug": "io-reader-signature"
     },
     "content/go/slice_gotchas.md": {
-      "contentHash": "dfa7bff804479b8b15b9f62b1a8bdb6b914cff96fc97b871877dde0690b09554",
+      "contentHash": "d3c4f798b484849408a45f33ff507617aec6522226ce468b6c5c5c3a69e2ad81",
       "atUri": "at://did:plc:fgtm2c26vfcj74rfmeggbyqj/site.standard.document/3mnl6igfkhh2e",
-      "lastPublished": "2026-11-09T05:51:18.059Z",
+      "lastPublished": "2026-12-20T22:34:48.889Z",
       "slug": "slice-gotchas"
     },
     "content/zephyr/domain_knowledge_dilemma.md": {
-      "contentHash": "37cac4d404e328fb3864d144c41d5192c8c09570ad26e96af93b74ce4b134f77",
+      "contentHash": "ce26b955b99df61250b7074c4ba81b8a04f5e2dcc9e73b334133ffbf5962cd99",
       "atUri": "at://did:plc:fgtm2c26vfcj74rfmeggbyqj/site.standard.document/3mnl6igfyz22p",
-      "lastPublished": "2026-11-09T05:51:18.559Z",
+      "lastPublished": "2026-12-20T22:34:49.086Z",
       "slug": "domain-knowledge-dilemma"
     },
     "content/misc/hierarchical_rate_limiting.md": {
-      "contentHash": "3c9c77f7a6d08ffa9b397aedb7d9aca620f5c95f27be7be8655def27e84bfbee",
+      "contentHash": "d0ef74f7ba45e6373c7d63f48453ed59a7b414f68c69765646d16cac510ad72b",
       "atUri": "at://did:plc:fgtm2c26vfcj74rfmeggbyqj/site.standard.document/3mnl6iggfov2o",
-      "lastPublished": "2026-11-09T05:51:19.060Z",
+      "lastPublished": "2026-12-20T22:34:49.350Z",
       "slug": "hierarchical-rate-limiting"
     },
     "content/misc/dynamic_shell_variables.md": {
-      "contentHash": "d06424e3bff4398e39655b2d021d5d169fdf64c393ca5175b3da3576687ce20b",
+      "contentHash": "4796eaa070da5502601dc7f6b7bbd8c839668ca16c433e9e2dd8314bf03ffd5b",
       "atUri": "at://did:plc:fgtm2c26vfcj74rfmeggbyqj/site.standard.document/3mnl6iggtga26",
-      "lastPublished": "2026-11-09T05:51:19.593Z",
+      "lastPublished": "2026-12-20T22:34:49.605Z",
       "slug": "dynamic-shell-variables"
     },
     "content/misc/link_blog.md": {
-      "contentHash": "42294300827212f318f620455b29f5d032bf21385a46b5b9e2b20d776baccee9",
+      "contentHash": "6b33f9ac1a9065439ec3538896a6235f682cf32c760e575a2bf3e734d8bc056b",
       "atUri": "at://did:plc:fgtm2c26vfcj74rfmeggbyqj/site.standard.document/3mnl6igvfay2s",
-      "lastPublished": "2026-11-09T05:51:20.077Z",
+      "lastPublished": "2026-12-20T22:34:49.815Z",
       "slug": "link-blog"
     },
     "content/misc/run_single_instance.md": {
-      "contentHash": "12a6c0a3297f764a4146e865f27b5c48b04e3ef3c827ba43788be268566cf585",
+      "contentHash": "ac146fbbb17a3a1754b9b236734b0a5cb7171c97cea124392136536fc7e9c354",
       "atUri": "at://did:plc:fgtm2c26vfcj74rfmeggbyqj/site.standard.document/3mnl6ih2kca2s",
-      "lastPublished": "2026-11-09T05:51:20.524Z",
+      "lastPublished": "2026-12-20T22:34:50.115Z",
       "slug": "run-single-instance"
     },
     "content/go/func_types_and_smis.md": {
-      "contentHash": "17e13e3c93f8d0e36b60e8d4ca54a0bfb18098268abcaa3cc393df7970535a6c",
+      "contentHash": "2a21cc2069d095500df951be7608de8f5cc5e2ddf694f0bc1d62155c0cb4c4e5",
       "atUri": "at://did:plc:fgtm2c26vfcj74rfmeggbyqj/site.standard.document/3mnl6ih3bs72o",
-      "lastPublished": "2026-11-09T05:51:20.941Z",
+      "lastPublished": "2026-12-20T22:34:50.335Z",
       "slug": "func-types-and-smis"
     },
     "content/misc/ssh_saga.md": {
-      "contentHash": "22be228781d135714fe7a60dcfda9191303c747dac5b58c04151e3cafe030fbf",
+      "contentHash": "9e4650f7f2fbc31c3bcc51c2d2442408550e5772cd6fbd94aeb33493b8994711",
       "atUri": "at://did:plc:fgtm2c26vfcj74rfmeggbyqj/site.standard.document/3mnl6ih3pdh2b",
-      "lastPublished": "2026-11-09T05:51:21.407Z",
+      "lastPublished": "2026-12-20T22:34:50.547Z",
       "slug": "ssh-saga"
     },
     "content/python/inject_pytest_fixture.md": {
-      "contentHash": "5c280d7e2ecc46dfcf1adcd315e4c3df2250acb704d8067dfa91096fcacc66a3",
+      "contentHash": "86ed2c1a5964b5e565271e3e7964fe5b386ad64fd2e39d3181c374f4d9dde9ac",
       "atUri": "at://did:plc:fgtm2c26vfcj74rfmeggbyqj/site.standard.document/3mnl6ih47wn2o",
-      "lastPublished": "2026-11-09T05:51:21.834Z",
+      "lastPublished": "2026-12-20T22:34:50.769Z",
       "slug": "inject-pytest-fixture"
     },
     "content/python/typing_override.md": {
-      "contentHash": "954d66e88b6480d58395655abfadf1b16accd0da1e725f850dbdf8f6e44165eb",
+      "contentHash": "73aa3d89f6c85d3a847fa5a9d086c16e65bb15e2e57d6ee540f51145b58e1661",
       "atUri": "at://did:plc:fgtm2c26vfcj74rfmeggbyqj/site.standard.document/3mnl6ih5nxd26",
-      "lastPublished": "2026-11-09T05:51:22.316Z",
+      "lastPublished": "2026-12-20T22:34:51.011Z",
       "slug": "typing-override"
     },
     "content/python/module_getattr.md": {
-      "contentHash": "c2ac0521ddd1af79f24fd4648b7fd670d2d4f6aedb79aa1674c6f7ac9ce99873",
+      "contentHash": "66e6aab84d588d3df3e791ae3b9e7cacebc0e19288a642ab3e256a4b8eb154ce",
       "atUri": "at://did:plc:fgtm2c26vfcj74rfmeggbyqj/site.standard.document/3mnl6ih6rzi26",
-      "lastPublished": "2026-11-09T05:51:22.747Z",
+      "lastPublished": "2026-12-20T22:34:51.275Z",
       "slug": "module-getattr"
     },
     "content/misc/docker_mount.md": {
-      "contentHash": "e5e59f9fcb11fc63b578ff83ebf6afc6f3e0ce092b98e17cb61447cc33d3e516",
+      "contentHash": "3141b86b79ff1af497c4c6047a45241a828c42c74bc654a09f5d753608b69a73",
       "atUri": "at://did:plc:fgtm2c26vfcj74rfmeggbyqj/site.standard.document/3mnl6ih76pt2e",
-      "lastPublished": "2026-11-09T05:51:23.160Z",
+      "lastPublished": "2026-12-20T22:34:51.475Z",
       "slug": "docker-mount"
     },
     "content/go/topological_sort.md": {
-      "contentHash": "814c7a2dcea63ccf96f2cc1c5cffa27547facd1f9b6d1f67c56fbbd72663f2ed",
+      "contentHash": "2420ce9e3ade91d93b0a0dc1aec4354eac33a96e6497810f33c0a9039d3e8401",
       "atUri": "at://did:plc:fgtm2c26vfcj74rfmeggbyqj/site.standard.document/3mnl6ih7s732e",
-      "lastPublished": "2026-11-09T05:51:23.576Z",
+      "lastPublished": "2026-12-20T22:34:51.791Z",
       "slug": "topological-sort"
     },
     "content/go/circuit_breaker.md": {
-      "contentHash": "8f06563e8411f31de3683c0e3cb9a8e218d9c77e2abdc9bc629bd0cb9c076ba5",
+      "contentHash": "9d39c7426893223690d971382a85723eb04fc674effd746ead5c274f76838b76",
       "atUri": "at://did:plc:fgtm2c26vfcj74rfmeggbyqj/site.standard.document/3mnl6iha7yp2o",
-      "lastPublished": "2026-11-09T05:51:23.992Z",
+      "lastPublished": "2026-12-20T22:34:52.036Z",
       "slug": "circuit-breaker"
     },
     "content/misc/direnv.md": {
-      "contentHash": "135b664ab026bcff3dfab7a47f15edf015cda84720f08a05966b573f6388ac8f",
+      "contentHash": "b81f6cafb61f2c6df340c5eae60fffb1b1170741c6afa041511a1c897cedba8d",
       "atUri": "at://did:plc:fgtm2c26vfcj74rfmeggbyqj/site.standard.document/3mnl6ihbc232j",
-      "lastPublished": "2026-11-09T05:51:24.389Z",
+      "lastPublished": "2026-12-20T22:34:52.270Z",
       "slug": "direnv"
     },
     "content/misc/notes_on_event_driven_systems.md": {
-      "contentHash": "2ff9c7cfb249f62a17ed8140e30f362a79701bc96d6a9cf155a8193dc2d72da9",
+      "contentHash": "e39057a4998118d6ff8be8effb162709c92c9af928a533aa29b549885f272be2",
       "atUri": "at://did:plc:fgtm2c26vfcj74rfmeggbyqj/site.standard.document/3mnl6ihd7mq26",
-      "lastPublished": "2026-11-09T05:51:24.883Z",
+      "lastPublished": "2026-12-20T22:34:52.545Z",
       "slug": "notes-on-event-driven-systems"
     },
     "content/misc/bash_namerefs.md": {
-      "contentHash": "37915f739f7727c963c41e04fc90ed2e2c03220f873721bf697923b22c489ad0",
+      "contentHash": "1c93cf01f05f0b85ddf5602a5743134d9c0d80a730d551500b875775f1cc67b9",
       "atUri": "at://did:plc:fgtm2c26vfcj74rfmeggbyqj/site.standard.document/3mnl6ihdq7y26",
-      "lastPublished": "2026-11-09T05:51:25.292Z",
+      "lastPublished": "2026-12-20T22:34:52.788Z",
       "slug": "bash-namerefs"
     },
     "content/misc/behind_the_blog.md": {
-      "contentHash": "1e394b20acf9aeaa83e4664479396197127c576abed763db733a8e3b4e22068e",
+      "contentHash": "4dd664a32e1407ea2e21d3c241cf50e4886612514baea652442f2f4a1d0d1bb5",
       "atUri": "at://did:plc:fgtm2c26vfcj74rfmeggbyqj/site.standard.document/3mnl6ihe7u32e",
-      "lastPublished": "2026-11-09T05:51:25.705Z",
+      "lastPublished": "2026-12-20T22:34:53.037Z",
       "slug": "behind-the-blog"
     },
     "content/misc/shell_redirection.md": {
-      "contentHash": "fa9c6199d7992618644360277126b1826dca005d6dd6ecb343edc98693e744f5",
+      "contentHash": "506a211e9bdccd61aaa7259c89ba79929ea12fd6dd9a3133b6d21967ac6fb156",
       "atUri": "at://did:plc:fgtm2c26vfcj74rfmeggbyqj/site.standard.document/3mnl6ihrbup2e",
-      "lastPublished": "2026-11-09T05:51:26.144Z",
+      "lastPublished": "2026-12-20T22:34:53.276Z",
       "slug": "shell-redirection"
     },
     "content/python/testing_http_requests.md": {
-      "contentHash": "40928001d441f5011602136aa0f45aeae26a044ed9b19e04e420f16815fb3941",
+      "contentHash": "4d24786a0a6fa864950aa0f7cc6e2fcbab2389a6e66245f1c14350f006fd407c",
       "atUri": "at://did:plc:fgtm2c26vfcj74rfmeggbyqj/site.standard.document/3mnl6ihuhgq2e",
-      "lastPublished": "2026-11-09T05:51:26.582Z",
+      "lastPublished": "2026-12-20T22:34:53.494Z",
       "slug": "testing-http-requests"
     },
     "content/python/pytest_param.md": {
-      "contentHash": "d753140d7585ccbcbcb183d8c77545e69dcf81924d36cf8c97baf8accb40ad8c",
+      "contentHash": "fbe571e50964ab66dd5693a7788e2c7440411b3068d6c0bf7d73fb6cf59ff4b3",
       "atUri": "at://did:plc:fgtm2c26vfcj74rfmeggbyqj/site.standard.document/3mnl6iik3pi2b",
-      "lastPublished": "2026-11-09T05:51:27.037Z",
+      "lastPublished": "2026-12-20T22:34:53.738Z",
       "slug": "pytest-param"
     },
     "content/misc/http_requests_via_dev_tcp.md": {
-      "contentHash": "00d254fd5b5793a69664a3a7cc65a91b41a93aeed078a0fc81f21f3ae156a77d",
+      "contentHash": "0e5ff2403d6b8ae16b92efa8396be9afbc3269edb6cfc504e75f085d85976f72",
       "atUri": "at://did:plc:fgtm2c26vfcj74rfmeggbyqj/site.standard.document/3mnl6iimyid2e",
-      "lastPublished": "2026-11-09T05:51:27.491Z",
+      "lastPublished": "2026-12-20T22:34:53.970Z",
       "slug": "http-requests-via-dev-tcp"
     },
     "content/python/log_context_propagation.md": {
-      "contentHash": "f721304cdf65f470f8c98029657bbdd2dbab1a0eb7ca9a6b0672d4fb0f72a9fb",
+      "contentHash": "e7e934343a44aef1744f7e4c8c1861f5b6ffc141aad0e3d38ed70431e8516fe8",
       "atUri": "at://did:plc:fgtm2c26vfcj74rfmeggbyqj/site.standard.document/3mnl6iink3s2y",
-      "lastPublished": "2026-11-09T05:51:28.086Z",
+      "lastPublished": "2026-12-20T22:34:54.182Z",
       "slug": "log-context-propagation"
     },
     "content/python/no_hijack_root_logger.md": {
-      "contentHash": "8ed29a4fa9906deca6a8d69195cad52910b535e84d811a2ebac2201952dd9a71",
+      "contentHash": "343110367afbf798b41322be79a202e414b6a096035081297c4886b94fcd5069",
       "atUri": "at://did:plc:fgtm2c26vfcj74rfmeggbyqj/site.standard.document/3mnl6iinxuh2o",
-      "lastPublished": "2026-11-09T05:51:28.499Z",
+      "lastPublished": "2026-12-20T22:34:54.397Z",
       "slug": "no-hijack-root-logger"
     },
     "content/misc/install.md": {
-      "contentHash": "b569ad4ea3ee69c24c830d8a6878f850201e6095f5587e3d15f18106e164e8e0",
+      "contentHash": "66cb45b8d03c4acbc8fbd561f24054380b15ba0d686c677fa5c12c8584841faa",
       "atUri": "at://did:plc:fgtm2c26vfcj74rfmeggbyqj/site.standard.document/3mnl6iioggq26",
-      "lastPublished": "2026-11-09T05:51:28.929Z",
+      "lastPublished": "2026-12-20T22:34:54.704Z",
       "slug": "install"
     },
     "content/misc/heredoc_headache.md": {
-      "contentHash": "a20a5b7dcdd435ee0f1c3f40a25ccc59f1fac8974a44548c06dd4fe6d06cd03e",
+      "contentHash": "b2066ff780f67a34eef0f038df35eaa0ca3da68d7d1338805bc9bf92e422c5a7",
       "atUri": "at://did:plc:fgtm2c26vfcj74rfmeggbyqj/site.standard.document/3mnl6iiot7326",
-      "lastPublished": "2026-11-09T05:51:29.424Z",
+      "lastPublished": "2026-12-20T22:34:54.944Z",
       "slug": "heredoc-headache"
     },
     "content/misc/sane_pull_request.md": {
-      "contentHash": "4c55f3770da610fdd7e3cbdc71624979a86947395e2fc3ad086991212fd283a3",
+      "contentHash": "87319f3dc333f8af5f09290e32ec6fbbc5de8db99c844265ff6e4f019f658f9e",
       "atUri": "at://did:plc:fgtm2c26vfcj74rfmeggbyqj/site.standard.document/3mnl6ije4ry2s",
-      "lastPublished": "2026-11-09T05:51:29.833Z",
+      "lastPublished": "2026-12-20T22:34:55.155Z",
       "slug": "sane-pull-request"
     },
     "content/misc/on_rebasing.md": {
-      "contentHash": "3f79f9f7e5f703e985cb8d9bfaf60058e9cc216e923e34ef7c7c20d12a273a4c",
+      "contentHash": "ba646776b0ba3270a4dc005ab64fe5a66a845ac973e51fa3b63caf0cc92718a5",
       "atUri": "at://did:plc:fgtm2c26vfcj74rfmeggbyqj/site.standard.document/3mnl6ijg2ca26",
-      "lastPublished": "2026-11-09T05:51:30.245Z",
+      "lastPublished": "2026-12-20T22:34:55.400Z",
       "slug": "on-rebasing"
     },
     "content/misc/protobuffed_contracts.md": {
-      "contentHash": "b0d84715f51d22ceb8dbc595d2a2e432eb465c37b92ba2009ba158b7d177defc",
+      "contentHash": "2be594c903a81f5a7894e4fe2ff45ea383567374fdf05e7090cbfa5fc6f891a2",
       "atUri": "at://did:plc:fgtm2c26vfcj74rfmeggbyqj/site.standard.document/3mnl6ijghwc2p",
-      "lastPublished": "2026-11-09T05:51:30.717Z",
+      "lastPublished": "2026-12-20T22:34:55.590Z",
       "slug": "protobuffed-contracts"
     },
     "content/python/typeguard_vs_typeis.md": {
-      "contentHash": "1ca80fb2d85e0099d4b88cb82576c2b19f1a43bdcf69976c52aa1ffc8f327aaa",
+      "contentHash": "bcb9c01be06111652815776046c94a669f756f5aa5b078a39bac0a975bc19003",
       "atUri": "at://did:plc:fgtm2c26vfcj74rfmeggbyqj/site.standard.document/3mnl6ikab7s2e",
-      "lastPublished": "2026-11-09T05:51:31.121Z",
+      "lastPublished": "2026-12-20T22:34:55.899Z",
       "slug": "typeguard-vs-typeis"
     },
     "content/misc/etag_and_http_caching.md": {
-      "contentHash": "1ef7ca1cc54a4159655033b25a142076ed329a32ef4bbf14d829a7ab3429092e",
+      "contentHash": "0d332b93bf9c83c14eb279a06e4eebae9c5b9363be78c85b231abeff5373ac0c",
       "atUri": "at://did:plc:fgtm2c26vfcj74rfmeggbyqj/site.standard.document/3mnl6ikhkn72o",
-      "lastPublished": "2026-11-09T05:51:31.545Z",
+      "lastPublished": "2026-12-20T22:34:56.132Z",
       "slug": "etag-and-http-caching"
     },
     "content/misc/crossing_the_cors_crossroad.md": {
-      "contentHash": "8c3228438cca58ba1c32bfa11d8fdc4f6993e19ce7ca73dc5fc861966951d47e",
+      "contentHash": "de0f9a3cea042597d607c38e81cd0079c91b7820e5ab74be4d2d8d94b732152f",
       "atUri": "at://did:plc:fgtm2c26vfcj74rfmeggbyqj/site.standard.document/3mnl6ikhy6f2o",
-      "lastPublished": "2026-11-09T05:51:31.960Z",
+      "lastPublished": "2026-12-20T22:34:56.358Z",
       "slug": "crossing-the-cors-crossroad"
     },
     "content/go/dysfunctional_options_pattern.md": {
-      "contentHash": "8765f0a900f87a19507a7c6eec6e7cf9fc67c6343a887eb7a786a34f01f89b3b",
+      "contentHash": "0b0c558f5a2dd90bb27b16f4ea9fbbebdb8e4ef313364563c53e433ec7fc6f2b",
       "atUri": "at://did:plc:fgtm2c26vfcj74rfmeggbyqj/site.standard.document/3mnl6ikiev22p",
-      "lastPublished": "2026-11-09T05:51:32.389Z",
+      "lastPublished": "2026-12-20T22:34:56.613Z",
       "slug": "dysfunctional-options-pattern"
     },
     "content/zephyr/einstellung_effect.md": {
-      "contentHash": "b8f5b7f090c57140ea7756868b741795ee8ecc07ea45ba173042c981b7cf88b0",
+      "contentHash": "db8f25e3babb2fa64988d850ad5ccc6ab89b8dcdf5608c95485b3c7bebe2e0c0",
       "atUri": "at://did:plc:fgtm2c26vfcj74rfmeggbyqj/site.standard.document/3mnl6ikirky2b",
-      "lastPublished": "2026-11-09T05:51:32.775Z",
+      "lastPublished": "2026-12-20T22:34:56.868Z",
       "slug": "einstellung-effect"
     },
     "content/go/strategy_pattern.md": {
-      "contentHash": "c163ca0da325a7c10b3a1a4436ed9bf84fc534029ae45cc8098bf66cc73d005b",
+      "contentHash": "c808f357cc1fe96786c9cb5b87030db7a9d37cfd9c5c1225fcfdf0217347e4eb",
       "atUri": "at://did:plc:fgtm2c26vfcj74rfmeggbyqj/site.standard.document/3mnl6ikj7al2e",
-      "lastPublished": "2026-11-09T05:51:33.249Z",
+      "lastPublished": "2026-12-20T22:34:57.095Z",
       "slug": "strategy-pattern"
     },
     "content/go/anemic_stack_traces.md": {
-      "contentHash": "4b8040b7d45bbd54235c6dc92dcb6b16a85df7d5cc18d6816cab69562a410f30",
+      "contentHash": "25599ca1540a61a0fc605d76ecad54367d472169b382f9b5decd25f28e99f3b7",
       "atUri": "at://did:plc:fgtm2c26vfcj74rfmeggbyqj/site.standard.document/3mnl6ikzjsy2a",
-      "lastPublished": "2026-11-09T05:51:33.662Z",
+      "lastPublished": "2026-12-20T22:34:57.318Z",
       "slug": "anemic-stack-traces"
     },
     "content/go/retry_function.md": {
-      "contentHash": "5199f96aa614b6ec1118e1427b5fb9bc13928e94154f85649344fb0c67975a03",
+      "contentHash": "7131ce2278321a23eb5bd874349b0950406e7749119c25cd68daa645a6766776",
       "atUri": "at://did:plc:fgtm2c26vfcj74rfmeggbyqj/site.standard.document/3mnl6ilseml2j",
-      "lastPublished": "2026-11-09T05:51:34.075Z",
+      "lastPublished": "2026-12-20T22:34:57.548Z",
       "slug": "retry-function"
     },
     "content/go/type_assertion_vs_type_switches.md": {
-      "contentHash": "e8a72a09a7a81def2a52b017052627c8f8d028170b341410d2bf8c6060724328",
+      "contentHash": "9a08c0f6ccadc8f7f18ba4c6ad30528b26d0614ff737a3005358e62c52086160",
       "atUri": "at://did:plc:fgtm2c26vfcj74rfmeggbyqj/site.standard.document/3mnl6ilw2rv2o",
-      "lastPublished": "2026-11-09T05:51:34.544Z",
+      "lastPublished": "2026-12-20T22:34:57.759Z",
       "slug": "type-assertion-vs-type-switches"
     },
     "content/python/patch_pydantic_settings_in_pytest.md": {
-      "contentHash": "dc451b0b53ed51ecf66134151d99cd4ff906709f8fe25864e9b534b5372a9c94",
+      "contentHash": "4b42f67e28eb6e004218a141850f9d021d2f17178db4a4926ad79caa40337742",
       "atUri": "at://did:plc:fgtm2c26vfcj74rfmeggbyqj/site.standard.document/3mnl6ilxpld2e",
-      "lastPublished": "2026-11-09T05:51:34.967Z",
+      "lastPublished": "2026-12-20T22:34:58.004Z",
       "slug": "patch-pydantic-settings-in-pytest"
     },
     "content/go/omit_dev_dependencies_in_binaries.md": {
-      "contentHash": "047a691c10aee660a17dff3f679f33230abb11b2c23a60016091c839a702dc32",
+      "contentHash": "857120a7fb7e8949fbf580c98e266f60526c0372c01ade6e79084f699ab92c17",
       "atUri": "at://did:plc:fgtm2c26vfcj74rfmeggbyqj/site.standard.document/3mnl6ilyjvb2b",
-      "lastPublished": "2026-11-09T05:51:35.392Z",
+      "lastPublished": "2026-12-20T22:34:58.257Z",
       "slug": "omit-dev-dependencies-in-binaries"
     },
     "content/misc/eschewing_black_box_api_calls.md": {
-      "contentHash": "3eee67975f326938b9403cf12cab33874b119ab1b541c5f0a2dabea25947283d",
+      "contentHash": "2f3b91c693a172cc032f4ebbe795a14d97159d00b4eedb7868d94f2dc9457ca0",
       "atUri": "at://did:plc:fgtm2c26vfcj74rfmeggbyqj/site.standard.document/3mnl6in4vxd2e",
-      "lastPublished": "2026-11-09T05:51:35.887Z",
+      "lastPublished": "2026-12-20T22:34:58.493Z",
       "slug": "eschewing-black-box-api-calls"
     },
     "content/python/annotate_args_and_kwargs.md": {
-      "contentHash": "bb09f28704fb241a105e60811f374942f53bdaae9d219115bf7139c3a14b7984",
+      "contentHash": "33efd0ff55087a6f7b3a48089952ad93d79333ee48ebedb9106aec474ec72a65",
       "atUri": "at://did:plc:fgtm2c26vfcj74rfmeggbyqj/site.standard.document/3mnl6in7hy32j",
-      "lastPublished": "2026-11-09T05:51:36.300Z",
+      "lastPublished": "2026-12-20T22:34:58.725Z",
       "slug": "annotate-args-and-kwargs"
     },
     "content/go/rate_limiting_via_nginx.md": {
-      "contentHash": "c926ece59f783d305debd76351025c0b4e45801acbd7505033987d027524a21b",
+      "contentHash": "84041e771463dc92dbcc8a93a015e904209828a0967cb892e60e7bc53ad1ef11",
       "atUri": "at://did:plc:fgtm2c26vfcj74rfmeggbyqj/site.standard.document/3mnl6in7wqq2a",
-      "lastPublished": "2026-11-09T05:51:36.693Z",
+      "lastPublished": "2026-12-20T22:34:58.959Z",
       "slug": "rate-limiting-via-nginx"
     },
     "content/python/statically_enforcing_frozen_dataclasses.md": {
-      "contentHash": "9eb1351a949236c9d125e9aa8c0a9455ebc8546c061d7a40073cf25f69923819",
+      "contentHash": "1ae552d74d42405ccc7523a825fdb7a6333d019d3c0cd965893bd5c6d4826db6",
       "atUri": "at://did:plc:fgtm2c26vfcj74rfmeggbyqj/site.standard.document/3mnl6inaeg22e",
-      "lastPublished": "2026-11-09T05:51:37.101Z",
+      "lastPublished": "2026-12-20T22:34:59.211Z",
       "slug": "statically-enforcing-frozen-dataclasses"
     },
     "content/zephyr/planning_palooza.md": {
-      "contentHash": "3baa1651a745c85956c13d5e28c80215a1ae4cb2aa3736fa37ea9f0679a66c3a",
+      "contentHash": "fd89128d9f56214e0f19e87203c347fa585d526f83ae48b98fd63ab380d652d6",
       "atUri": "at://did:plc:fgtm2c26vfcj74rfmeggbyqj/site.standard.document/3mnl6inar2e2u",
-      "lastPublished": "2026-11-09T05:51:37.550Z",
+      "lastPublished": "2026-12-20T22:34:59.439Z",
       "slug": "planning-palooza"
     },
     "content/go/reminiscing_cgi_scripts.md": {
-      "contentHash": "bfded80c47409d3a5c100f789d72071510c6548c89f8570bdbaab459e85ff697",
+      "contentHash": "857448ebc0618568b195954b785455692c92862cb21868bf8888f5309ee15ecb",
       "atUri": "at://did:plc:fgtm2c26vfcj74rfmeggbyqj/site.standard.document/3mnl6inbkfe2e",
-      "lastPublished": "2026-11-09T05:51:37.969Z",
+      "lastPublished": "2026-12-20T22:34:59.651Z",
       "slug": "reminiscing-cgi-scripts"
     },
     "content/python/debug_dockerized_apps_in_vscode.md": {
-      "contentHash": "8a23a411ce8075e7c102bddae3e9685631f29fb44b811d18fce239a42260cbc7",
+      "contentHash": "bfcb333f178033d51cf94682af0919258ca7c5243475c398f4ff0a9776cbfc7e",
       "atUri": "at://did:plc:fgtm2c26vfcj74rfmeggbyqj/site.standard.document/3mnl6incgrd2e",
-      "lastPublished": "2026-11-09T05:51:38.455Z",
+      "lastPublished": "2026-12-20T22:34:59.929Z",
       "slug": "debug-dockerized-apps-in-vscode"
     },
     "content/python/dataclasses_and_methods.md": {
-      "contentHash": "8fb4b596184367729048c0506871c5231321ec1920af3b684299ab64724ed37c",
+      "contentHash": "b760faae9063361df943592939b9ce503b28ad9a18de54d8a88111e04493487e",
       "atUri": "at://did:plc:fgtm2c26vfcj74rfmeggbyqj/site.standard.document/3mnl6incuiq2a",
-      "lastPublished": "2026-11-09T05:51:38.922Z",
+      "lastPublished": "2026-12-20T22:35:00.152Z",
       "slug": "dataclasses-and-methods"
     },
     "content/zephyr/finding_flow_amid_chaos.md": {
-      "contentHash": "7c796ae8218ba3ea868c97927dfa80de236361a11ad3cc14c1e0c5c3f4e5cd93",
+      "contentHash": "e02aa3a3d3be15fd4dc24d9bd3434312beda361c49e471eae0a4518212c1e359",
       "atUri": "at://did:plc:fgtm2c26vfcj74rfmeggbyqj/site.standard.document/3mnl6inohma2o",
-      "lastPublished": "2026-11-09T05:51:39.374Z",
+      "lastPublished": "2026-12-20T22:35:00.369Z",
       "slug": "finding-flow-amid-chaos"
     },
     "content/zephyr/diminishing_half_life_of_knowledge.md": {
-      "contentHash": "549e085b25aa32159766e9716ba513f5dbbe35a0e76e4848c5cead837cba2253",
+      "contentHash": "3a04b585c97334c54ed840418d57f0e3f960319cae31a7d6f07dd5bd0dc641b6",
       "atUri": "at://did:plc:fgtm2c26vfcj74rfmeggbyqj/site.standard.document/3mnl6inqb3n2o",
-      "lastPublished": "2026-11-09T05:51:39.815Z",
+      "lastPublished": "2026-12-20T22:35:00.643Z",
       "slug": "diminishing-half-life-of-knowledge"
     },
     "content/zephyr/oh_my_poor_business_logic.md": {
-      "contentHash": "33d01fdc27778db413968f119cea2b63fb0c6c8eb91999708bd9dbffdd3ed0d8",
+      "contentHash": "801d495b09174feae2fd84f14f180d70f6990edec00b63f67bb6cd395be3072c",
       "atUri": "at://did:plc:fgtm2c26vfcj74rfmeggbyqj/site.standard.document/3mnl6inqnt22y",
-      "lastPublished": "2026-11-09T05:51:40.247Z",
+      "lastPublished": "2026-12-20T22:35:00.882Z",
       "slug": "oh-my-poor-business-logic"
     },
     "content/misc/pesky_little_scripts.md": {
-      "contentHash": "9fce7750d74962986ffca9d7d57b8548b149940a32f84a10fcd0138d90f9544d",
+      "contentHash": "1af4cad0e5ef12b8c8264ba79ebdfff417333fe57b5b8abd5f0321fd49245679",
       "atUri": "at://did:plc:fgtm2c26vfcj74rfmeggbyqj/site.standard.document/3mnl6iocstl2j",
-      "lastPublished": "2026-11-09T05:51:40.709Z",
+      "lastPublished": "2026-12-20T22:35:01.176Z",
       "slug": "pesky-little-scripts"
     },
     "content/zephyr/footnotes_for_the_win.md": {
-      "contentHash": "eeb95cd2918cd58a2ab06fb2d78d84db9abb058b4f5edd29f0df7c570247850a",
+      "contentHash": "81c1965c5f6f0daa0d5470edf0ac0a242accf5fe065a6ddbe72d99d151b795fe",
       "atUri": "at://did:plc:fgtm2c26vfcj74rfmeggbyqj/site.standard.document/3mnl6iofazi26",
-      "lastPublished": "2026-11-09T05:51:41.116Z",
+      "lastPublished": "2026-12-20T22:35:01.463Z",
       "slug": "footnotes-for-the-win"
     },
     "content/misc/dotfile_stewardship_for_the_indolent.md": {
-      "contentHash": "faae9fecc5889f7569642a46acc4a68d561f887c405f3c4a193b9e94ffbfc51f",
+      "contentHash": "7e25038e96eb5b3b4783be1677ba3eee908af92f160513b4d5a8e251fde6f9a7",
       "atUri": "at://did:plc:fgtm2c26vfcj74rfmeggbyqj/site.standard.document/3mnl6iogd5d2j",
-      "lastPublished": "2026-11-09T05:51:41.500Z",
+      "lastPublished": "2026-12-20T22:35:01.679Z",
       "slug": "dotfile-stewardship-for-the-indolent"
     },
     "content/zephyr/an_ode_to_the_neo_grotesque_web.md": {
-      "contentHash": "a361c00ac1601ced84499f791d3c2b5d3f5638f7fbd56184a1f94d84f14ff36f",
+      "contentHash": "09cadc2ee0d0294bfad02545126c7d67b163c20797934dda3b246ffd132cf4be",
       "atUri": "at://did:plc:fgtm2c26vfcj74rfmeggbyqj/site.standard.document/3mnl6iqz3lf2o",
-      "lastPublished": "2026-11-09T05:51:41.977Z",
+      "lastPublished": "2026-12-20T22:35:01.901Z",
       "slug": "an-ode-to-the-neo-grotesque-web"
     },
     "content/misc/self_hosted_google_fonts_in_hugo.md": {
-      "contentHash": "74387cf73b8c2c304cd233a2088486d19d041e35739de50447cca20d821ebccb",
+      "contentHash": "29e2902f88ab24f11d03de056ffabba75003a688af5b0cbbe5b030bd53f77672",
       "atUri": "at://did:plc:fgtm2c26vfcj74rfmeggbyqj/site.standard.document/3mnl6ir2ofm2u",
-      "lastPublished": "2026-11-09T05:51:42.388Z",
+      "lastPublished": "2026-12-20T22:35:02.152Z",
       "slug": "self-hosted-google-fonts-in-hugo"
     },
     "content/go/configure_options.md": {
-      "contentHash": "8a9b17980a121e6522bbf466812f095814aaf521acc4a5064c219530da1a8b75",
+      "contentHash": "1bd97999394679b1845151bb255d0a0c0e2e1bc86bc0aa4f7a7c26640e9fbf66",
       "atUri": "at://did:plc:fgtm2c26vfcj74rfmeggbyqj/site.standard.document/3mnl6ir352c2y",
-      "lastPublished": "2026-11-09T05:51:42.886Z",
+      "lastPublished": "2026-12-20T22:35:02.445Z",
       "slug": "configure-options"
     },
     "content/go/dummy_load_balancer.md": {
-      "contentHash": "7de7a5af5b860a3fe92951bdaa042fe8fba1857f88a2db09c0975d8140d4a82a",
+      "contentHash": "7a7d7345545ead7616da831c84fdcf2fc44dde6b1ff99ac08621c84c24618d75",
       "atUri": "at://did:plc:fgtm2c26vfcj74rfmeggbyqj/site.standard.document/3mnl6ir3omu2u",
-      "lastPublished": "2026-11-09T05:51:43.320Z",
+      "lastPublished": "2026-12-20T22:35:02.759Z",
       "slug": "dummy-load-balancer"
     },
     "content/go/limit_goroutines_with_buffered_channels.md": {
-      "contentHash": "36f60704baefa6500f4e6fe5b2f3c7b96cbd7dd8b6121c0924eaa5fb22ededdf",
+      "contentHash": "52c202c97c723c149e47ab007bf21702bfd94ae0a06b5e20f5901f69ec9ff653",
       "atUri": "at://did:plc:fgtm2c26vfcj74rfmeggbyqj/site.standard.document/3mnl6ir44f22a",
-      "lastPublished": "2026-11-09T05:51:43.759Z",
+      "lastPublished": "2026-12-20T22:35:03.009Z",
       "slug": "limit-goroutines-with-buffered-channels"
     },
     "content/go/totp_client.md": {
-      "contentHash": "be02ffbaf8cd05c2cf42e2a3e09225379e8efe7e5a7dbe60cdba29589f48130e",
+      "contentHash": "5c9ad540ccb593217067ee644ebfa2d96ad80d06c8f4a3aba945c3e2276db3d2",
       "atUri": "at://did:plc:fgtm2c26vfcj74rfmeggbyqj/site.standard.document/3mnl6ir4jyi26",
-      "lastPublished": "2026-11-09T05:51:44.182Z",
+      "lastPublished": "2026-12-20T22:35:03.250Z",
       "slug": "totp-client"
     },
     "content/go/interface_guards.md": {
-      "contentHash": "6077d58d594ce10a364beb3c0589d611e48dfedcbb2d7f46317f897f310572ab",
+      "contentHash": "c9141ddb2c12bfa918d71ee4781e26a647c5054da92fa401c81bcfce8ee71025",
       "atUri": "at://did:plc:fgtm2c26vfcj74rfmeggbyqj/site.standard.document/3mnl6ir4yne2e",
-      "lastPublished": "2026-11-09T05:51:44.625Z",
+      "lastPublished": "2026-12-20T22:35:03.487Z",
       "slug": "interface-guards"
     },
     "content/zephyr/writing_on_well_trodden_topics.md": {
-      "contentHash": "3bd3cbec2170f9cd859824d3527b381d8f724f6e31ce073a6f7f960bb8b6a667",
+      "contentHash": "c299b078f310dc941b28a994df91b477e33eb6ad558cb21e282ed0b1470cec14",
       "atUri": "at://did:plc:fgtm2c26vfcj74rfmeggbyqj/site.standard.document/3mnl6ir5jck2a",
-      "lastPublished": "2026-11-09T05:51:45.120Z",
+      "lastPublished": "2026-12-20T22:35:03.882Z",
       "slug": "writing-on-well-trodden-topics"
     },
     "content/go/structured_logging_with_slog.md": {
-      "contentHash": "f2ac38e97f6211bd5d4b6e6d12fa49c1c91c1ddde450d10c14d2b4fac0092ddb",
+      "contentHash": "9193b6e44282324af90e516c424a4eff3d51d3889ad0ebe6d6c960d415b27f50",
       "atUri": "at://did:plc:fgtm2c26vfcj74rfmeggbyqj/site.standard.document/3mnl6ir5xxq2o",
-      "lastPublished": "2026-11-09T05:51:45.582Z",
+      "lastPublished": "2026-12-20T22:35:04.138Z",
       "slug": "structured-logging-with-slog"
     },
     "content/zephyr/notes_on_exit_interviews.md": {
-      "contentHash": "c1b2adaf9c70e3fd6f8177f326e6bbe486cb2a77a7f30ed62d8a1874c40ec7cf",
+      "contentHash": "a5e8752616eda12bd2cc2f34ce432279302b8bea55b3e45d0594eda2586f8cf7",
       "atUri": "at://did:plc:fgtm2c26vfcj74rfmeggbyqj/site.standard.document/3mnl6ir6eni2z",
-      "lastPublished": "2026-11-09T05:51:45.969Z",
+      "lastPublished": "2026-12-20T22:35:04.462Z",
       "slug": "notes-on-exit-interviews"
     },
     "content/python/tame_conditionals_with_bitmasks.md": {
-      "contentHash": "1180c82102e284fb7e835ed8ff3f2ec910b7fbc81b1d067d4b54736501d12fee",
+      "contentHash": "dfda8ecea56987c6cdc33fc327e893a3bfcade2482bac6ed79a1c228bd35f360",
       "atUri": "at://did:plc:fgtm2c26vfcj74rfmeggbyqj/site.standard.document/3mnl6ir6say26",
-      "lastPublished": "2026-11-09T05:51:46.377Z",
+      "lastPublished": "2026-12-20T22:35:04.705Z",
       "slug": "tame-conditionals-with-bitmasks"
     },
     "content/misc/dns_record_to_share_text.md": {
-      "contentHash": "ae23508095a7e116629f64ab09d5c37886d6d941e51651c8ef621214634a75d0",
+      "contentHash": "973ea7ac331146365e74f1bc96bbdb4e39dcaff763c86b5c7bcd24d7acd63e07",
       "atUri": "at://did:plc:fgtm2c26vfcj74rfmeggbyqj/site.standard.document/3mnl6ir77x22s",
-      "lastPublished": "2026-11-09T05:51:46.783Z",
+      "lastPublished": "2026-12-20T22:35:04.980Z",
       "slug": "dns-record-to-share-text"
     },
     "content/python/memory_leakage_in_descriptors.md": {
-      "contentHash": "eb02799a1e92f2f7c919e37e60e0e50bf76c9089531fa4290be11a5bc4f8e5f8",
+      "contentHash": "6bf3b69391717ce72e88c690504aa2c74463785e76b26089a053588b8f58ee9e",
       "atUri": "at://did:plc:fgtm2c26vfcj74rfmeggbyqj/site.standard.document/3mnl6ir7nny2z",
-      "lastPublished": "2026-11-09T05:51:47.223Z",
+      "lastPublished": "2026-12-20T22:35:05.221Z",
       "slug": "memory-leakage-in-descriptors"
     },
     "content/python/unix_style_pipeline_with_subprocess.md": {
-      "contentHash": "d10fbeac3578595820b67af253a166737c5cefd5364d6dae6a523f0dfa0da8f7",
+      "contentHash": "08711371f5a54975ff58042d032ccb2555edab72b10be2174df96a005ba61f58",
       "atUri": "at://did:plc:fgtm2c26vfcj74rfmeggbyqj/site.standard.document/3mnl6irj6bv2u",
-      "lastPublished": "2026-11-09T05:51:47.653Z",
+      "lastPublished": "2026-12-20T22:35:05.447Z",
       "slug": "unix-style-pipeline-with-subprocess"
     },
     "content/python/enable_repeatable_lazy_iterations.md": {
-      "contentHash": "33480c946e33e9a36330a8bcae417f38334886aa9effe4cc32f5125883721085",
+      "contentHash": "9f46a479dc8d3c75fbc40e60701a496e3df5ce1b0ff9aacad35003af7d41db76",
       "atUri": "at://did:plc:fgtm2c26vfcj74rfmeggbyqj/site.standard.document/3mnl6irlhi42e",
-      "lastPublished": "2026-11-09T05:51:48.035Z",
+      "lastPublished": "2026-12-20T22:35:05.682Z",
       "slug": "enable-repeatable-lazy-iterations"
     },
     "content/zephyr/descending_into_the_aether.md": {
-      "contentHash": "ff5275c328a11632fd68b253b51773a1b0bbadbbfdd4a6dea827df08ba3fd645",
+      "contentHash": "33111cd25be1db2bbca8da67131c96fa555fa790305cd5e17255ebf78d708962",
       "atUri": "at://did:plc:fgtm2c26vfcj74rfmeggbyqj/site.standard.document/3mnl6irlw6i26",
-      "lastPublished": "2026-11-09T05:51:48.453Z",
+      "lastPublished": "2026-12-20T22:35:05.921Z",
       "slug": "descending-into-the-aether"
     },
     "content/python/escape_template_pattern.md": {
-      "contentHash": "f837bc381558f13e187fe3364af7328260d3bd762238a075eb2e0fe88929ffdf",
+      "contentHash": "e0fb63d6704e2eac1e0a439db467d829cca78d80c96c76c953f0c2a3d44d244f",
       "atUri": "at://did:plc:fgtm2c26vfcj74rfmeggbyqj/site.standard.document/3mnl6irmfuy2o",
-      "lastPublished": "2026-11-09T05:51:49.141Z",
+      "lastPublished": "2026-12-20T22:35:06.207Z",
       "slug": "escape-template-pattern"
     },
     "content/python/dependency_management_redux.md": {
-      "contentHash": "558b902dc50cb8a17eeb2c94750c5a07666be7e4888fe2a9a2ede2fcefdbd34d",
+      "contentHash": "905bafbe5c133d5faf15d2d6f66b08ca7b5399a8febec83560ba94a1a7e2cbf4",
       "atUri": "at://did:plc:fgtm2c26vfcj74rfmeggbyqj/site.standard.document/3mnl6irmuhe2e",
-      "lastPublished": "2026-11-09T05:51:49.644Z",
+      "lastPublished": "2026-12-20T22:35:06.473Z",
       "slug": "dependency-management-redux"
     },
     "content/python/implement_traceroute.md": {
-      "contentHash": "015d015e9e8863df348ed46038fbbb08b6c6a27bc4ffde412348e172f266c0b9",
+      "contentHash": "b89559aacc415c93e7728d14cb70f85d928e36d6fb9ba1deee9865ea12da84c7",
       "atUri": "at://did:plc:fgtm2c26vfcj74rfmeggbyqj/site.standard.document/3mnl6is3zrs2y",
-      "lastPublished": "2026-11-09T05:51:50.139Z",
+      "lastPublished": "2026-12-20T22:35:06.675Z",
       "slug": "implement-traceroute"
     },
     "content/javascript/bulk_request_google_search_index.md": {
-      "contentHash": "33ad43373fa872fed5a7455d129ea19ac1baa2412cd12fda9ca6f043cd72131c",
+      "contentHash": "74afdac759270b714e0b26b842147e176cdf2954b6bcff6a163ea98b67580ad9",
       "atUri": "at://did:plc:fgtm2c26vfcj74rfmeggbyqj/site.standard.document/3mnl6iuuppk2s",
-      "lastPublished": "2026-11-09T05:51:50.672Z",
+      "lastPublished": "2026-12-20T22:35:07.024Z",
       "slug": "bulk-request-google-search-index"
     },
     "content/javascript/cors_proxy_with_cloudflare_workers.md": {
-      "contentHash": "afd887ad877d8b6045e529f29a38a1015525293f6872ac27c3e48830a6678348",
+      "contentHash": "32d29e56d4813b48ef6ca5d0a0d5fa6179591c1c6afcecde9fed560f69b08f5a",
       "atUri": "at://did:plc:fgtm2c26vfcj74rfmeggbyqj/site.standard.document/3mnl6iv2eg22e",
-      "lastPublished": "2026-11-09T05:51:51.156Z",
+      "lastPublished": "2026-12-20T22:35:07.331Z",
       "slug": "cors-proxy-with-cloudflare-workers"
     },
     "content/misc/fixed_time_task_scheduling_with_at.md": {
-      "contentHash": "bbf8ca052a4131031cdbbd98490c159699e65e3500f06a75860c0fd2a8056849",
+      "contentHash": "389867a9b342d72eb76bfd5fe07b4aafb87b440082c9019d090b0b5c6dfd123f",
       "atUri": "at://did:plc:fgtm2c26vfcj74rfmeggbyqj/site.standard.document/3mnl6iv2sxk2p",
-      "lastPublished": "2026-11-09T05:51:51.727Z",
+      "lastPublished": "2026-12-20T22:35:07.580Z",
       "slug": "fixed-time-task-scheduling-with-at"
     },
     "content/python/sort_by_a_custom_sequence_in_django.md": {
-      "contentHash": "2fda64b032c834a010524cb120c58d8322440fcc5c8172e74c6f52331a3f9dbf",
+      "contentHash": "3d9e3b7877c739c097c411cb91c1af4f20921adb677878f3703d5546e9725f10",
       "atUri": "at://did:plc:fgtm2c26vfcj74rfmeggbyqj/site.standard.document/3mnl6iv3clk2p",
-      "lastPublished": "2026-11-09T05:51:52.212Z",
+      "lastPublished": "2026-12-20T22:35:07.851Z",
       "slug": "sort-by-a-custom-sequence-in-django"
     },
     "content/javascript/periodic_readme_updates_with_gh_actions.md": {
-      "contentHash": "29ef00011ffe4e4d9d953f89ff2ed52cbfd6ddeeff301b7a6ae6f1fe1f67951d",
+      "contentHash": "d523fa429d249c5895c14acae649dd0a5674492d1d84b84b5dbc5053123eca72",
       "atUri": "at://did:plc:fgtm2c26vfcj74rfmeggbyqj/site.standard.document/3mnl6iv3tcd26",
-      "lastPublished": "2026-11-09T05:51:52.682Z",
+      "lastPublished": "2026-12-20T22:35:08.106Z",
       "slug": "periodic-readme-updates-with-gh-actions"
     },
     "content/misc/associative_arrays_in_bash.md": {
-      "contentHash": "3c735ed43aad2819f1d37bd5179c4f8019935d153765994c0f219cdb9a965199",
+      "contentHash": "6b349ab310d11b6f29b8b09c1a585c660ef8e539961ea0edd2c383d055bb07da",
       "atUri": "at://did:plc:fgtm2c26vfcj74rfmeggbyqj/site.standard.document/3mnl6ivgqtu2e",
-      "lastPublished": "2026-11-09T05:51:53.237Z",
+      "lastPublished": "2026-12-20T22:35:08.363Z",
       "slug": "associative-arrays-in-bash"
     },
     "content/python/deduplicate_iterables_while_preserving_order.md": {
-      "contentHash": "a75a7333927526429f51176cff2624fc54cf1d840996f5736fa91d551645971b",
+      "contentHash": "d43b1d5f2a72e06a4f015659687b5a3a04f65c9dadbe053d96db7a85e0dc62cb",
       "atUri": "at://did:plc:fgtm2c26vfcj74rfmeggbyqj/site.standard.document/3mnl6ivi4rx2u",
-      "lastPublished": "2026-11-09T05:51:53.784Z",
+      "lastPublished": "2026-12-20T22:35:08.668Z",
       "slug": "deduplicate-iterables-while-preserving-order"
     },
     "content/misc/process_substitution_in_bash.md": {
-      "contentHash": "68b58e3744ac73360ee2fbff7eece2f16e0deb06c2572aa6be01831e0e711f65",
+      "contentHash": "b70e7695cf75a6476fa3e48f28cd1496f926c5c529656b90513e420789de0df1",
       "atUri": "at://did:plc:fgtm2c26vfcj74rfmeggbyqj/site.standard.document/3mnl6ivijkd26",
-      "lastPublished": "2026-11-09T05:51:54.228Z",
+      "lastPublished": "2026-12-20T22:35:08.934Z",
       "slug": "process-substitution-in-bash"
     },
     "content/misc/dynamic_menu_with_select_in_bash.md": {
-      "contentHash": "0aac6ca97002e7cce47dd60cf442664b6b53aa433ad90f1fdbad85dde01cf34c",
+      "contentHash": "6da223da97089d4e408ab77e3a95c2310366ba82d9732e897ec551cf5064adb2",
       "atUri": "at://did:plc:fgtm2c26vfcj74rfmeggbyqj/site.standard.document/3mnl6ivj25c2e",
-      "lastPublished": "2026-11-09T05:51:54.632Z",
+      "lastPublished": "2026-12-20T22:35:09.255Z",
       "slug": "dynamic-menu-with-select-in-bash"
     },
     "content/misc/terminal_text_formatting_with_tput.md": {
-      "contentHash": "87972eec5bba5cc21aea3c555d1f3e2d45eb7436045ee613f4548979a21b8aeb",
+      "contentHash": "cb6ceffa656f417e498a5a061f3c115cf1090a8921b0d3d11cb442ecea59dc55",
       "atUri": "at://did:plc:fgtm2c26vfcj74rfmeggbyqj/site.standard.document/3mnl6ivvlhs2s",
-      "lastPublished": "2026-11-09T05:51:55.056Z",
+      "lastPublished": "2026-12-20T22:35:09.468Z",
       "slug": "terminal-text-formatting-with-tput"
     },
     "content/javascript/exploring_observable_notebooks.md": {
-      "contentHash": "06b8d9a378eae68f644c55a47de7e603f053f436fe1be354f09acfa56a95e325",
+      "contentHash": "58d0643ab038744032c4a5c1199f89f58de866965f8579d351af64e49711aa84",
       "atUri": "at://did:plc:fgtm2c26vfcj74rfmeggbyqj/site.standard.document/3mnl6iyioos2e",
-      "lastPublished": "2026-11-09T05:51:55.481Z",
+      "lastPublished": "2026-12-20T22:35:09.731Z",
       "slug": "exploring-observable-notebooks"
     },
     "content/python/server_sent_events.md": {
-      "contentHash": "49091e5f14f45aee59962bd8f4aec300385f120691d65ce307518837910c4beb",
+      "contentHash": "4cde4a13bfbbb75df24216c8d6bef88e2f9f687fc9d0a8e70aa2b91229f718c0",
       "atUri": "at://did:plc:fgtm2c26vfcj74rfmeggbyqj/site.standard.document/3mnl6iz3had2s",
-      "lastPublished": "2026-11-09T05:51:55.983Z",
+      "lastPublished": "2026-12-20T22:35:10.005Z",
       "slug": "server-sent-events"
     },
     "content/misc/tinkering_with_unix_domain_socket.md": {
-      "contentHash": "d4e6693230d1b37e5c6520859e9ed61a0e529e4d60cf2bf677e5f30994c25b09",
+      "contentHash": "fd516ebfacef4b7851ce298108897074fb4db05002d3ccfabf3adb67942d9c53",
       "atUri": "at://did:plc:fgtm2c26vfcj74rfmeggbyqj/site.standard.document/3mnl6izsbqk2e",
-      "lastPublished": "2026-11-09T05:51:56.374Z",
+      "lastPublished": "2026-12-20T22:35:10.226Z",
       "slug": "tinkering-with-unix-domain-socket"
     },
     "content/python/multithreaded_socket_server_signal_handling.md": {
-      "contentHash": "bae5901a4d81bd56ba4f3054489c2c7bb5f16ac6c1a3cdd1fdbe47f314ff3a74",
+      "contentHash": "f0c962e8d7fc6ce8805e0a404db3632d601a69833963bf2951ecb48fd8648f2b",
       "atUri": "at://did:plc:fgtm2c26vfcj74rfmeggbyqj/site.standard.document/3mnl6j22dh22b",
-      "lastPublished": "2026-11-09T05:51:56.784Z",
+      "lastPublished": "2026-12-20T22:35:10.484Z",
       "slug": "multithreaded-socket-server-signal-handling"
     },
     "content/python/switch_between_multiple_datastreams.md": {
-      "contentHash": "53c89a21998f705d1ea2cb3b2f70e70933d815f03d1e1ee2d9dd12c583cce447",
+      "contentHash": "12d89f38ce17243dddf89875fb3b80236826dbad49c9520aec1126f434465b9c",
       "atUri": "at://did:plc:fgtm2c26vfcj74rfmeggbyqj/site.standard.document/3mnl6j22r4f2o",
-      "lastPublished": "2026-11-09T05:51:57.212Z",
+      "lastPublished": "2026-12-20T22:35:10.771Z",
       "slug": "switch-between-multiple-datastreams"
     },
     "content/python/skip_first_part_of_an_iterable.md": {
-      "contentHash": "b072988ab8b0fae2f58fdd954742cecdf5eab5b56b527e712bc3e9b0b0cb05d7",
+      "contentHash": "e13ee32f1d601b8c43eaa4eded270f86bd65f7293b62f72c0a390467fdaf29ff",
       "atUri": "at://did:plc:fgtm2c26vfcj74rfmeggbyqj/site.standard.document/3mnl6j236vq2z",
-      "lastPublished": "2026-11-09T05:51:57.607Z",
+      "lastPublished": "2026-12-20T22:35:11.011Z",
       "slug": "skip-first-part-of-an-iterable"
     },
     "content/python/pause_and_resume_a_socket_server.md": {
-      "contentHash": "ade3c119a5ed8f8b79af63a23ba985978b9b72540972d1cb76a3a6eda8227f11",
+      "contentHash": "9e5f45d47423d55b4ee14ecc00e70178fe5fae823dd26602cee161fa69a302b7",
       "atUri": "at://did:plc:fgtm2c26vfcj74rfmeggbyqj/site.standard.document/3mnl6j23nhe2p",
-      "lastPublished": "2026-11-09T05:51:57.994Z",
+      "lastPublished": "2026-12-20T22:35:11.251Z",
       "slug": "pause-and-resume-a-socket-server"
     },
     "content/python/django_and_jupyter_notebook.md": {
-      "contentHash": "f6ed1c45a4e85daf51d6856e72fe6b18b9bcf2a2d1e29fe00bc5daea6f91df8c",
+      "contentHash": "981ec95d9eba696e5b2e18e88085f43013f9e36e69e36c470818c529d95babbd",
       "atUri": "at://did:plc:fgtm2c26vfcj74rfmeggbyqj/site.standard.document/3mnl6j23z6e2p",
-      "lastPublished": "2026-11-09T05:51:58.394Z",
+      "lastPublished": "2026-12-20T22:35:11.601Z",
       "slug": "django-and-jupyter-notebook"
     },
     "content/python/manipulate_text_with_django_query_expression.md": {
-      "contentHash": "0ad694e7c65f52f1971f013d83f77532ecdfb96a16cc5d8518551c09f72a5a79",
+      "contentHash": "e9152968c8b93fd7471aaa26150dab1c480ba0a57ce9b9508a6b2d7c26cad0d5",
       "atUri": "at://did:plc:fgtm2c26vfcj74rfmeggbyqj/site.standard.document/3mnl6j24gt32j",
-      "lastPublished": "2026-11-09T05:51:58.827Z",
+      "lastPublished": "2026-12-20T22:35:11.846Z",
       "slug": "manipulate-text-with-django-query-expression"
     },
     "content/python/tqdm_progressbar_with_concurrent_futures.md": {
-      "contentHash": "45eb06e420f29143bbfe1f061ea08dfeb122d1995a4673ef91e8f66b030dd098",
+      "contentHash": "4ad9a45d0d51e0c3977f0a1a43ad055d8c636407d1184a5727035dea29b7ee30",
       "atUri": "at://did:plc:fgtm2c26vfcj74rfmeggbyqj/site.standard.document/3mnl6j24wh32j",
-      "lastPublished": "2026-11-09T05:51:59.247Z",
+      "lastPublished": "2026-12-20T22:35:12.164Z",
       "slug": "tqdm-progressbar-with-concurrent-futures"
     },
     "content/misc/colon_command_in_shell_scripts.md": {
-      "contentHash": "12501382343870c049d7c814aef3cb723a86d420bdbeade3b3b69675df3ec51d",
+      "contentHash": "50c847e71525534caf1deb2b9b621f1df6583e3f4be06c6e4e46f3c5b600a3ed",
       "atUri": "at://did:plc:fgtm2c26vfcj74rfmeggbyqj/site.standard.document/3mnl6j33l242a",
-      "lastPublished": "2026-11-09T05:51:59.687Z",
+      "lastPublished": "2026-12-20T22:35:12.428Z",
       "slug": "colon-command-in-shell-scripts"
     },
     "content/python/faster_bulk_update_in_django.md": {
-      "contentHash": "61b0c2b2124807d4f15f676b2048c8b0f56d389366dd745a69155a06f4b1c5f1",
+      "contentHash": "b0f0b50c379fb64f0cfdb65c17b7f6fc2ac47a970c902e18917994addc899265",
       "atUri": "at://did:plc:fgtm2c26vfcj74rfmeggbyqj/site.standard.document/3mnl6j43ao32s",
-      "lastPublished": "2026-11-09T05:52:00.219Z",
+      "lastPublished": "2026-12-20T22:35:12.702Z",
       "slug": "faster-bulk-update-in-django"
     },
     "content/python/install_python_with_asdf.md": {
-      "contentHash": "e43dba078d2c7c78ced0f9ca67a5b90d19f5581c1addb64170f846a941f62379",
+      "contentHash": "b2d22f349fb2b36e9b9536ebd9d0026089d9e4b0e6b05af9ffd6a1568a81f8e4",
       "atUri": "at://did:plc:fgtm2c26vfcj74rfmeggbyqj/site.standard.document/3mnl6j44klm2e",
-      "lastPublished": "2026-11-09T05:52:00.640Z",
+      "lastPublished": "2026-12-20T22:35:12.985Z",
       "slug": "install-python-with-asdf"
     },
     "content/python/save_with_update_fields_in_django.md": {
-      "contentHash": "c08ced878021ead2cae7730bc2065f6ea4c185a45fd2144ce666ee7ad377dbd9",
+      "contentHash": "296390619dff3d666bf88612f7a8c3dd3f534f579c0eaa9dd56531e1367dbb4e",
       "atUri": "at://did:plc:fgtm2c26vfcj74rfmeggbyqj/site.standard.document/3mnl6j4kc352u",
-      "lastPublished": "2026-11-09T05:52:01.029Z",
+      "lastPublished": "2026-12-20T22:35:13.290Z",
       "slug": "save-with-update-fields-in-django"
     },
     "content/python/logging_quirks_in_lambda_environment.md": {
-      "contentHash": "7229ec52bcc9423de2a03e8e410d95cd49c0e6a47c07acfcea0bbf0f6afb9705",
+      "contentHash": "3c47cf39419ac4575cabad266bf1b2b68a4dd7a212e1ea2b7e6b5c6d3ae1744a",
       "atUri": "at://did:plc:fgtm2c26vfcj74rfmeggbyqj/site.standard.document/3mnl6japwhm2e",
-      "lastPublished": "2026-11-09T05:52:01.461Z",
+      "lastPublished": "2026-12-20T22:35:13.647Z",
       "slug": "logging-quirks-in-lambda-environment"
     },
     "content/python/outage_caused_by_eager_loading_file.md": {
-      "contentHash": "cf263e98c9d0be40fb61a2e2e81ca9e6cc9c4d34c605e72cc694c55be925fa89",
+      "contentHash": "9882fee47cf0f0b902fc4db5ee398e6a25e8000bd16eebd1f8d16a4e266b2807",
       "atUri": "at://did:plc:fgtm2c26vfcj74rfmeggbyqj/site.standard.document/3mnl6jaqe4f2u",
-      "lastPublished": "2026-11-09T05:52:01.892Z",
+      "lastPublished": "2026-12-20T22:35:13.893Z",
       "slug": "outage-caused-by-eager-loading-file"
     },
     "content/misc/audit_commit_messages_on_github.md": {
-      "contentHash": "c0b5d3b7e0f37d64035bbab064f6a703508abbda4467492919b6e269ac8fb385",
+      "contentHash": "28581c1ec7a6194c2f1a588aff9cb20b7c6dff7165c0d6f0790ec34112fab2b1",
       "atUri": "at://did:plc:fgtm2c26vfcj74rfmeggbyqj/site.standard.document/3mnl6jaqrsm2e",
-      "lastPublished": "2026-11-09T05:52:02.329Z",
+      "lastPublished": "2026-12-20T22:35:14.146Z",
       "slug": "audit-commit-messages-on-github"
     },
     "content/misc/to_quote_or_not_to_quote.md": {
-      "contentHash": "3e7f0fd50339113c12dbc1fc8fae5b103dbe721475803a5b5bd5a23ce0f5ba88",
+      "contentHash": "80c738f785e1fce6f0730d92a385a283ee5460cb0b701e692ee340053845e2ce",
       "atUri": "at://did:plc:fgtm2c26vfcj74rfmeggbyqj/site.standard.document/3mnl6jar6jd2s",
-      "lastPublished": "2026-11-09T05:52:02.726Z",
+      "lastPublished": "2026-12-20T22:35:14.387Z",
       "slug": "to-quote-or-not-to-quote"
     },
     "content/misc/return_values_from_a_shell_function.md": {
-      "contentHash": "6c42f14ea7405a76542682750959c7ed1012508cc7d9b37a0ed4f71f64325133",
+      "contentHash": "40130d195fe9b12870312070747c74d59cea7a3e2fb050833ea3b4d8a6684445",
       "atUri": "at://did:plc:fgtm2c26vfcj74rfmeggbyqj/site.standard.document/3mnl6jarl6x2u",
-      "lastPublished": "2026-11-09T05:52:03.179Z",
+      "lastPublished": "2026-12-20T22:35:14.615Z",
       "slug": "return-values-from-a-shell-function"
     },
     "content/python/verify_webhook_origin.md": {
-      "contentHash": "64d18ed6d93b4ba78d9b7119ab0f83ef5293a9c0d54d9c7617754122503e38bb",
+      "contentHash": "3d2f4355cc8add8a4e2d1bc13b70c9639031bc3d9dd53be898a21ecb50f9d918",
       "atUri": "at://did:plc:fgtm2c26vfcj74rfmeggbyqj/site.standard.document/3mnl6jarwvd2y",
-      "lastPublished": "2026-11-09T05:52:03.634Z",
+      "lastPublished": "2026-12-20T22:35:14.996Z",
       "slug": "verify-webhook-origin"
     },
     "content/python/recipes_from_python_sqlite_docs.md": {
-      "contentHash": "2ff0e79382e17a8f63113bb3a55822fb0738a905fc1f18a4df4aa122ca417497",
+      "contentHash": "539b89ffe86cb631972e43bd5c6e33595e1c98c98d38bff6d1d26e71a75474d0",
       "atUri": "at://did:plc:fgtm2c26vfcj74rfmeggbyqj/site.standard.document/3mnl6jasenl26",
-      "lastPublished": "2026-11-09T05:52:04.088Z",
+      "lastPublished": "2026-12-20T22:35:15.310Z",
       "slug": "recipes-from-python-sqlite-docs"
     },
     "content/python/use_urlsplit_over_urlparse.md": {
-      "contentHash": "77fca6da79e7bfd6f3ff7040803ce6f5adb1c1fe9bdcd91dad5db9df09d9ad9b",
+      "contentHash": "811a82f28874054c8a27931dbd18a15b23a039f4808c2e561c41871685d886dc",
       "atUri": "at://did:plc:fgtm2c26vfcj74rfmeggbyqj/site.standard.document/3mnl6jcl34l2o",
-      "lastPublished": "2026-11-09T05:52:04.507Z",
+      "lastPublished": "2026-12-20T22:35:15.520Z",
       "slug": "use-urlsplit-over-urlparse"
     },
     "content/system/random_choice_in_sqlite.md": {
-      "contentHash": "90fca56864e9d278e936791f19befa48dbd9b56f9f34b9f6d50f3344b42d9f75",
+      "contentHash": "c16013043a3a26413933947f2477caab214467049dd1fdd515169b126f08560f",
       "atUri": "at://did:plc:fgtm2c26vfcj74rfmeggbyqj/site.standard.document/3mnl6jcpy7f2o",
-      "lastPublished": "2026-11-09T05:52:04.949Z",
+      "lastPublished": "2026-12-20T22:35:15.795Z",
       "slug": "random-choice-in-sqlite"
     },
     "content/python/exitstack.md": {
-      "contentHash": "f20cd203ca061a435096d1f2f5af958c71259d5bc68ac136cc726105b0d3bdcb",
+      "contentHash": "be7b9f459e3a517da6d7aaec6dfb3c52147369994de3c9b1b2cbe9d1d35705b8",
       "atUri": "at://did:plc:fgtm2c26vfcj74rfmeggbyqj/site.standard.document/3mnl6jcqhtf2o",
-      "lastPublished": "2026-11-09T05:52:05.542Z",
+      "lastPublished": "2026-12-20T22:35:16.098Z",
       "slug": "exitstack"
     },
     "content/python/compose_multiple_levels_of_pytest_fixtures.md": {
-      "contentHash": "b7ab36b534ef95d6b478f079f0e236b03367194fc4f87029403e332307c7e41a",
+      "contentHash": "25f58551a07e8fdda015c63698b68fade8a9e93eed375bef12401bd43e06ddd2",
       "atUri": "at://did:plc:fgtm2c26vfcj74rfmeggbyqj/site.standard.document/3mnl6jddhb32b",
-      "lastPublished": "2026-11-09T05:52:05.995Z",
+      "lastPublished": "2026-12-20T22:35:16.414Z",
       "slug": "compose-multiple-levels-of-pytest-fixtures"
     },
     "content/python/patch_where_the_object_is_used.md": {
-      "contentHash": "447ce9c0d6234fb5409989fa7b024293d688e8bfd35ba4af7568d445160c5866",
+      "contentHash": "e0d43175a5237e8f5420c306901667b0aacf6382abb467cbc80c408d9b3545cb",
       "atUri": "at://did:plc:fgtm2c26vfcj74rfmeggbyqj/site.standard.document/3mnl6jdgh3t2o",
-      "lastPublished": "2026-11-09T05:52:06.442Z",
+      "lastPublished": "2026-12-20T22:35:16.652Z",
       "slug": "patch-where-the-object-is-used"
     },
     "content/python/partially_assert_callable_arguments.md": {
-      "contentHash": "dde3f93e154fc95eec377e31723aa22e337b4fe2f996ce70c9d6db40abf73353",
+      "contentHash": "2ac07acbce178e8041559bbabd0d8942df7ce5b857d10006f1d6933bf1cacbe2",
       "atUri": "at://did:plc:fgtm2c26vfcj74rfmeggbyqj/site.standard.document/3mnl6jdguqt26",
-      "lastPublished": "2026-11-09T05:52:06.899Z",
+      "lastPublished": "2026-12-20T22:35:16.898Z",
       "slug": "partially-assert-callable-arguments"
     },
     "content/misc/when_to_use_git_pull_rebase.md": {
-      "contentHash": "4438ac5beaa25a3adaf5946d9e65d39f7fe021030b624e1413467181812902a7",
+      "contentHash": "9706f1745c00c69a153c5077ed87d06cf0dcbf4660f9007713c96da651177c5e",
       "atUri": "at://did:plc:fgtm2c26vfcj74rfmeggbyqj/site.standard.document/3mnl6jdhddi26",
-      "lastPublished": "2026-11-09T05:52:07.320Z",
+      "lastPublished": "2026-12-20T22:35:17.128Z",
       "slug": "when-to-use-git-pull-rebase"
     },
     "content/python/apply_constraint_with_assert.md": {
-      "contentHash": "8f1318da1b9bb48980c8618de2d5de51eb3f5a1b7380d609ac8614590f92912e",
+      "contentHash": "cd5126643258d16c2e712993225cb5045e8f72b1e63756b6e44738434e2f20e9",
       "atUri": "at://did:plc:fgtm2c26vfcj74rfmeggbyqj/site.standard.document/3mnl6jdhpzq26",
-      "lastPublished": "2026-11-09T05:52:07.751Z",
+      "lastPublished": "2026-12-20T22:35:17.375Z",
       "slug": "apply-constraint-with-assert"
     },
     "content/misc/automerge_dependabot_prs_on_github.md": {
-      "contentHash": "e31d244744bde4002ea80082e907d2494475a7ee3de8956d5880b928e7bf7290",
+      "contentHash": "a1c81ac606fb7bb81532a918fb3f9afbc6f34be870bd12eb11fc58ecae17ab76",
       "atUri": "at://did:plc:fgtm2c26vfcj74rfmeggbyqj/site.standard.document/3mnl6jdi5on2u",
-      "lastPublished": "2026-11-09T05:52:08.226Z",
+      "lastPublished": "2026-12-20T22:35:17.593Z",
       "slug": "automerge-dependabot-prs-on-github"
     },
     "content/python/stream_process_a_csv_file.md": {
-      "contentHash": "c5e0be1f1da31c280f8fd5f0a7dfb9aba9b37ff6197c4b8785e2f922fbe34f6e",
+      "contentHash": "775493be33d2ee086968b94947400dd844007bf7fdf97120bbe9e06382d50483",
       "atUri": "at://did:plc:fgtm2c26vfcj74rfmeggbyqj/site.standard.document/3mnl6jdncon2o",
-      "lastPublished": "2026-11-09T05:52:08.669Z",
+      "lastPublished": "2026-12-20T22:35:17.804Z",
       "slug": "stream-process-a-csv-file"
     },
     "content/python/django_bulk_operation_with_process_pool.md": {
-      "contentHash": "c3a7b5c5736b854f5191e3a3f48903a4d0c38c161b880008ba23eb18d671f04d",
+      "contentHash": "5a3517742b942ddd4b2946a8a5f965039e740f92b47155aba71c544b49588d0b",
       "atUri": "at://did:plc:fgtm2c26vfcj74rfmeggbyqj/site.standard.document/3mnl6jdonrl26",
-      "lastPublished": "2026-11-09T05:52:09.084Z",
+      "lastPublished": "2026-12-20T22:35:18.049Z",
       "slug": "django-bulk-operation-with-process-pool"
     },
     "content/python/read_s3_file_in_memory.md": {
-      "contentHash": "4bb5a376f2e8ee78177be8abcfb9014bc573e1db3e69600c78a04bab06fea14d",
+      "contentHash": "5278127efbd2102b50e4b9dddcb799702d0e5915a738ccce39105ec38abf4a9b",
       "atUri": "at://did:plc:fgtm2c26vfcj74rfmeggbyqj/site.standard.document/3mnl6jdp2hr2z",
-      "lastPublished": "2026-11-09T05:52:09.499Z",
+      "lastPublished": "2026-12-20T22:35:18.310Z",
       "slug": "read-s3-file-in-memory"
     },
     "content/misc/distil_git_logs_attached_to_a_file.md": {
-      "contentHash": "b2ce38ec30c51802fdcb79074c5b6c82dbaced835e054424be725a18d2bc8f6c",
+      "contentHash": "fe233c1aa72600673f77ac37d81dbe48dba81c77a066c2d591c30be480e6c249",
       "atUri": "at://did:plc:fgtm2c26vfcj74rfmeggbyqj/site.standard.document/3mnl6jdpj2h2u",
-      "lastPublished": "2026-11-09T05:52:09.922Z",
+      "lastPublished": "2026-12-20T22:35:18.541Z",
       "slug": "distil-git-logs-attached-to-a-file"
     },
     "content/python/operators_itemgetter.md": {
-      "contentHash": "3bade9433b991aaf4a7c2ec0073ae6e02392ff3de787561d17f756c5896696bd",
+      "contentHash": "63e277b0d016a745647233d3ef4a4a1741b98bc3c4a6e81f7719211349c0f6b2",
       "atUri": "at://did:plc:fgtm2c26vfcj74rfmeggbyqj/site.standard.document/3mnl6jejf4m2j",
-      "lastPublished": "2026-11-09T05:52:10.341Z",
+      "lastPublished": "2026-12-20T22:35:18.836Z",
       "slug": "operators-itemgetter"
     },
     "content/typescript/guard_clauses_and_never_type.md": {
-      "contentHash": "8411703385dd92fa509de6cc0cba7c5d72709a4245f58944e69e359785341d49",
+      "contentHash": "560c2398287909287bc958a13af9e58ac9090eed044d2ce20071d273a30482f2",
       "atUri": "at://did:plc:fgtm2c26vfcj74rfmeggbyqj/site.standard.document/3mnl6jgphdt2y",
-      "lastPublished": "2026-11-09T05:52:10.793Z",
+      "lastPublished": "2026-12-20T22:35:19.187Z",
       "slug": "guard-clauses-and-never-type"
     },
     "content/misc/health_check_a_server_with_nohup.md": {
-      "contentHash": "72fab3cc936d31f7a5dfc3c24e97c48e46488ec91143d74ec3ebe5a2070e8875",
+      "contentHash": "1e07687aa10c57638144a0e346d95a3bebee38dd03ead8d45811355bdf7afe5d",
       "atUri": "at://did:plc:fgtm2c26vfcj74rfmeggbyqj/site.standard.document/3mnl6jhg4zb2z",
-      "lastPublished": "2026-11-09T05:52:11.224Z",
+      "lastPublished": "2026-12-20T22:35:19.475Z",
       "slug": "health-check-a-server-with-nohup"
     },
     "content/python/return_json_error_payload_in_drf.md": {
-      "contentHash": "8c3f069095d7a1212e88c582841836e996c62ff2521e10bb2fe93fc271b7b321",
+      "contentHash": "2cde0a8133b38cbfcabbfb945c1bba1de7bad6c88f56d31bd6271588fe343ef2",
       "atUri": "at://did:plc:fgtm2c26vfcj74rfmeggbyqj/site.standard.document/3mnl6jhgjpl26",
-      "lastPublished": "2026-11-09T05:52:11.607Z",
+      "lastPublished": "2026-12-20T22:35:19.716Z",
       "slug": "return-json-error-payload-in-drf"
     },
     "content/python/decouple_with_generators.md": {
-      "contentHash": "a1957f07fee0ba8a556bfc7a6254f668218742569d8a561dc54c3680077b8894",
+      "contentHash": "aa00789d6ec8fde44dfa75329c9d57d82d4c29a043ca9212573b26eadc45fd4c",
       "atUri": "at://did:plc:fgtm2c26vfcj74rfmeggbyqj/site.standard.document/3mnl6jhgxb52o",
-      "lastPublished": "2026-11-09T05:52:12.023Z",
+      "lastPublished": "2026-12-20T22:35:19.949Z",
       "slug": "decouple-with-generators"
     },
     "content/python/preallocated_list.md": {
-      "contentHash": "4c659eaca6452f87abcf9e76da8275fd19096035bc97a0b685cea6af79b53220",
+      "contentHash": "a7658b6e2911a600599b27373f348a450f8d7e58b7ffb22ccf1ecd7441d14323",
       "atUri": "at://did:plc:fgtm2c26vfcj74rfmeggbyqj/site.standard.document/3mnl6jhrddy2u",
-      "lastPublished": "2026-11-09T05:52:12.514Z",
+      "lastPublished": "2026-12-20T22:35:20.191Z",
       "slug": "preallocated-list"
     },
     "content/zephyr/in_favor_of_sentence_case.md": {
-      "contentHash": "bcc848b4c57c22ccbe56d7475b8486fb551746111fc7b181a76e6a74395854e9",
+      "contentHash": "e9520488d0a09e5ff1d75cffcfeb07e2bf7bdad1c00a7149d2a845ac13e9443d",
       "atUri": "at://did:plc:fgtm2c26vfcj74rfmeggbyqj/site.standard.document/3mnl6jhtxct2y",
-      "lastPublished": "2026-11-09T05:52:12.964Z",
+      "lastPublished": "2026-12-20T22:35:20.417Z",
       "slug": "in-favor-of-sentence-case"
     },
     "content/python/disallow_large_file_download.md": {
-      "contentHash": "b2a0b805ff69f486bfdebd8a529bca1903d37db0ef293f68d127fda14d78d8f7",
+      "contentHash": "9a086eea8b22f9580ecc679a56262e8f1a4225e73bbc230ff50ea5ff762b0d5c",
       "atUri": "at://did:plc:fgtm2c26vfcj74rfmeggbyqj/site.standard.document/3mnl6ji7ubl2o",
-      "lastPublished": "2026-11-09T05:52:13.536Z",
+      "lastPublished": "2026-12-20T22:35:20.659Z",
       "slug": "disallow-large-file-download"
     },
     "content/python/declaratively_transform_dataclass_fields.md": {
-      "contentHash": "b359563add9aaea7e30db28a1884a791143ee8e802f0b5ec1ea76ac9e59a9132",
+      "contentHash": "cba5301138a7ee5a4273dc73150fe166614f8ebd247a0ddf769bc94db92918a8",
       "atUri": "at://did:plc:fgtm2c26vfcj74rfmeggbyqj/site.standard.document/3mnl6jib7452o",
-      "lastPublished": "2026-11-09T05:52:13.953Z",
+      "lastPublished": "2026-12-20T22:35:20.935Z",
       "slug": "declaratively-transform-dataclass-fields"
     },
     "content/python/mocking_datetime_objects.md": {
-      "contentHash": "e175eb482ef625d777137f382c606d500fdf9f1f14fa7bd5d3bea9c1c099a81e",
+      "contentHash": "27f3ea27e3bdc897049b520938822e262d16e9ff7d902a7ccfcc3dccf891d951",
       "atUri": "at://did:plc:fgtm2c26vfcj74rfmeggbyqj/site.standard.document/3mnl6jicl4t2s",
-      "lastPublished": "2026-11-09T05:52:14.362Z",
+      "lastPublished": "2026-12-20T22:35:21.176Z",
       "slug": "mocking-datetime-objects"
     },
     "content/python/how_not_to_run_a_script.md": {
-      "contentHash": "8ecd2ebbe18750a72a8597a538fe0123f7fb0ed6b06d5a5768ffadbde9ba638b",
+      "contentHash": "f65e5e027bfa0776cd9ae25387c795527591b92c1fd96586e7b6473cbeef1ac8",
       "atUri": "at://did:plc:fgtm2c26vfcj74rfmeggbyqj/site.standard.document/3mnl6jiw52v2u",
-      "lastPublished": "2026-11-09T05:52:14.813Z",
+      "lastPublished": "2026-12-20T22:35:21.394Z",
       "slug": "how-not-to-run-a-script"
     },
     "content/python/caching_connection_objects.md": {
-      "contentHash": "b3620f9139e848dde084c337bb0a974c0ae3db7cf7d5ab63ec6b22933f02c404",
+      "contentHash": "eccb8e53692c490ed8e5ae81fe11f3f72a2c1bece60bd3334bbd1b566fbdad26",
       "atUri": "at://did:plc:fgtm2c26vfcj74rfmeggbyqj/site.standard.document/3mnl6jixlzm2a",
-      "lastPublished": "2026-11-09T05:52:15.288Z",
+      "lastPublished": "2026-12-20T22:35:21.626Z",
       "slug": "caching-connection-objects"
     },
     "content/python/declarative_payloads_with_typedict.md": {
-      "contentHash": "bd20f20d68f0619ac9bd4a15fc40621525e70be0a16aed9cccead781f97e4ee5",
+      "contentHash": "c7c4b4acaf7d5bf700fc49d95ff240c1ce825a32ec5b797ccb608ad37118e9cf",
       "atUri": "at://did:plc:fgtm2c26vfcj74rfmeggbyqj/site.standard.document/3mnl6jixzl52o",
-      "lastPublished": "2026-11-09T05:52:15.697Z",
+      "lastPublished": "2026-12-20T22:35:21.893Z",
       "slug": "declarative-payloads-with-typedict"
     },
     "content/python/parametrized_fixtures_in_pytest.md": {
-      "contentHash": "8f3d29cd27e9e6716562240c91f8a5600549f789568b561ba2b9e88a699c26ae",
+      "contentHash": "cb139f006746fb50fdfe1fdb04a74abe2edc6bc9b410425ea26602fd1b3836e6",
       "atUri": "at://did:plc:fgtm2c26vfcj74rfmeggbyqj/site.standard.document/3mnl6jiyjbl2s",
-      "lastPublished": "2026-11-09T05:52:16.139Z",
+      "lastPublished": "2026-12-20T22:35:22.113Z",
       "slug": "parametrized-fixtures-in-pytest"
     },
     "content/python/modify_iterables_while_iterating.md": {
-      "contentHash": "c03e6a823212b766d67ba968f440505229fd4fa3a13736a996a9cdbafc1c1a20",
+      "contentHash": "00623271a7296e076557fed59933abe12c0a886596d95c4afe4aed593616a93b",
       "atUri": "at://did:plc:fgtm2c26vfcj74rfmeggbyqj/site.standard.document/3mnl6jiywyj2z",
-      "lastPublished": "2026-11-09T05:52:16.534Z",
+      "lastPublished": "2026-12-20T22:35:22.331Z",
       "slug": "modify-iterables-while-iterating"
     },
     "content/python/github_action_template_python.md": {
-      "contentHash": "99a4f3d72ed598245ae50c2c8e56047d3e42d6356b3ddbc70e9eeae4a3bc41c1",
+      "contentHash": "f25a04e2fa0e8cda7959c0770a3e0dbd0a8b8fb276c675c32424208db6340261",
       "atUri": "at://did:plc:fgtm2c26vfcj74rfmeggbyqj/site.standard.document/3mnl6jizcmt2y",
-      "lastPublished": "2026-11-09T05:52:16.932Z",
+      "lastPublished": "2026-12-20T22:35:22.572Z",
       "slug": "github-action-template-python"
     },
     "content/python/self_type.md": {
-      "contentHash": "923fb2cb03a7426b43c679424bcc1333e1c29b58a607b307824bb3b1c71ac854",
+      "contentHash": "d9a3158ad60871ee79e955af8d15fe6d95a8edbabf55d03ddf712c2efe537b3d",
       "atUri": "at://did:plc:fgtm2c26vfcj74rfmeggbyqj/site.standard.document/3mnl6jizogm2a",
-      "lastPublished": "2026-11-09T05:52:17.406Z",
+      "lastPublished": "2026-12-20T22:35:22.910Z",
       "slug": "self-type"
     },
     "content/python/patch_with_pytest_fixture.md": {
-      "contentHash": "60133942d99da155b07139f876a7aa0e6e3299d90b680d2481747537929cfade",
+      "contentHash": "26e893783959dfa36d70a298bcfcd58eb565fb52f11105e0b5bd3259749e4433",
       "atUri": "at://did:plc:fgtm2c26vfcj74rfmeggbyqj/site.standard.document/3mnl6jjcink2e",
-      "lastPublished": "2026-11-09T05:52:17.785Z",
+      "lastPublished": "2026-12-20T22:35:23.204Z",
       "slug": "patch-with-pytest-fixture"
     },
     "content/python/type_guard.md": {
-      "contentHash": "d9c959ef52d62d5c6dc2c7cbfcb78354189d9d2d378c783ccb7ba96998213a23",
+      "contentHash": "a4b7332a1244ee0efa6f11bda8f685f0600216e5753e83f33fdbb776f4d556b9",
       "atUri": "at://did:plc:fgtm2c26vfcj74rfmeggbyqj/site.standard.document/3mnl6jkijfa26",
-      "lastPublished": "2026-11-09T05:52:18.209Z",
+      "lastPublished": "2026-12-20T22:35:23.446Z",
       "slug": "type-guard"
     },
     "content/python/why_noreturn_type_exists.md": {
-      "contentHash": "bac6421da3baefc7d7a82720261088e49ba3c9d9e32784f36250146065fbf2bb",
+      "contentHash": "3778e75873d670c1b9a643884a02d28c8711ed3f004d5f53561409571cd5eaa6",
       "atUri": "at://did:plc:fgtm2c26vfcj74rfmeggbyqj/site.standard.document/3mnl6jmdmyi2u",
-      "lastPublished": "2026-11-09T05:52:18.584Z",
+      "lastPublished": "2026-12-20T22:35:23.666Z",
       "slug": "why-noreturn-type-exists"
     },
     "content/python/add_attributes_to_enum_members.md": {
-      "contentHash": "ac88b728611901e1d1471d48e18c3cd256ff431385675f33562a80d1d53cb5f4",
+      "contentHash": "e5b5421b23acf2676424907afb6e5c82160de4f2d9f336fc8d47a1dd52857928",
       "atUri": "at://did:plc:fgtm2c26vfcj74rfmeggbyqj/site.standard.document/3mnl6jmfcnm2b",
-      "lastPublished": "2026-11-09T05:52:19.048Z",
+      "lastPublished": "2026-12-20T22:35:23.883Z",
       "slug": "add-attributes-to-enum-members"
     },
     "content/python/internals_of_functools_wraps.md": {
-      "contentHash": "7f77b32d8c67557addb4077e15862020d2cbb9afac94bf71bff0795aa15808db",
+      "contentHash": "4a3a8692f6b02f44935ce85a05cd0856e64b292bba86893a66e94123ec27f14e",
       "atUri": "at://did:plc:fgtm2c26vfcj74rfmeggbyqj/site.standard.document/3mnl6jmg27e2a",
-      "lastPublished": "2026-11-09T05:52:19.504Z",
+      "lastPublished": "2026-12-20T22:35:24.190Z",
       "slug": "internals-of-functools-wraps"
     },
     "content/python/limit_concurrency_with_semaphore.md": {
-      "contentHash": "26b6085de3b998b78b6154f3f403cefda98fe298a57cab3afb917ef016132488",
+      "contentHash": "15c580daedd5ff3511aaf9457b24660469404ce7679fdfe7d310de773a84539d",
       "atUri": "at://did:plc:fgtm2c26vfcj74rfmeggbyqj/site.standard.document/3mnl6jmqqyl2o",
-      "lastPublished": "2026-11-09T05:52:19.979Z",
+      "lastPublished": "2026-12-20T22:35:24.430Z",
       "slug": "limit-concurrency-with-semaphore"
     },
     "content/python/amphibian_decorators.md": {
-      "contentHash": "6acc20d4023fb21ff1545eddd38a4f1c73cf80b8ef34b961dc9613d7709ad75d",
+      "contentHash": "4b3c08d5fc01e13d1f6475c803a1abdf1100d99beb93b8e544326ef2ad69c564",
       "atUri": "at://did:plc:fgtm2c26vfcj74rfmeggbyqj/site.standard.document/3mnl6jmu4bm2j",
-      "lastPublished": "2026-11-09T05:52:20.475Z",
+      "lastPublished": "2026-12-20T22:35:24.631Z",
       "slug": "amphibian-decorators"
     },
     "content/python/go_rusty_with_exception_handling.md": {
-      "contentHash": "95ae54346d834a1ed532541e888edba542a4678cefa0fa0e6430bcae2d2b0186",
+      "contentHash": "132a813e4ed9bd5b4e2a111ad71b5da72f6fe4dc80a55d5e609b1886fc401cc3",
       "atUri": "at://did:plc:fgtm2c26vfcj74rfmeggbyqj/site.standard.document/3mnl6jmzfbq26",
-      "lastPublished": "2026-11-09T05:52:20.857Z",
+      "lastPublished": "2026-12-20T22:35:24.868Z",
       "slug": "go-rusty-with-exception-handling"
     },
     "content/python/variance_of_generic_types.md": {
-      "contentHash": "da9028e07d6d944f4b566f28e1104b41f5b490e1e42f3025d78aedab6ab11925",
+      "contentHash": "73d6cde5fe1fcd026bab2b5f3d2112094590e02cabfe9e34da07cb502e8511bd",
       "atUri": "at://did:plc:fgtm2c26vfcj74rfmeggbyqj/site.standard.document/3mnl6jn2r6e2e",
-      "lastPublished": "2026-11-09T05:52:21.241Z",
+      "lastPublished": "2026-12-20T22:35:25.098Z",
       "slug": "variance-of-generic-types"
     },
     "content/python/create_sub_dict.md": {
-      "contentHash": "2f895e5f6496a92a7945f9531921e1dcb2d1c1eabed5488e9854f1cd0c76dd2d",
+      "contentHash": "695c9fd43606ef98dee0f31ef757d8557d6b075790e59ddc1aef21a198eb16c9",
       "atUri": "at://did:plc:fgtm2c26vfcj74rfmeggbyqj/site.standard.document/3mnl6jn36ut2y",
-      "lastPublished": "2026-11-09T05:52:21.683Z",
+      "lastPublished": "2026-12-20T22:35:25.325Z",
       "slug": "create-sub-dict"
     },
     "content/python/early_bound_function_defaults.md": {
-      "contentHash": "84f0acf6b167910f25d4d3803bcf24cb9f08c03a8e8cefb9e77c744e7be540b0",
+      "contentHash": "d3a40239e3437df7d47246c8f1cce3f2368fb6c6673c8ff5686f6485e9c645a3",
       "atUri": "at://did:plc:fgtm2c26vfcj74rfmeggbyqj/site.standard.document/3mnl6jn3nim2b",
-      "lastPublished": "2026-11-09T05:52:22.142Z",
+      "lastPublished": "2026-12-20T22:35:25.581Z",
       "slug": "early-bound-function-defaults"
     },
     "content/python/use_assertis_to_check_literal_booleans.md": {
-      "contentHash": "3a4ce8fdb1c6976d38502f2849b4ba59dda071c5befe0b0672abaf20f45df41e",
+      "contentHash": "c5099bc2a276a58ed3b57d1cea8d8a6a0a428b24562d6f5b99193df34183964e",
       "atUri": "at://did:plc:fgtm2c26vfcj74rfmeggbyqj/site.standard.document/3mnl6jn435u2j",
-      "lastPublished": "2026-11-09T05:52:22.558Z",
+      "lastPublished": "2026-12-20T22:35:25.794Z",
       "slug": "use-assertis-to-check-literal-booleans"
     },
     "content/python/static_typing_decorators.md": {
-      "contentHash": "5df7e6618ba3d08bf29bb5be2a2bbf40ac0d06845cf58633a424293b77e4bf1e",
+      "contentHash": "98394f5069a16c252a59706633049a8e38fcf133b0e067ff09f04489f3db6e73",
       "atUri": "at://did:plc:fgtm2c26vfcj74rfmeggbyqj/site.standard.document/3mnl6jn4jwm2a",
-      "lastPublished": "2026-11-09T05:52:22.986Z",
+      "lastPublished": "2026-12-20T22:35:26.210Z",
       "slug": "static-typing-decorators"
     },
     "content/python/inspect_docstring_with_pydoc.md": {
-      "contentHash": "5c793b74d974b290a3c6f6447972399d8c4631aa182893ca390cd235f03ff4a8",
+      "contentHash": "cc2a3cbf005ddd103936b5623546a450e0f011a4a6cfbcb0cf835e0702c7eafa",
       "atUri": "at://did:plc:fgtm2c26vfcj74rfmeggbyqj/site.standard.document/3mnl6jn4yi42p",
-      "lastPublished": "2026-11-09T05:52:23.376Z",
+      "lastPublished": "2026-12-20T22:35:26.420Z",
       "slug": "inspect-docstring-with-pydoc"
     },
     "content/python/check_is_a_power_of_two.md": {
-      "contentHash": "aa5a20c7bfe703d776be7ad3c08d549e9f019f931f3da5ecf812bfac0ff4f574",
+      "contentHash": "6f085614ccbe01e02119d22f9302a5fd4cb84ac9063dd50ee6cd1bc9e6c2879b",
       "atUri": "at://did:plc:fgtm2c26vfcj74rfmeggbyqj/site.standard.document/3mnl6jn5i7t2o",
-      "lastPublished": "2026-11-09T05:52:23.812Z",
+      "lastPublished": "2026-12-20T22:35:26.686Z",
       "slug": "check-is-a-power-of-two"
     },
     "content/python/uniform_error_response_in_drf.md": {
-      "contentHash": "119360594b8e62ad6d06a7d708b76900eb81ae10c13f889dd38dd30ddafe3576",
+      "contentHash": "c171406a32d9f5c543804c227883b66a718b28991ff3240e9d5f323629e62794",
       "atUri": "at://did:plc:fgtm2c26vfcj74rfmeggbyqj/site.standard.document/3mnl6jnbe5f2u",
-      "lastPublished": "2026-11-09T05:52:24.246Z",
+      "lastPublished": "2026-12-20T22:35:26.926Z",
       "slug": "uniform-error-response-in-drf"
     },
     "content/python/difference_between_typevar_and_union.md": {
-      "contentHash": "eb289da5f89432d813478e2e1069054fa98aae8bb4cd196a582f9b00c7100860",
+      "contentHash": "83752dde4640160afaf057312878174006e060a01af13b9bad74e1cb529db61a",
       "atUri": "at://did:plc:fgtm2c26vfcj74rfmeggbyqj/site.standard.document/3mnl6jnbzpm2a",
-      "lastPublished": "2026-11-09T05:52:24.656Z",
+      "lastPublished": "2026-12-20T22:35:27.164Z",
       "slug": "difference-between-typevar-and-union"
     },
     "content/python/lru_cache_on_methods.md": {
-      "contentHash": "2f3e4822367d07d8cc85ced05922adf8470b5f4c40157dba224ef533c9f31afa",
+      "contentHash": "20e32b19e52614841e8af87a4f7a4a2a44f55523f5c6ed1be31061c4d5a33db7",
       "atUri": "at://did:plc:fgtm2c26vfcj74rfmeggbyqj/site.standard.document/3mnl6jnjivq26",
-      "lastPublished": "2026-11-09T05:52:25.094Z",
+      "lastPublished": "2026-12-20T22:35:27.412Z",
       "slug": "lru-cache-on-methods"
     },
     "content/python/text_cropping_with_textwrap_shorten.md": {
-      "contentHash": "e645a36e3cd5a5f450f3d798ed03fff423008af4e4dbd95942aedca41df01dde",
+      "contentHash": "12c5e4593faf2ed28f4e86365a1857c1d034cbce1baa187c51267c9045143e10",
       "atUri": "at://did:plc:fgtm2c26vfcj74rfmeggbyqj/site.standard.document/3mnl6jnkzst2o",
-      "lastPublished": "2026-11-09T05:52:25.499Z",
+      "lastPublished": "2026-12-20T22:35:27.678Z",
       "slug": "text-cropping-with-textwrap-shorten"
     },
     "content/python/string_interning.md": {
-      "contentHash": "8e075cfbf6b9c793fe5695e677294b29dfd0775577559d1a2a819594244a0387",
+      "contentHash": "c87f75a93a1397def4f27eac4de75f324f03cf2cd216ae611ad8e3fe033ca94a",
       "atUri": "at://did:plc:fgtm2c26vfcj74rfmeggbyqj/site.standard.document/3mnl6jnlmbf2u",
-      "lastPublished": "2026-11-09T05:52:25.923Z",
+      "lastPublished": "2026-12-20T22:35:27.970Z",
       "slug": "string-interning"
     },
     "content/python/structural_subtyping.md": {
-      "contentHash": "f4aed36ae4c26fb7a6b67b15e0ba9f6b6b4d88bc5ea890e03539eabb8db84f92",
+      "contentHash": "2387505ae418a87ba09d0929b783f5f9ad45092e973033c275d2571adf163386",
       "atUri": "at://did:plc:fgtm2c26vfcj74rfmeggbyqj/site.standard.document/3mnl6jnlyya2u",
-      "lastPublished": "2026-11-09T05:52:26.539Z",
+      "lastPublished": "2026-12-20T22:35:28.222Z",
       "slug": "structural-subtyping"
     },
     "content/python/attribute_delegation_in_composition.md": {
-      "contentHash": "ccea49849db8f22c1cfc575cef2559aaff2e9aa93e7a447d1394ee6adf5b1302",
+      "contentHash": "a5fa99ce2f891fab894aab1319e466ee0c8543092566bb99e32e03713096e86a",
       "atUri": "at://did:plc:fgtm2c26vfcj74rfmeggbyqj/site.standard.document/3mnl6jnmfqc2e",
-      "lastPublished": "2026-11-09T05:52:26.941Z",
+      "lastPublished": "2026-12-20T22:35:28.481Z",
       "slug": "attribute-delegation-in-composition"
     },
     "content/python/access_classmethod_like_property.md": {
-      "contentHash": "aa8707a47646fa8b6ff50c4cdc968d6967aeb6fa5303da7d6c504f9ca17452aa",
+      "contentHash": "ad8be8df3acc21773596f324f7333edc2cc4a1179a7516e0cf1c505b90101cb5",
       "atUri": "at://did:plc:fgtm2c26vfcj74rfmeggbyqj/site.standard.document/3mnl6jnmvau2b",
-      "lastPublished": "2026-11-09T05:52:27.328Z",
+      "lastPublished": "2026-12-20T22:35:28.694Z",
       "slug": "access-classmethod-like-property"
     },
     "content/misc/do_not_add_extensions_to_bash_executables.md": {
-      "contentHash": "bde6e3591f27aef4d50e6878b1fd6869f31d54a141e58a0c561954fa6a619ae5",
+      "contentHash": "ab05659bb58da348bb9b71592e9f026d1296a19037794d446e405784ae8d571b",
       "atUri": "at://did:plc:fgtm2c26vfcj74rfmeggbyqj/site.standard.document/3mnl6jnydhe2j",
-      "lastPublished": "2026-11-09T05:52:27.739Z",
+      "lastPublished": "2026-12-20T22:35:28.921Z",
       "slug": "do-not-add-extensions-to-bash-executables"
     },
     "content/python/use_init_subclass_hook_to_validate_subclasses.md": {
-      "contentHash": "530e7bf69433974ae39589eb178d03b6f28d41e21ea9c0fb6d36443bf0b768e3",
+      "contentHash": "5c9f12cdde75a5b9689e47eb2a23e3e7601ea7a6aa888beaae642f4ade2b6bee",
       "atUri": "at://did:plc:fgtm2c26vfcj74rfmeggbyqj/site.standard.document/3mnl6jnzvf326",
-      "lastPublished": "2026-11-09T05:52:28.136Z",
+      "lastPublished": "2026-12-20T22:35:29.145Z",
       "slug": "use-init-subclass-hook-to-validate-subclasses"
     },
     "content/python/use_daemon_threads_to_test_infinite_loop.md": {
-      "contentHash": "0b56d6fc07cbf0958b3bde49e9ae1efd7f589739bdced2f3950f16d5f4873fdd",
+      "contentHash": "986659012c2b337f6be41ca805f74f24066e611197e809e543ceaf20de0e6ded",
       "atUri": "at://did:plc:fgtm2c26vfcj74rfmeggbyqj/site.standard.document/3mnl6jo2ez42a",
-      "lastPublished": "2026-11-09T05:52:28.608Z",
+      "lastPublished": "2026-12-20T22:35:29.397Z",
       "slug": "use-daemon-threads-to-test-infinite-loop"
     },
     "content/python/tqdm_with_multiprocessing.md": {
-      "contentHash": "9394f0064f463560fffadeb427b27b092c6455022862f9e0063138e35b035e96",
+      "contentHash": "9e9f860b23e0c95151f3071a4000aeae1206fa4ea25853cc226c182ee6e343f4",
       "atUri": "at://did:plc:fgtm2c26vfcj74rfmeggbyqj/site.standard.document/3mnl6jo2uje2e",
-      "lastPublished": "2026-11-09T05:52:29.150Z",
+      "lastPublished": "2026-12-20T22:35:29.686Z",
       "slug": "tqdm-with-multiprocessing"
     },
     "content/misc/use_command_v_over_which.md": {
-      "contentHash": "070c741ea899eb38c84573e39af09bf52e8ec5b184efe1e23ae167b278479364",
+      "contentHash": "680fe0ce7ac622f7d4a413f07790e780c1aaba40a538f41b7abcc1d4654a83f3",
       "atUri": "at://did:plc:fgtm2c26vfcj74rfmeggbyqj/site.standard.document/3mnl6jo3c6u2b",
-      "lastPublished": "2026-11-09T05:52:29.634Z",
+      "lastPublished": "2026-12-20T22:35:29.914Z",
       "slug": "use-command-v-over-which"
     },
     "content/misc/write_git_commit_messages_properly.md": {
-      "contentHash": "71f3bc3b64c4b16c7d4ea8a307b948be35a3403a3dbe9336c276a2e6742087fa",
+      "contentHash": "fa2658d39c54d4a08e3d241a3191e0bac6c3974a0d042b8a3c3eedc1e66b4713",
       "atUri": "at://did:plc:fgtm2c26vfcj74rfmeggbyqj/site.standard.document/3mnl6jo3qu42p",
-      "lastPublished": "2026-11-09T05:52:30.036Z",
+      "lastPublished": "2026-12-20T22:35:30.144Z",
       "slug": "write-git-commit-messages-properly"
     },
     "content/python/functools_partial_flattens_nestings_automatically.md": {
-      "contentHash": "658cb2ed49eefadbec821bcfecdce625a1ed579bf352747e218b500da3ec92b9",
+      "contentHash": "fcd79e8250dc29eae3522ec914f9e5068470089528dcb19b8df629e5c3ff43bc",
       "atUri": "at://did:plc:fgtm2c26vfcj74rfmeggbyqj/site.standard.document/3mnl6jo47ie2b",
-      "lastPublished": "2026-11-09T05:52:31.585Z",
+      "lastPublished": "2026-12-20T22:35:30.966Z",
       "slug": "functools-partial-flattens-nestings-automatically"
     },
     "content/misc/use_strict_mode_while_running_bash_scripts.md": {
-      "contentHash": "37402a04d31000623703f121d0aced5f2bc3bc7e23a79b947d4a17514130494c",
+      "contentHash": "11e01094e27bc47e6f2c78b3d9008402e33b97a8977671e38011cf62a93b0c6e",
       "atUri": "at://did:plc:fgtm2c26vfcj74rfmeggbyqj/site.standard.document/3mnl6jo4p5y26",
-      "lastPublished": "2026-11-09T05:52:30.697Z",
+      "lastPublished": "2026-12-20T22:35:30.454Z",
       "slug": "use-strict-mode-while-running-bash-scripts"
     },
     "content/misc/use_curly_braces_while_pasting_shell_commands.md": {
-      "contentHash": "d6c793701047ae923053b544308c98f097a4383a2c285f1a4cbc6221e4ed3f1d",
+      "contentHash": "1500a98f8bb27a311cadcd0ab1c462ade77f32fd091d4b327496888334bf09e0",
       "atUri": "at://did:plc:fgtm2c26vfcj74rfmeggbyqj/site.standard.document/3mnl6jo5bqd2s",
-      "lastPublished": "2026-11-09T05:52:31.143Z",
+      "lastPublished": "2026-12-20T22:35:30.722Z",
       "slug": "use-curly-braces-while-pasting-shell-commands"
     },
     "content/python/config_management_with_pydantic.md": {
-      "contentHash": "b1bca9120059e7f6071f1c9408a2eb8820658fb3d8fe529640435804796a303e",
+      "contentHash": "c50b0b4099f95f19b1359f69d2a2f46c5d28793d2c2c5adcee5d9aa513971681",
       "atUri": "at://did:plc:fgtm2c26vfcj74rfmeggbyqj/site.standard.document/3mnl6jo5ph22e",
-      "lastPublished": "2026-11-09T05:52:32.050Z",
+      "lastPublished": "2026-12-20T22:35:31.231Z",
       "slug": "config-management-with-pydantic"
     },
     "content/python/mixins.md": {
-      "contentHash": "70608c4ed5d51eaade47d861bc62d76cc4cea2bfef053429398b47672a2fec2b",
+      "contentHash": "acd0da4bd5af6370145045ea3c297f9738833f8ecad78a6f75334d653291bdb8",
       "atUri": "at://did:plc:fgtm2c26vfcj74rfmeggbyqj/site.standard.document/3mnl6jo65yu2p",
-      "lastPublished": "2026-11-09T05:52:32.572Z",
+      "lastPublished": "2026-12-20T22:35:31.534Z",
       "slug": "mixins"
     },
     "content/python/metaclasses.md": {
-      "contentHash": "2cac18ea22d05753daf83a0aefa405faa1084068ab7dded471d315d985963e56",
+      "contentHash": "3352a914144727c165ef68e79d9ca5902860bb80bd909e9070ac45d48a42d995",
       "atUri": "at://did:plc:fgtm2c26vfcj74rfmeggbyqj/site.standard.document/3mnl6jooz3f2u",
-      "lastPublished": "2026-11-09T05:52:33.125Z",
+      "lastPublished": "2026-12-20T22:35:31.786Z",
       "slug": "metaclasses"
     },
     "content/python/proxy_pattern.md": {
-      "contentHash": "82f829c8f5addc11f33d0f72512cee7e9f88aa7b68013c07544ea48296015673",
+      "contentHash": "5f7685113f496db4e8a0e233c93fb5e572d4149b860a71dc388933306f9d447f",
       "atUri": "at://did:plc:fgtm2c26vfcj74rfmeggbyqj/site.standard.document/3mnl6jorswy2u",
-      "lastPublished": "2026-11-09T05:52:33.585Z",
+      "lastPublished": "2026-12-20T22:35:32.027Z",
       "slug": "proxy-pattern"
     },
     "content/python/redis_cache.md": {
-      "contentHash": "ac6c2e15411b8511d54c9a71a1fc43a8cdfc4e53d1cc2e9f8271c0419ba2bd5c",
+      "contentHash": "31c7d1ea1051e3eb0d433da1e76ac042a7c6087666069a050b48f8aef13f765a",
       "atUri": "at://did:plc:fgtm2c26vfcj74rfmeggbyqj/site.standard.document/3mnl6joudwv2o",
-      "lastPublished": "2026-11-09T05:52:34.033Z",
+      "lastPublished": "2026-12-20T22:35:32.284Z",
       "slug": "redis-cache"
     },
     "content/python/decorators.md": {
-      "contentHash": "17dfcdd675f8d66659f33877b0195ae9871de20e1496f8dce400b510e940a0d4",
+      "contentHash": "a70504c39b4f7bf71f81d9d07f4d0aaf9f3ab1550f2f0e80f4e210cd90aa9862",
       "atUri": "at://did:plc:fgtm2c26vfcj74rfmeggbyqj/site.standard.document/3mnl6jpvep22e",
-      "lastPublished": "2026-11-09T05:52:34.527Z",
+      "lastPublished": "2026-12-20T22:35:32.580Z",
       "slug": "decorators"
     },
     "content/python/concurrent_futures.md": {
-      "contentHash": "35297acfdcf79e703cd84682d7442dd9b02df093d898099442ce066cb5d66ccb",
+      "contentHash": "c70f300c048309610035a8c0ddb826c4f16132f4450c95fc09fb03dcd783a621",
       "atUri": "at://did:plc:fgtm2c26vfcj74rfmeggbyqj/site.standard.document/3mnl6jq2ybe2j",
-      "lastPublished": "2026-11-09T05:52:34.961Z",
+      "lastPublished": "2026-12-20T22:35:32.875Z",
       "slug": "concurrent-futures"
     },
     "content/python/pathlib.md": {
-      "contentHash": "03d0ea2a76cf458985b14a2da9f8c91d4fc8bba8fbe81952e8d0c521d5cb3c4a",
+      "contentHash": "84dfbc8255bdcf7547d84458226d9197ddd544cdee6d2d7e1fea39d9dca15ec3",
       "atUri": "at://did:plc:fgtm2c26vfcj74rfmeggbyqj/site.standard.document/3mnl6jq3kuf2u",
-      "lastPublished": "2026-11-09T05:52:35.450Z",
+      "lastPublished": "2026-12-20T22:35:33.129Z",
       "slug": "pathlib"
     },
     "content/python/pre_commit.md": {
-      "contentHash": "bbc0deae6287138ecf4625f59c76a9e31b2a0b8aaef6e5ee4fb6dabe8f229fc3",
+      "contentHash": "e9069018cef60889aa3bbde89404680924b491fed9fe2bd18ad579ff92cc445c",
       "atUri": "at://did:plc:fgtm2c26vfcj74rfmeggbyqj/site.standard.document/3mnl6jq7un22e",
-      "lastPublished": "2026-11-09T05:52:35.876Z",
+      "lastPublished": "2026-12-20T22:35:33.386Z",
       "slug": "pre-commit"
     },
     "content/python/singledispatch.md": {
-      "contentHash": "929d0ef42252df19d40c741c0087139774c067f863764026c8e97791e30c6f32",
+      "contentHash": "9d27773db38dbd448ca013a3652deedd9404afb7c7dd9f5c78591582dc4e1dcf",
       "atUri": "at://did:plc:fgtm2c26vfcj74rfmeggbyqj/site.standard.document/3mnl6jqeiza26",
-      "lastPublished": "2026-11-09T05:52:36.302Z",
+      "lastPublished": "2026-12-20T22:35:33.656Z",
       "slug": "singledispatch"
     },
     "content/python/contextmanager.md": {
-      "contentHash": "16da0b305ceda0ba7a4decc73a916dc32c6cb8726a03dfa594b12088c6d25f0c",
+      "contentHash": "5a7aa98390c27c75900e92d648a00112bdb4a1d3b575a3c75fb762eb605cfe9a",
       "atUri": "at://did:plc:fgtm2c26vfcj74rfmeggbyqj/site.standard.document/3mnl6jqezom2a",
-      "lastPublished": "2026-11-09T05:52:36.730Z",
+      "lastPublished": "2026-12-20T22:35:33.876Z",
       "slug": "contextmanager"
     },
     "content/python/dataclasses.md": {
-      "contentHash": "0ca8eb84082e25c973795204d7128b34346e37054b1a77af9ad7e4b2734e4f63",
+      "contentHash": "b9af78799a8c6ea780b757c6f7be969ef40d8055715e7e99ba8ded1c2b49dc3b",
       "atUri": "at://did:plc:fgtm2c26vfcj74rfmeggbyqj/site.standard.document/3mnl6jqfibt2s",
-      "lastPublished": "2026-11-09T05:52:37.201Z",
+      "lastPublished": "2026-12-20T22:35:34.159Z",
       "slug": "dataclasses"
     },
     "content/misc/standard_site.md": {
-      "contentHash": "d52b063631bd3a8f8a124df77686492b1ab968ad05732b92d4351d5440f94b05",
+      "contentHash": "f60dc78e69bade1a126e0f06c046a0e7b82b14f46e557028ce2131bc86267b63",
       "atUri": "at://did:plc:fgtm2c26vfcj74rfmeggbyqj/site.standard.document/3mnpdinpxqp2r",
-      "lastPublished": "2026-12-02T22:29:36.859Z",
+      "lastPublished": "2026-12-20T22:34:36.424Z",
       "slug": "standard-site"
     },
     "content/misc/chezmoi.md": {
-      "contentHash": "2c8656c5fca82c00b752304e4c56f83cc6078772f8af5ee25965a9800072b62f",
+      "contentHash": "ffff40784325995656ea830baf1c11c4366c334f6ef167c929e14293e16681af",
       "atUri": "at://did:plc:fgtm2c26vfcj74rfmeggbyqj/site.standard.document/3mo2dhnsg7s2k",
-      "lastPublished": "2026-11-09T05:50:53.046Z",
+      "lastPublished": "2026-12-20T22:34:36.195Z",
       "slug": "chezmoi"
     },
     "content/system/wait_for_lsn.md": {
@@ -1369,33 +1369,33 @@
       "slug": "wait-for-lsn"
     },
     "content/shards/2026/06/go_goroutine_leak_profile.md": {
-      "contentHash": "a9c34c0eaf24908d21804a852373f6f4353adcc88240d66e3427907bdccda0c9",
+      "contentHash": "0b1f67fa8b8ac4961ecc2fbfffb847b2d22def110525e7a9b1eb4337578531a2",
       "atUri": "at://did:plc:fgtm2c26vfcj74rfmeggbyqj/site.standard.document/3mom6loqgyn2e",
-      "lastPublished": "2026-11-16T19:30:07.083Z",
+      "lastPublished": "2026-12-20T22:34:35.729Z",
       "slug": "go-goroutine-leak-profile"
     },
     "content/go/channel_iteration_goroutine_leak.md": {
-      "contentHash": "19a6941436e26021419a8b56a8a5e69c470d79d1b1eba5a81ec0fc9a2e1fa9c7",
+      "contentHash": "902001ab94417cbafe16f68d1b1ed54836f42ec9c03495e14d11c08825d77db7",
       "atUri": "at://did:plc:fgtm2c26vfcj74rfmeggbyqj/site.standard.document/3mosowt5kgz2n",
-      "lastPublished": "2026-11-09T05:50:51.570Z",
+      "lastPublished": "2026-12-20T22:34:35.456Z",
       "slug": "channel-iteration-goroutine-leak"
     },
     "content/go/request_coalescing.md": {
-      "contentHash": "b257d9e42571b260acf84d7d7f4a5b3e68f194030a84151688541b1ee4d25332",
+      "contentHash": "e817e5b771a52810cd50750757568ad709052e7c6c5b5a172aed2de5c7da29cc",
       "atUri": "at://did:plc:fgtm2c26vfcj74rfmeggbyqj/site.standard.document/3mpcm52jalc2z",
-      "lastPublished": "2026-11-09T05:50:51.011Z",
+      "lastPublished": "2026-12-20T22:34:35.182Z",
       "slug": "request-coalescing"
     },
     "content/go/gofix.md": {
-      "contentHash": "9412cce34335d718437739d839eca3a2c93d679933ec5c90ea17e26a9a169447",
+      "contentHash": "c87050ba822996229d6015c4c4b07e7f1b426162cac349bcccfac4daf036d64d",
       "atUri": "at://did:plc:fgtm2c26vfcj74rfmeggbyqj/site.standard.document/3mptttuqfiu2t",
-      "lastPublished": "2026-11-09T05:50:50.433Z",
+      "lastPublished": "2026-12-20T22:34:34.944Z",
       "slug": "gofix"
     },
     "content/go/gc_shape_stenciling.md": {
-      "contentHash": "dc68bb6510b4f7c5daa28d3eccd0a1b584f208ef0c10fb99d2d609a6c92b3232",
+      "contentHash": "de5ea193ffd732678a111b35c3bca01c5bee8ee6c99cd9f74173a627af353461",
       "atUri": "at://did:plc:fgtm2c26vfcj74rfmeggbyqj/site.standard.document/3mqflmo5cu62o",
-      "lastPublished": "2026-11-09T05:50:49.945Z",
+      "lastPublished": "2026-12-20T22:34:34.709Z",
       "slug": "gc-shape-stenciling"
     },
     "content/go/supervised_fire_and_forget.md": {
@@ -1405,15 +1405,15 @@
       "slug": "supervised-fire-and-forget"
     },
     "content/shards/2026/07/go_example_any_signature.md": {
-      "contentHash": "bb8b3d1519297f1d95f0e33a35d55e11a60c803d8de29dcdd9fe185ecc4463d1",
+      "contentHash": "7f5c913cb5ff0231af9e8ebed5d187dc31194d431528db7b8697ec3a067e797c",
       "atUri": "at://did:plc:fgtm2c26vfcj74rfmeggbyqj/site.standard.document/3mrp4m3jwi62t",
-      "lastPublished": "2026-11-16T19:30:06.431Z",
+      "lastPublished": "2026-12-20T22:34:34.155Z",
       "slug": "go-example-any-signature"
     },
     "content/shards/2026/07/go_flag_all_is_set.md": {
-      "contentHash": "01fab6d39779b8aa3febdc127dbe9b704f06e6d9384e3cc825e263165a017be2",
+      "contentHash": "8d0a80ec1b8d9ce1bf9696ae4be69e9db796bcbfd886b1876dac94a1559c9419",
       "atUri": "at://did:plc:fgtm2c26vfcj74rfmeggbyqj/site.standard.document/3mrszl4q7uq2l",
-      "lastPublished": "2026-11-16T19:30:06.025Z",
+      "lastPublished": "2026-12-20T22:34:33.923Z",
       "slug": "go-flag-all-is-set"
     },
     "content/system/pg_return_isolation.md": {
@@ -1429,51 +1429,51 @@
       "slug": "pg-wait-for-lsn"
     },
     "content/system/pg_isolation_ref.md": {
-      "contentHash": "a383966e524e0a255d9b7c4ee85289613366ded085221a8c34d76f5cdae6a0ce",
+      "contentHash": "8f02ba3a04f7cdaacce98e642fface349a3bd2753e71092123e27a2e9bff6a26",
       "atUri": "at://did:plc:fgtm2c26vfcj74rfmeggbyqj/site.standard.document/3mthuqpfscr26",
-      "lastPublished": "2026-11-09T05:50:47.949Z",
+      "lastPublished": "2026-12-20T22:34:33.620Z",
       "slug": "pg-isolation-ref"
     },
     "content/go/patch_field_mask.md": {
-      "contentHash": "031438c8e04acae2b953d38a114817cd22f5111f3889b9a5cb68e90a1dc00efb",
+      "contentHash": "63a6252565b422a081a47ccdd931c01d3ad2ab297b24c48fa448ca072c408ebb",
       "atUri": "at://did:plc:fgtm2c26vfcj74rfmeggbyqj/site.standard.document/3mxplcfemlb2q",
-      "lastPublished": "2026-11-09T05:50:46.438Z",
+      "lastPublished": "2026-12-20T22:34:32.848Z",
       "slug": "patch-field-mask"
     },
     "content/shards/2026/11/go_maps_grow.md": {
-      "contentHash": "2117c945d36978c8e49796d80d440ae2d96e333ef0b50f7535552a5aeaa8926e",
+      "contentHash": "fcdbf953a7d718e54d9dea3bc3e46144496b1c3fc49a5513b160e22b942378d7",
       "atUri": "at://did:plc:fgtm2c26vfcj74rfmeggbyqj/site.standard.document/3mzgbzzisrs2q",
-      "lastPublished": "2026-11-16T19:30:05.635Z",
+      "lastPublished": "2026-12-20T22:34:32.602Z",
       "slug": "go-maps-grow"
     },
     "content/shards/2026/11/go_untyped_composite_literals.md": {
-      "contentHash": "546484709be84e5df831f9029cacc19f5a5cf39125eee8af8df39d2b48ee70c6",
+      "contentHash": "75b02f27020b1224674a699c87ad1a5fd16d05d1866aebfb3817c95eec6a66a6",
       "atUri": "at://did:plc:fgtm2c26vfcj74rfmeggbyqj/site.standard.document/3n2hbb2vv362p",
-      "lastPublished": "2026-11-23T07:05:27.891Z",
+      "lastPublished": "2026-12-20T22:34:32.329Z",
       "slug": "go-untyped-composite-literals"
     },
     "content/ai/pi_harness.md": {
-      "contentHash": "ac84bf861f323b05529a282009a0126b9be863159ff644a53a61c6f947ff583a",
+      "contentHash": "4ef19cdaa1552c99dc86022a4fb15b3a7dc6ce82f0e1e36bc54dbeda6b197cc5",
       "atUri": "at://did:plc:fgtm2c26vfcj74rfmeggbyqj/site.standard.document/3mustaxyvn62c",
-      "lastPublished": "2026-12-02T22:29:35.728Z",
+      "lastPublished": "2026-12-20T22:34:33.388Z",
       "slug": "pi-harness"
     },
     "content/ai/carry_the_pager.md": {
-      "contentHash": "50791637408ba106896a020e3965fd13f3ef9579718fb3ddc833d95e7e824efa",
+      "contentHash": "b78296800f06b4b70e8f1fec777a46c372de20df980e9f378ed033ec29a63f54",
       "atUri": "at://did:plc:fgtm2c26vfcj74rfmeggbyqj/site.standard.document/3mnl6iapia32u",
-      "lastPublished": "2026-12-02T22:29:37.293Z",
+      "lastPublished": "2026-12-20T22:34:36.680Z",
       "slug": "carry-the-pager"
     },
     "content/ai/no_skin_in_the_game.md": {
-      "contentHash": "23aa9d390f74e0aa792962505812788f28f136f3422bfcc84ef699d033e94cb5",
+      "contentHash": "0ebaef61e5c89bf49c1074051cb95e9c8dc0281cc0c061c30c11b99695e245fb",
       "atUri": "at://did:plc:fgtm2c26vfcj74rfmeggbyqj/site.standard.document/3mvupfboad52g",
-      "lastPublished": "2026-12-02T22:29:35.324Z",
+      "lastPublished": "2026-12-20T22:34:33.116Z",
       "slug": "no-skin-in-the-game"
     },
     "content/ai/agent_reconciliation_loop.md": {
-      "contentHash": "f60989001ba1845afd989a075473d274eca21312a779bda97c55c54f66c4b532",
+      "contentHash": "2cb03cedf360e440cdabedf919dc39df03d5bb3d141a5284cf0fdac948518b32",
       "atUri": "at://did:plc:fgtm2c26vfcj74rfmeggbyqj/site.standard.document/3n3psqr2sjo2d",
-      "lastPublished": "2026-12-02T22:34:58.631Z",
+      "lastPublished": "2026-12-20T22:34:32.051Z",
       "slug": "agent-reconciliation-loop"
     }
   },

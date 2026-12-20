@@ -304,7 +304,7 @@ func navigationItems(t *testing.T) []navItem {
 	require.NotNil(t, order, "navigation-data.html should define items")
 
 	var items []navItem
-	for _, v := range strings.Fields(order[1]) {
+	for v := range strings.FieldsSeq(order[1]) {
 		item, ok := byVar[strings.TrimPrefix(v, "$")]
 		require.True(t, ok, "unknown navigation item %s", v)
 		items = append(items, item)
