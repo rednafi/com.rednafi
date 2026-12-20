@@ -1,13 +1,13 @@
+{{- /* Single source for header, menu, footer and command palette links.
+       "primary" items also sit inline in the desktop header. */ -}}
 {{- $home := dict "url" "/" "label" "Home" "description" "Return to the latest writing" "keywords" "home latest recent posts" "shortcut" "g h" -}}
-{{- $archive := dict "url" "/archive/" "label" "Archive" "description" "Browse every post" "keywords" "archive all writing articles posts" "shortcut" "g a" -}}
-{{- $tags := dict "url" "/tags/" "label" "Tags" "description" "Browse writing by topic" "keywords" "tags topics categories browse" "shortcut" "g t" -}}
-{{- $about := dict "url" "/about/" "label" "About" "description" "Profile, work, and ways to connect" "keywords" "about bio profile redowan contact connect cv" "shortcut" "g p" -}}
+{{- $archive := dict "url" "/archive/" "label" "Archive" "primary" true "description" "Browse every post" "keywords" "archive all writing articles posts" "shortcut" "g a" -}}
+{{- $tags := dict "url" "/tags/" "label" "Tags" "primary" true "description" "Browse writing by topic" "keywords" "tags topics categories browse" "shortcut" "g t" -}}
+{{- $about := dict "url" "/about/" "label" "About" "primary" true "description" "Profile, work, and ways to connect" "keywords" "about bio profile redowan contact connect cv" "shortcut" "g p" -}}
 {{- $appearances := dict "url" "/appearances/" "label" "Appearances" "commandTitle" "Talks & appearances" "description" "Talks, podcasts, videos, and slides" "keywords" "talk talks speaking conference appearances podcast podcasts video slides" -}}
 {{- $blogroll := dict "url" "/blogroll/" "label" "Blogroll" "description" "Writers and technical blogs worth following" "keywords" "blogroll blogs writers friends recommendations reading" "shortcut" "g b" -}}
 {{- $maxims := dict "url" "/maxims/" "label" "Maxims" "description" "Short principles and reminders" "keywords" "maxims principles reminders aphorisms" "shortcut" "g m" -}}
 {{- return (dict
-  "groups" (slice
-    (dict "title" "Writing" "items" (slice $archive $tags))
-    (dict "title" "More" "items" (slice $about $appearances $blogroll $maxims)))
+  "items" (slice $archive $tags $about $appearances $blogroll $maxims)
   "quickLinks" (slice $home $archive $tags $about $maxims $blogroll))
 -}}

@@ -155,7 +155,7 @@ article p {
 /* Tablet: drop side rails so gutters move onto --rail and horizontal rules span full width. */
 @media (641px <= width <= 1023px) {
   :root {
-    --rail: 48px;
+    --rail: 64px;
   }
 
   body {

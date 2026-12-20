@@ -8,20 +8,17 @@
   <nav class="breadcrumbs" aria-label="Breadcrumb">
     <a href="/">Home</a>
     {{- with .Section }}
-    <span aria-hidden="true"> / </span><a href="{{ printf "/%s/" . }}">{{ . | humanize }}</a>
+    <span aria-hidden="true"> / </span><a href="{{ printf "/%s/" . }}">{{ partial "section-label.html" . }}</a>
     {{- end }}
   </nav>
   {{- end }}
   <h1 data-pagefind-meta="title" data-pagefind-weight="100">{{ .Title }}{{ if .Draft }}<sup>[draft]</sup>{{ end }}</h1>
   {{- if not (.Param "hideMeta") }}
   <div class="post-meta">
+    {{- /* The author leads; each .post-meta-item draws the "·" before it (prose.css). */}}
     <a class="post-meta-author" href="/about/" rel="author">{{ site.Params.author }}</a>
-    <span class="post-meta-sep post-meta-sep--author" aria-hidden="true">&middot;</span>
-    <span class="post-meta-details">
-      <time datetime="{{ .Date.Format "2006-01-02" }}">{{ .Date.Format site.Params.DateFormat }}</time>
-      <span class="post-meta-sep" aria-hidden="true">&middot;</span>
-      <span class="post-meta-reading">{{ .ReadingTime }} min read</span>
-    </span>
+    <time class="post-meta-item" datetime="{{ .Date.Format "2006-01-02" }}">{{ .Date.Format site.Params.DateFormat }}</time>
+    <span class="post-meta-item post-meta-reading">{{ .ReadingTime }} min read</span>
   </div>
   {{- end }}
   {{- if and .Section (not .Params.hideToc) (findRE "<li>" .TableOfContents) }}

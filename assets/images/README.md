@@ -1,8 +1,9 @@
 # Image sources
 
-## `bare-trees.jpg`
+## Homepage cube (`layouts/partials/hero-cube.html`)
 
-- Photograph: “Bare tree illustration” by Joshua Profitt
-- Source: <https://unsplash.com/photos/qWHGkBh08DQ>
+- Illustration traced from the photograph “white and black checkered square” by Klim
+  Musalimov
+- Source: <https://unsplash.com/photos/KWprYSkl-3w>
 - License: <https://unsplash.com/license>
-- Downloaded: 2026-08-04
+- Downloaded: 2026-12-20

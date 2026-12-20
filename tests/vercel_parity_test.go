@@ -47,7 +47,7 @@ func TestVercelArticleTypographyAndRhythmParity(t *testing.T) {
 				const floor13 = v => Math.max(13, v * k);
 				close(style("html").fontSize, 16 * k, "root font-size");
 				checkType(".site-title", 18 * k, 32 * k, "site title");
-				checkType(".command-trigger", innerWidth <= 960 ? floor13(14) : 16, innerWidth <= 960 ? 20 * k : 24, "search trigger");
+				if (innerWidth >= 1024) checkType(".site-nav a", 16, 24, "nav link");
 				// Headings are pinned outside k on a ~1.25 step over the body.
 				const [h1Size, h2Size, h3Size, h4Size] = mobile ? [32, 23, 19, 17] : [40, 26, 21, 18];
 				checkType(".article-body h1", h1Size, h1Size * 56 / 48, "article h1");
@@ -93,12 +93,12 @@ func TestVercelArticleTypographyAndRhythmParity(t *testing.T) {
 				if (inline.borderTopStyle !== "none") problems.push("inline code should be borderless");
 
 				const body = document.querySelector(".article-content").getBoundingClientRect();
-				const expectedWidth = Math.min(innerWidth - (mobile ? 36 : 96), 760);
+				const expectedWidth = Math.min(innerWidth - (mobile ? 36 : tablet ? 128 : 96), 760);
 				close(body.width, expectedWidth, "reading column width", 0.6);
 				if (Math.abs(body.left - (innerWidth - body.right)) > 0.6)
 					problems.push("reading column is not horizontally centered");
 				if (mobile) close(style("main").paddingLeft, 18, "mobile rail");
-				if (tablet) close(style("main").paddingLeft, 48, "tablet rail");
+				if (tablet) close(style("main").paddingLeft, 64, "tablet rail");
 				const block = document.querySelector(".codeblock").getBoundingClientRect();
 				const preBox = document.querySelector(".codeblock pre").getBoundingClientRect();
 				close(preBox.left - block.left, 2, "code frame inner left inset", 0.6);

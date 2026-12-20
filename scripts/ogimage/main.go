@@ -1,9 +1,9 @@
-// Generate the brand badge + OG cover. Default run renders a proof sheet of
-// badge candidates (sizes 16-128 on light/dark) and one cover mock per
-// variant into .cache/ogimage/. `-final <variant>` renders the shipping cover
-// at 4080x2142, optimizes it, and names it cover-<sha256-12>.png. `-favicon
-// <variant>` rewrites static/favicon.{svg,png}; `-hero` rewrites the landing
-// hero's wake-mark partial.
+// Generate the brand badge, favicon and OG cover. Default run renders a proof
+// sheet of badge candidates (sizes 16-128 on light/dark) and a cover mock into
+// .cache/ogimage/. `-final <variant>` renders the shipping cover at 4080x2142,
+// optimizes it, names it cover-<sha256-12>.png and writes that variant's badge.
+// `-favicon` rewrites static/favicon.{svg,png}; `-hero` rewrites the hero-mark
+// partial.
 package main
 
 import (
@@ -25,36 +25,26 @@ import (
 )
 
 const (
-	ink   = "#0a0a0a" // site dark --bg; badge tile + carve + cover bg
-	paper = "#ffffff" // badge filler disc
-	text  = "#fafafa" // cover title
-	faint = "#a1a1a1" // cover domain kicker
+	ink   = "#0a0a0a" // badge tile + carve
+	paper = "#ffffff" // badge filler disc; the favicon's vase
 )
 
 var variants = []string{"ripple", "wake", "spiral", "particles"}
 
-// the shipping brand mark; the landing hero mirrors it
+// the badge hero-mark.html carries
 const heroVariant = "wake"
-
-// floor-grid canvas + horizon, shared by the cover and the hero partials
-const (
-	gridW, gridH   = 1200.0, 630.0
-	gridCX, gridHY = 600.0, 470.0
-)
 
 // badge filler-disc geometry; the hero mark's crop derives from it
 const discC, discR = 256, 204
 
 func main() {
 	final := flag.String("final", "", "variant to render as the shipping cover")
-	favOnly := flag.String("favicon", "", "variant to render as favicons only (leaves the cover alone)")
+	favOnly := flag.Bool("favicon", false, "render the favicons only (leaves the cover alone)")
 	hero := flag.Bool("hero", false, "rewrite the landing hero's wake-mark partial, nothing else")
 	flag.Parse()
 
-	for _, v := range []string{*final, *favOnly} {
-		if v != "" && !slices.Contains(variants, v) {
-			log.Fatalf("unknown variant %q; valid: %s", v, strings.Join(variants, ", "))
-		}
+	if *final != "" && !slices.Contains(variants, *final) {
+		log.Fatalf("unknown variant %q; valid: %s", *final, strings.Join(variants, ", "))
 	}
 
 	if *hero {
@@ -87,8 +77,8 @@ func main() {
 	}
 	defer browser.Close()
 
-	if *favOnly != "" {
-		writeFavicons(browser, outDir, *favOnly)
+	if *favOnly {
+		writeFavicons(browser, outDir)
 		return
 	}
 	if *final != "" {
@@ -97,14 +87,12 @@ func main() {
 	}
 
 	shoot(browser, outDir, "sheet.html", sheetHTML(), 1180, 980, 2, "sheet.png")
-	for _, v := range variants {
-		shoot(browser, outDir, "cover-"+v+".html", coverHTML(v), 1200, 630, 2, "cover-"+v+".png")
-	}
-	fmt.Println("wrote", outDir+"/sheet.png", "and cover mocks")
+	shoot(browser, outDir, "cover.html", coverHTML(), 1200, 630, 2, "cover.png")
+	fmt.Println("wrote", outDir+"/sheet.png", "and", outDir+"/cover.png")
 }
 
 func renderFinal(browser playwright.Browser, outDir, variant string) {
-	// The landing hero's mark mirrors the brand cover; keep it in lockstep.
+	// hero-mark.html carries the wake badge; keep it in lockstep.
 	if variant == heroVariant {
 		writeHeroPartials()
 	} else {
@@ -112,7 +100,7 @@ func renderFinal(browser playwright.Browser, outDir, variant string) {
 	}
 	// 1200x630 layout at dsf 3.4 = 4080x2142, the dimensions head.html emits.
 	// Favicons are separate; regenerate them with -favicon.
-	shoot(browser, outDir, "cover-final.html", coverHTML(variant), 1200, 630, 3.4, "cover-final.png")
+	shoot(browser, outDir, "cover-final.html", coverHTML(), 1200, 630, 3.4, "cover-final.png")
 
 	full := filepath.Join(outDir, "cover-final.png")
 	if err := run("oxipng", "-o", "max", "--strip", "safe", full); err != nil {
@@ -140,44 +128,33 @@ func renderFinal(browser playwright.Browser, outDir, variant string) {
 	fmt.Println("sha256:", hash)
 }
 
-// faviconSVG freezes the homepage's matrix rain into a legible small mark.
-func faviconSVG(_ string) string {
-	type drop struct {
-		x, head, length, size int
-	}
-	drops := []drop{
-		{34, 190, 6, 18}, {76, 402, 9, 14}, {116, 278, 7, 20},
-		{166, 458, 11, 16}, {210, 226, 6, 18}, {252, 366, 9, 20},
-		{302, 174, 5, 16}, {344, 430, 10, 18}, {392, 286, 7, 20},
-		{442, 470, 12, 15}, {476, 238, 6, 14},
-	}
-	var pixels strings.Builder
-	for _, d := range drops {
-		for trail := 0; trail < d.length; trail++ {
-			y := d.head - trail*(d.size+5)
-			if y < 20 || y > 492 {
-				continue
-			}
-			opacity := 0.92 * (1 - float64(trail)/float64(d.length))
-			if trail == 0 {
-				opacity = 1
-			}
-			fmt.Fprintf(&pixels, `<rect x="%d" y="%d" width="%d" height="%d" rx="2" opacity="%.2f"/>`, d.x, y, d.size, d.size, opacity)
-		}
-	}
+// Site dark-mode tokens (assets/css/tokens.css); the favicon and cover use them.
+const (
+	night      = "#1a2230" // --bg
+	nightText  = "#e4e8ef" // --text
+	nightLine  = "#2c3747" // --border
+	nightCross = "#6b7a90" // --grid-cross
+)
+
+// vasePath is Rubin's vase in a 512 box (rim y=58, foot y=456), shared by the
+// favicon and the cover so the two marks are the same drawing.
+const vasePath = "M128.0 58.0H384.0C382.0 60.3 376.3 64.3 372.0 72.0C367.7 79.7 362.3 92.7 358.0 104.0C353.7 115.3 346.3 130.3 346.0 140.0C345.7 149.7 357.3 154.7 356.0 162.0C354.7 169.3 348.0 176.7 338.0 184.0C328.0 191.3 301.3 199.7 296.0 206.0C290.7 212.3 299.3 217.0 306.0 222.0C312.7 227.0 334.0 230.7 336.0 236.0C338.0 241.3 318.0 248.3 318.0 254.0C318.0 259.7 336.0 264.0 336.0 270.0C336.0 276.0 319.7 282.3 318.0 290.0C316.3 297.7 320.0 306.0 326.0 316.0C332.0 326.0 346.7 337.3 354.0 350.0C361.3 362.7 365.7 377.0 370.0 392.0C374.3 407.0 378.0 429.3 380.0 440.0C382.0 450.7 381.7 453.3 382.0 456.0H130.0C130.3 453.3 130.0 450.7 132.0 440.0C134.0 429.3 137.7 407.0 142.0 392.0C146.3 377.0 150.7 362.7 158.0 350.0C165.3 337.3 180.0 326.0 186.0 316.0C192.0 306.0 195.7 297.7 194.0 290.0C192.3 282.3 176.0 276.0 176.0 270.0C176.0 264.0 194.0 259.7 194.0 254.0C194.0 248.3 174.0 241.3 176.0 236.0C178.0 230.7 199.3 227.0 206.0 222.0C212.7 217.0 221.3 212.3 216.0 206.0C210.7 199.7 184.0 191.3 174.0 184.0C164.0 176.7 157.3 169.3 156.0 162.0C154.7 154.7 166.3 149.7 166.0 140.0C165.7 130.3 158.3 115.3 154.0 104.0C149.7 92.7 144.3 79.7 140.0 72.0C135.7 64.3 130.0 60.3 128.0 58.0Z"
+
+// faviconSVG is Rubin's vase: a white vase on a night-blue disc whose edges are two
+// faces in profile, each the other's reflection. The disc matches the round
+// chip search results draw favicons in; the vase reads down to 16px.
+func faviconSVG() string {
 	return `<svg xmlns="http://www.w3.org/2000/svg" width="512" height="512" viewBox="0 0 512 512" role="img" aria-labelledby="t">
   <title id="t">rednafi.com</title>
-  <rect width="512" height="512" rx="120" fill="` + ink + `"/>
-  <clipPath id="c"><rect width="512" height="512" rx="120"/></clipPath>
-  <g clip-path="url(#c)" fill="` + paper + `">` + pixels.String() + `
-  </g>
+  <circle cx="256" cy="256" r="256" fill="` + night + `"/>
+  <path fill="` + paper + `" d="` + vasePath + `"/>
 </svg>`
 }
 
-// writeFavicons overwrites static/favicon.{svg,png} with the favicon mark.
-// The PNG renders the light-scheme (ink) variant on transparency.
-func writeFavicons(browser playwright.Browser, outDir, variant string) {
-	svg := faviconSVG(variant)
+// writeFavicons overwrites static/favicon.{svg,png} with the favicon mark; the
+// PNG keeps the transparency around the disc.
+func writeFavicons(browser playwright.Browser, outDir string) {
+	svg := faviconSVG()
 	if err := os.WriteFile("static/favicon.svg", []byte(svg+"\n"), 0o644); err != nil {
 		log.Fatal(err)
 	}
@@ -349,9 +326,8 @@ func shoot(browser playwright.Browser, outDir, htmlName, html string, w, h int, 
 }
 
 // badgeSVG draws the mark: a tile circle and carve in fg, filler disc in bg.
-// Brand normal is fg=ink bg=white; the favicon inverts them. All geometry is
-// primitives in a 512 viewBox; size is the rendered width. The favicon mark
-// itself lives in faviconSVG, not here.
+// Callers pass fg=ink bg=white. All geometry is primitives in a 512 viewBox;
+// size is the rendered width. The favicon is the vase in faviconSVG, not a badge.
 func badgeSVG(variant string, size int, fg, bg string) string {
 	var carve string
 	switch variant {
@@ -431,44 +407,12 @@ func wakeStripRects() string {
 	return rects.String()
 }
 
-// gridFloorLines returns the floor: rows compress quadratically toward the
-// horizon, verticals fan from the vanishing point.
-func gridFloorLines() string {
-	var lines strings.Builder
-	const rows, footGap = 9, 96.0
-	for i := 1; i <= rows; i++ {
-		t := float64(i) / float64(rows)
-		y := gridHY + (gridH-gridHY)*t*t
-		fmt.Fprintf(&lines, `<line x1="0" y1="%.1f" x2="%.0f" y2="%.1f"/>`, y, gridW, y)
-	}
-	for k := -14; k <= 14; k++ {
-		fmt.Fprintf(&lines, `<line x1="%.0f" y1="%.1f" x2="%.1f" y2="%.0f"/>`, gridCX, gridHY, gridCX+float64(k)*footGap, gridH)
-	}
-	return lines.String()
-}
-
-// gridSVG draws the cover background: a monochrome 80s wireframe floor,
-// faded near the horizon. No glow — tried, rejected as a smudge.
-func gridSVG() string {
-	return fmt.Sprintf(`<svg xmlns="http://www.w3.org/2000/svg" width="%[1]g" height="%[2]g" viewBox="0 0 %[1]g %[2]g">
-  <defs>
-    <linearGradient id="fadeDown" x1="0" y1="%[3]g" x2="0" y2="%[2]g" gradientUnits="userSpaceOnUse">
-      <stop offset="0" stop-color="#fff" stop-opacity="0"/>
-      <stop offset="0.45" stop-color="#fff" stop-opacity="0.55"/>
-      <stop offset="1" stop-color="#fff" stop-opacity="1"/>
-    </linearGradient>
-    <mask id="mDown"><rect width="%[1]g" height="%[2]g" fill="url(#fadeDown)"/></mask>
-  </defs>
-  <g mask="url(#mDown)" stroke="%[4]s" stroke-width="1.5" opacity="0.32">%[5]s</g>
-</svg>`, gridW, gridH, gridHY, text, gridFloorLines())
-}
-
 type heroPartial struct {
 	path, svg string
 }
 
-// heroPartials builds the landing hero's wake mark from the cover geometry;
-// a test asserts the committed file matches, so the mark can't drift.
+// heroPartials builds the hero-mark partial from the badge geometry; a test
+// asserts the committed file matches, so the mark can't drift.
 func heroPartials() []heroPartial {
 	header := "{{- /* generated by scripts/ogimage (-hero, and on -final " + heroVariant + "); do not edit */}}\n"
 	mark := header + fmt.Sprintf(`<svg class="hero__mark" viewBox="%[1]d %[1]d %[2]d %[2]d" width="80" height="80" aria-hidden="true">
@@ -491,38 +435,44 @@ func writeHeroPartials() {
 	}
 }
 
-func coverHTML(variant string) string {
+// coverHTML is the shared social card: the vase over the site's name inside
+// the grid frame and top light of the dark theme. Everything sits in the
+// centre 630px so square crops keep it whole.
+func coverHTML() string {
 	return `<!doctype html>
 <meta charset="utf-8">
 <style>
   @font-face { font-family: Geist; src: url("geist-latin.woff2") format("woff2"); font-weight: 100 900; }
-  @font-face { font-family: "Geist Mono"; src: url("geist-mono-latin.woff2") format("woff2"); font-weight: 100 900; }
   * { margin: 0; }
   body {
-    width: 1200px; height: 630px; background: ` + ink + `;
-    position: relative;
-    display: grid; place-items: center;
+    width: 1200px; height: 630px; position: relative; overflow: hidden;
+    background: linear-gradient(rgb(108 182 255 / 0.07), rgb(108 182 255 / 0.03) 260px, transparent 560px), ` + night + `;
     font-family: Geist, sans-serif; text-rendering: optimizeLegibility;
   }
-  .grid { position: absolute; inset: 0; }
-  .lockup { position: relative; display: flex; flex-direction: column; align-items: center; }
-  h1 {
-    /* 500 on ink ≈ the site's 450 display weight (white-on-dark reads heavier) */
-    margin-top: 40px; color: ` + text + `; font-size: 84px; font-weight: 500;
-    letter-spacing: -0.045em; line-height: 1.04; text-align: center;
+  .rule, .rail, .cross, .vase, h1 { position: absolute; }
+  .rule { left: 0; right: 0; height: 1px; background: ` + nightLine + `; }
+  .rail { top: 0; bottom: 0; width: 1px; background: ` + nightLine + `; }
+  .cross {
+    width: 21px; height: 21px; translate: -10px -10px;
+    background:
+      linear-gradient(` + nightCross + `, ` + nightCross + `) 10px 0 / 1px 21px no-repeat,
+      linear-gradient(` + nightCross + `, ` + nightCross + `) 0 10px / 21px 1px no-repeat;
   }
-  .domain {
-    margin-top: 30px; font-family: "Geist Mono", monospace; font-size: 24px;
-    color: ` + faint + `; letter-spacing: 0.04em;
+  .vase { left: 389px; top: 107px; }
+  h1 {
+    left: 0; right: 0; top: 470px; text-align: center; color: ` + nightText + `;
+    font-size: 40px; font-weight: 500; letter-spacing: -0.03em; line-height: 1;
   }
 </style>
 <body>
-  <div class="grid">` + gridSVG() + `</div>
-  <div class="lockup">
-    ` + badgeSVG(variant, 144, ink, paper) + `
-    <h1>Redowan&rsquo;s<br>Reflections</h1>
-    <div class="domain">rednafi.com</div>
-  </div>
+  <div class="rule" style="top: 64px"></div>
+  <div class="rule" style="top: 566px"></div>
+  <div class="rail" style="left: 88px"></div>
+  <div class="rail" style="left: 1112px"></div>
+  <div class="cross" style="left: 88px; top: 64px"></div>
+  <div class="cross" style="left: 1112px; top: 566px"></div>
+  <svg class="vase" width="422" height="330" viewBox="0 58 512 400" aria-hidden="true"><path fill="` + nightText + `" d="` + vasePath + `"/></svg>
+  <h1>Redowan&rsquo;s Reflections</h1>
 </body>`
 }
 

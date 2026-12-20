@@ -1,0 +1,9 @@
+{{- /* One navigation-data item as a link. aria-current is "page" on an exact match
+       and "true" when a primary item is an ancestor (/tags/go/ under Tags). */ -}}
+{{- $cur := .page.RelPermalink -}}
+{{- with .item -}}
+<a href="{{ .url }}"
+  {{- if eq $cur .url }} aria-current="page"
+  {{- else if and .primary (hasPrefix $cur .url) }} aria-current="true"
+  {{- end }}>{{ .label }}</a>
+{{- end -}}

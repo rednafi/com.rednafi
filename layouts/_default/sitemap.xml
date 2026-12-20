@@ -1,10 +1,8 @@
 {{ printf "<?xml version=\"1.0\" encoding=\"utf-8\" standalone=\"yes\"?>" | safeHTML }}
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
   {{- range .Data.Pages }}
-  {{- $isArticlePage := and .IsPage (or (in site.Params.mainSections .Section) (eq site.Params.notesSection .Section)) }}
-  {{- /* mirrors head.html's $isIndexablePage: home, articles, and the profile page */}}
-  {{- $isIndexablePage := or .IsHome $isArticlePage .Params.profilePage .Params.indexable }}
-  {{- if and $isIndexablePage (not .Params.robotsNoIndex) }}
+  {{- /* .Data.Pages holds each list page once, as its page 1 */}}
+  {{- if partial "indexable.html" (dict "page" .) }}
   <url>
     <loc>{{ .Permalink }}</loc>
     {{- if not .Lastmod.IsZero }}

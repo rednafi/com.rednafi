@@ -1,28 +1,27 @@
-/* Vercel Geist palette — grays nudged darker where needed for WCAG AA contrast. */
+/* Slate palette mirrored across themes: light uses the dark --bg as ink on a pale
+   slate tint; dark uses pale slate text on that navy. Every text token >= WCAG AA. */
 :root {
   color-scheme: light;
   --font-sans: "Geist", sans-serif;
   --font-mono: "Geist Mono", ui-monospace, monospace;
-  --bg: #fafafa;
+  --bg: #f8f9fb;
   --bg-2: var(--bg);
-  --text: #171717;
-  --muted: #4d4d4d;
-  --faint: #6e6e6e;
-  --code-bg: #f2f2f2;
-  --border: #ebebeb;
-  --border-strong: #c9c9c9;
-  --grid-cross: #a8a8a8;
-  --link: #0062d1;
-  --visited: #0062d1; /* = --link; pinned by tests */
+  --text: #1a2230;
+  --muted: #475163;
+  --faint: #5f6a7b;
+  --code-bg: #ecf0f5;
+  --border: #dfe4eb;
+  --border-strong: #c4ccd8;
+  --grid-cross: #a3adbb;
+  --link: #0065c0;
+  --visited: #0065c0; /* = --link; pinned by tests */
 
   --surface: var(--code-bg);
-  --surface-2: #ebebeb;
-  /* raised segment in the theme switcher: lighter than its pill track in both themes */
-  --toggle-active: var(--bg);
+  --surface-2: #e3e7ee;
   --accent: var(--link);
 
   /* Geist semantic alert scale: 200 fill / 400 border / 900 text */
-  --blue-200: #ebf5ff;
+  --blue-200: #edf4ff;
   --blue-400: #cce6ff;
   --blue-900: #0068d6;
   --green-200: #ebfaeb;
@@ -33,7 +32,7 @@
   --purple-900: #7820bc;
   --amber-200: #fff4d6;
   --amber-400: #ffdd8f;
-  --amber-900: #a35200;
+  --amber-900: #985700;
   --red-200: #ffebeb;
   --red-400: #fdd8d8;
   --red-900: #cb2a2f;
@@ -111,30 +110,41 @@
     color var(--motion-fast), border-color var(--motion-fast),
     background-color var(--motion-fast);
   --ring: 0 0 0 2px var(--bg), 0 0 0 4px var(--accent);
-  --shadow-sm: 0 1px 2px rgba(0, 0, 0, 0.04), 0 1px 3px rgba(0, 0, 0, 0.06);
-  --shadow-dialog: 0 24px 80px rgba(0, 0, 0, 0.16), 0 8px 24px rgba(0, 0, 0, 0.12);
+  --shadow-sm: 0 1px 2px rgba(26, 34, 48, 0.05), 0 1px 3px rgba(26, 34, 48, 0.07);
+  --shadow-dialog: 0 24px 80px rgba(26, 34, 48, 0.18), 0 8px 24px rgba(26, 34, 48, 0.12);
   --shadow-key: 0 1px 0 var(--border-strong);
-  --backdrop: rgba(0, 0, 0, 0.38);
+  --backdrop: rgba(26, 34, 48, 0.42);
+  --shadow-popover:
+    0 12px 28px -12px rgba(26, 34, 48, 0.2), 0 2px 6px rgba(26, 34, 48, 0.05);
+  /* Glass for floating surfaces only; high alpha keeps text at body contrast. */
+  --glass: color-mix(in srgb, var(--bg-2) 88%, transparent);
+  --glass-blur: blur(16px) saturate(1.4);
+  --glass-edge: inset 0 0 0 transparent; /* no-op; dark sets a top highlight */
 
-  --chevron-right: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%230a0a0a' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M9 6l6 6-6 6'/%3E%3C/svg%3E");
+  /* Without blur, glass would show the page through it: fall back to solid. */
+  @supports not ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) {
+    --glass: var(--bg-2);
+  }
+
+  --chevron-right: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%231a2230' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M9 6l6 6-6 6'/%3E%3C/svg%3E");
 
   &[data-theme="dark"] {
     color-scheme: dark;
-    --bg: #141414;
-    --bg-2: #1c1c1c;
-    --text: #ededed;
-    --muted: #a1a1a1;
-    --faint: #8f8f8f;
-    --code-bg: #1c1c1c;
-    --border: #2e2e2e;
-    --border-strong: #454545;
-    --grid-cross: #878787;
-    --link: #52a8ff;
-    --visited: #52a8ff;
+    /* Slate blue, not black, cuts glare; text stays strong: 13:1, APCA Lc 90 for body. */
+    --bg: #1a2230;
+    --bg-2: #212b3a;
+    --text: #e4e8ef;
+    --muted: #b2bccb;
+    --faint: #9aa6b6;
+    --code-bg: #212b3a;
+    --border: #2c3747;
+    --border-strong: #3e4b5e;
+    --grid-cross: #6b7a90;
+    --link: #6cb6ff;
+    --visited: #6cb6ff;
 
     --surface: var(--code-bg);
-    --surface-2: #1f1f1f;
-    --toggle-active: #2e2e2e;
+    --surface-2: #273344;
     --accent: var(--link);
 
     --blue-200: #10233d;
@@ -152,9 +162,12 @@
     --red-200: #3c1618;
     --red-400: #671e21;
     --red-900: #ff6166;
-    --shadow-sm: 0 1px 2px rgba(0, 0, 0, 0.3), 0 1px 3px rgba(0, 0, 0, 0.4);
-    --shadow-dialog: 0 24px 80px rgba(0, 0, 0, 0.48), 0 8px 24px rgba(0, 0, 0, 0.36);
-    --backdrop: rgba(0, 0, 0, 0.68);
+    --shadow-sm: 0 1px 2px rgba(8, 12, 20, 0.3), 0 1px 3px rgba(8, 12, 20, 0.4);
+    --shadow-dialog: 0 24px 80px rgba(8, 12, 20, 0.5), 0 8px 24px rgba(8, 12, 20, 0.38);
+    --backdrop: rgba(8, 12, 20, 0.68);
+    --shadow-popover:
+      0 14px 32px -12px rgba(8, 12, 20, 0.7), 0 2px 6px rgba(8, 12, 20, 0.3);
+    --glass-edge: inset 0 1px 0 rgb(255 255 255 / 0.04);
   }
 
   @media (width <= 640px) {

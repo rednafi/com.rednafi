@@ -17,6 +17,8 @@ func TestImageAttributes(t *testing.T) {
 	articlesWithImages := []string{
 		"/python/redis-cache/",
 		"/misc/automerge-dependabot-prs-on-github/",
+		// SVG: dimensions come from its viewBox, not raster decoding
+		"/ai/agent-reconciliation-loop/",
 	}
 
 	tested := false
@@ -90,6 +92,21 @@ func TestImageAttributes(t *testing.T) {
 		break // one image-bearing page is enough
 	}
 	require.True(t, tested, "no test page had images; update articlesWithImages")
+}
+
+// TestImagesDeclareDimensions checks every non-inline <img> on a page with
+// shortcode images reserves its box with width and height (no CLS).
+func TestImagesDeclareDimensions(t *testing.T) {
+	t.Parallel()
+	page := newPage(t)
+	goto_(t, page, "/misc/standard-site/")
+	images := page.Locator(`img:not([src^="data:"])`)
+	require.Positive(t, locatorCount(t, images))
+	missing, err := images.EvaluateAll(`els => els
+		.filter(el => !el.getAttribute("width") || !el.getAttribute("height"))
+		.map(el => el.getAttribute("src"))`)
+	require.NoError(t, err)
+	assert.Empty(t, missing, "images without width/height")
 }
 
 // TestExternalImageReferrerPolicy checks external images have referrerpolicy="no-referrer".

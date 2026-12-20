@@ -1,7 +1,13 @@
 package site_test
 
 import (
+	"html"
+	"io/fs"
+	"os"
+	"path/filepath"
+	"regexp"
 	"testing"
+	"unicode/utf8"
 
 	"github.com/stretchr/testify/assert"
 	"github.com/stretchr/testify/require"
@@ -85,8 +91,7 @@ func TestRobotsNoIndex(t *testing.T) {
 	pages := []string{
 		"/archive/", "/maxims/",
 		"/blogroll/",
-		"/ai/", "/python/", "/go/", "/misc/", "/zephyr/", "/shards/",
-		"/page/2/",
+		"/page/2/", "/go/page/2/", "/python/page/2/",
 		"/tags/", "/tags/go/",
 		"/feed/2025/",
 	}
@@ -107,7 +112,11 @@ func TestRobotsNoIndex(t *testing.T) {
 // actual post pages should have index, follow.
 func TestRobotsIndexOnRegularPages(t *testing.T) {
 	t.Parallel()
-	pages := []string{"/", "/go/anemic-stack-traces/", "/shards/2026/04/dynamo/", "/appearances/"}
+	pages := []string{
+		"/", "/go/anemic-stack-traces/", "/shards/2026/04/dynamo/", "/appearances/",
+		// page 1 of each writing section carries a curated description
+		"/ai/", "/python/", "/go/", "/misc/", "/zephyr/", "/shards/",
+	}
 	for _, url := range pages {
 		t.Run(url, func(t *testing.T) {
 			page := newPage(t)
@@ -118,6 +127,78 @@ func TestRobotsIndexOnRegularPages(t *testing.T) {
 				"%s should be indexable", url)
 		})
 	}
+}
+
+// TestPaginatedListTitles verifies page 2+ of a list gets its own <title> and
+// og:title instead of repeating page 1's, and that a title which would pass
+// 60 characters with the site suffix drops the suffix.
+func TestPaginatedListTitles(t *testing.T) {
+	t.Parallel()
+	const site = "Redowan's Reflections"
+	for path, want := range map[string][2]string{
+		"/":                {site, site},
+		"/page/2/":         {site + " — Page 2", site + " — Page 2"},
+		"/go/":             {"Go | Redowan's Reflections", "Go"},
+		"/go/page/2/":      {"Go — Page 2 | Redowan's Reflections", "Go — Page 2"},
+		"/tags/go/page/2/": {"Go — Page 2 | Redowan's Reflections", "Go — Page 2"},
+		"/about/":          {"About | Redowan's Reflections", "About"},
+		"/go/gofix/":       {"Modernizers & go fix | Redowan's Reflections", "Modernizers & go fix"},
+		"/python/mixins/": {
+			"Interfaces, mixins and building powerful custom data structures in Python",
+			"Interfaces, mixins and building powerful custom data structures in Python",
+		},
+	} {
+		t.Run(path, func(t *testing.T) {
+			requirePage(t, path)
+			page := newPage(t)
+			goto_(t, page, path)
+			title, err := page.Title()
+			require.NoError(t, err)
+			assert.Equal(t, want[0], title)
+			ogTitle, err := page.Locator(`meta[property="og:title"]`).GetAttribute("content")
+			require.NoError(t, err)
+			assert.Equal(t, want[1], ogTitle)
+		})
+	}
+}
+
+// TestIndexableTitlesFitSearchResults reads every built page that asks to be
+// indexed and checks its <title> stays within 60 characters, unless the
+// page's own title (og:title) is already longer.
+func TestIndexableTitlesFitSearchResults(t *testing.T) {
+	t.Parallel()
+	titleRE := regexp.MustCompile(`<title>([^<]*)</title>`)
+	// the minifier drops attribute quotes where it can, and single-quotes values holding "
+	indexRE := regexp.MustCompile(`<meta name="?robots"? content="index, follow">`)
+	ogTitleRE := regexp.MustCompile(`<meta property="?og:title"? content=(?:"([^"]*)"|'([^']*)'|([^\s>]*))`)
+	var checked int
+	err := filepath.WalkDir("../public", func(path string, d fs.DirEntry, err error) error {
+		if err != nil || d.Name() != "index.html" {
+			return err
+		}
+		b, err := os.ReadFile(path)
+		if err != nil {
+			return err
+		}
+		body := string(b)
+		if !indexRE.MatchString(body) {
+			return nil
+		}
+		checked++
+		title, ogTitle := titleRE.FindStringSubmatch(body), ogTitleRE.FindStringSubmatch(body)
+		if !assert.NotNil(t, title, "%s has no <title>", path) ||
+			!assert.NotNil(t, ogTitle, "%s has no og:title", path) {
+			return nil
+		}
+		n := utf8.RuneCountInString(html.UnescapeString(title[1]))
+		if n > 60 {
+			assert.Greater(t, utf8.RuneCountInString(html.UnescapeString(ogTitle[1]+ogTitle[2]+ogTitle[3])), 60,
+				"%s: <title> is %d characters: %q", path, n, html.UnescapeString(title[1]))
+		}
+		return nil
+	})
+	require.NoError(t, err)
+	assert.Greater(t, checked, 200, "expected 200+ indexable pages in public/")
 }
 
 func TestPaginatedHomeDoesNotEmitHomepageSchema(t *testing.T) {

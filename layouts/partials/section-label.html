@@ -1,0 +1,5 @@
+{{- /* Display label for a section or type_label slug:
+       "ai" → "AI", "javascript" → "JavaScript". */ -}}
+{{- $label := replace (humanize .) "Javascript" "JavaScript" -}}
+{{- $label = replace $label "Typescript" "TypeScript" -}}
+{{- return replace $label "Ai" "AI" -}}

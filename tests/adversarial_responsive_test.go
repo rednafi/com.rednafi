@@ -85,16 +85,13 @@ func TestAdversarialHomepageResponsiveMatrix(t *testing.T) {
 				const art = artElement.getBoundingClientRect();
 				const footer = rect(".hero__footer");
 				const actions = rect(".hero__actions");
-				const image = element(".hero__image");
-				if (!image.complete || !image.naturalWidth || !image.naturalHeight)
-					problems.push("hero image did not load");
-				const imageRect = image.getBoundingClientRect();
+				const cube = rect(".hero__cube");
 				for (const edge of ["left", "right", "top", "bottom"])
-					if (Math.abs(imageRect[edge] - stage[edge]) > tolerance)
-						problems.push("image misses stage " + edge + " edge");
-				const imageStyle = getComputedStyle(image);
-				if (imageStyle.objectFit !== "cover") problems.push("hero image must use object-fit cover");
-				if (imageStyle.objectPosition !== "50% 100%") problems.push("hero crop anchor drifted: " + imageStyle.objectPosition);
+					if (Math.abs(cube[edge] - stage[edge]) > tolerance)
+						problems.push("cube misses stage " + edge + " edge");
+				const box = element(".hero__cube").viewBox.baseVal;
+				if (box.width !== box.height || element(".hero__cube").preserveAspectRatio.baseVal.meetOrSlice !== 1)
+					problems.push("cube must scale without distortion");
 
 				if (innerWidth <= 1023) {
 					const actionBox = actions;
@@ -105,7 +102,7 @@ func TestAdversarialHomepageResponsiveMatrix(t *testing.T) {
 						problems.push("stacked image gaps are asymmetric: " + topGap + " / " + bottomGap);
 					if (Math.abs(topGap - expectedGap) > tolerance)
 						problems.push("top image gap ignores art margin: " + topGap + " / " + expectedGap);
-					const expectedRatio = innerWidth <= 640 ? 0.9 : 1.6;
+					const expectedRatio = innerWidth <= 640 ? 4 / 3 : 1.6;
 					if (Math.abs(stage.width / stage.height - expectedRatio) > 0.015)
 						problems.push("stacked image ratio drifted: " + stage.width / stage.height);
 				} else {
@@ -184,18 +181,16 @@ func TestAdversarialArticleMetadataResponsiveMatrix(t *testing.T) {
 				const tolerance = 1;
 				const metadata = document.querySelector(".post-meta");
 				const author = document.querySelector(".post-meta-author");
-				const details = document.querySelector(".post-meta-details");
-				const time = details.querySelector("time");
-				const reading = details.querySelector(".post-meta-reading");
+				const time = metadata.querySelector("time");
+				const reading = metadata.querySelector(".post-meta-reading");
 				const metaBox = metadata.getBoundingClientRect();
 				const containmentBox = metadata.getBoundingClientRect();
 				const authorBox = author.getBoundingClientRect();
-				const detailsBox = details.getBoundingClientRect();
 				const style = getComputedStyle(metadata);
 
 				if (document.documentElement.scrollWidth > innerWidth + tolerance)
 					problems.push("document overflows horizontally");
-				for (const [name, element] of [["author", author], ["details", details], ["date", time], ["read time", reading]]) {
+				for (const [name, element] of [["author", author], ["date", time], ["read time", reading]]) {
 					const box = element.getBoundingClientRect();
 					if (box.left < containmentBox.left - tolerance || box.right > containmentBox.right + tolerance)
 						problems.push(name + " escapes article metadata region");
@@ -208,13 +203,16 @@ func TestAdversarialArticleMetadataResponsiveMatrix(t *testing.T) {
 					problems.push("metadata is not Geist Sans");
 				if (style.textTransform !== "none" || style.letterSpacing !== "normal")
 					problems.push("metadata has forced caps or tracking");
-				if (innerWidth <= 640 && detailsBox.top < authorBox.bottom - tolerance)
-					problems.push("phone metadata did not split into two rows");
-				if (innerWidth <= 300) {
-					const timeBox = time.getBoundingClientRect();
-					const readingBox = reading.getBoundingClientRect();
-					if (readingBox.top < timeBox.bottom - tolerance)
-						problems.push("ultra-narrow date/read time did not stack");
+				// Author · date · read time stays on one line whenever it fits (it does from 360px).
+				if (innerWidth >= 360 && [time, reading].some(el => Math.abs(el.getBoundingClientRect().top - authorBox.top) > tolerance))
+					problems.push("metadata wrapped although it fits on one line");
+				// A wrapped line never starts with "·": the dot of a line-start item sits outside the clip.
+				for (const el of [time, reading]) {
+					const box = el.getBoundingClientRect();
+					if (box.left > metaBox.left + tolerance) continue;
+					const dotRight = box.right - parseFloat(getComputedStyle(el, "::before").right);
+					if (style.clipPath === "none" || dotRight > metaBox.left - 4)
+						problems.push("a metadata line starts with a visible separator");
 				}
 				return problems;
 			}`)
@@ -285,8 +283,8 @@ func TestAdversarialArticleShellResponsiveMatrix(t *testing.T) {
 				const toc = box("details.toc");
 				const summary = box("details.toc > summary");
 				const tocNav = box("details.toc > nav");
-				// phones: 18px rails; tablets: 48px rails; desktop: 24px body pad + 24px rail
-				const gutter = innerWidth <= 640 ? 36 : 96;
+				// phones: 18px rails; tablets: 64px rails; desktop: 24px body pad + 24px rail
+				const gutter = innerWidth <= 640 ? 36 : innerWidth <= 1023 ? 128 : 96;
 				within("article shell", outer, viewportBox);
 				within("article header", articleHeader, outer);
 				within("article content", content, outer);
@@ -386,7 +384,9 @@ func TestAdversarialContinuousResponsiveSweep(t *testing.T) {
 						for (const selector of [".article-body", ".article-body > header", ".breadcrumbs", ".post-meta", ".toc", ".article-content"])
 							insideViewport(selector, box(selector));
 						const content = box(".article-content");
-						for (const block of document.querySelectorAll(".article-content :is(.codeblock, pre, table, .mermaid, img, video, iframe)")) {
+						const blocks = document.querySelectorAll(".article-content " +
+							":is(.codeblock, pre, .table-scroll, .mermaid, img, video, iframe)");
+						for (const block of blocks) {
 							const rect = block.getBoundingClientRect();
 							if (rect.left < content.left - tolerance || rect.right > content.right + tolerance)
 								problems.push(block.tagName.toLowerCase() + " escapes reading column");
@@ -487,7 +487,7 @@ func TestAdversarialCommandPaletteViewportMatrix(t *testing.T) {
 			page, err := ctx.NewPage()
 			require.NoError(t, err)
 			goto_(t, page, "/")
-			require.NoError(t, page.Locator("[data-command-open]").Click())
+			require.NoError(t, page.Locator("[data-command-open]:visible").Click())
 
 			problems, err := page.Evaluate(`() => {
 				const problems = [];
@@ -530,9 +530,20 @@ func TestAdversarialTabletEdgeAlignment(t *testing.T) {
 				}`)
 				require.NoError(t, err)
 				e := edges.(map[string]any)
-				// the 760px column centres once the viewport leaves 48px gutters
-				column := max(48.0, float64(width-760)/2)
-				assert.InDelta(t, 48.0, toFloat(e["title"]), 0.6, "site title edge")
+				// tablets use 64px rails, desktop 48px (24px body pad + 24px rail);
+				// the 760px column centres once the viewport leaves those gutters
+				rail := 48.0
+				if width <= 1023 {
+					rail = 64
+				}
+				column := max(rail, float64(width-760)/2)
+				// desktop header drops its rail so the title sits on the frame's left rule
+				// (24px body pad)
+				titleEdge := rail
+				if width >= 1024 {
+					titleEdge = 24
+				}
+				assert.InDelta(t, titleEdge, toFloat(e["title"]), 0.6, "site title edge")
 				if e["lead"] != nil && width <= 1023 {
 					assert.InDelta(t, column, toFloat(e["lead"]), 0.6, "stacked hero edge")
 				}

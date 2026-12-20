@@ -13,23 +13,24 @@
   --code-removed-bg: #ffebe9;
   --code-added: #116329;
   --code-added-bg: #dafbe1;
-  --code-hunk-bg: #e6e6e6;
+  --code-hunk-bg: #e3e7ee;
 
   @media screen {
     &[data-theme="dark"] {
-      --code-keyword: #ff7b72;
+      --code-keyword: #ff938c;
       --code-constant: #79c0ff;
       --code-type: #ffa657;
       --code-builtin: #79c0ff;
       --code-func: #d2a8ff;
       --code-string: #a5d6ff;
       --code-variable: #ffa657;
-      --code-comment: #989ea7;
-      --code-removed: #ffdcd7;
-      --code-removed-bg: #4c1d1d;
-      --code-added: #aff5b4;
-      --code-added-bg: #0f3a1e;
-      --code-hunk-bg: #2a2a2a;
+      --code-comment: #aab4c3;
+      /* Diff rows blended into the slate code-bg (~20%) so they don't glare. */
+      --code-removed: #ffd7d3;
+      --code-removed-bg: #4a323d;
+      --code-added: #c8f0cd;
+      --code-added-bg: #23413c;
+      --code-hunk-bg: #2c3747;
     }
   }
 }
@@ -103,6 +104,19 @@ pre,
     &.hl {
       background-color: color-mix(in srgb, var(--link) 11%, transparent);
       margin: 0;
+    }
+
+    /* Diff rows tint the whole line, like .hl, not just the text run. */
+    &:has(> .cl > .gd:first-child) {
+      background-color: var(--code-removed-bg);
+    }
+
+    &:has(> .cl > .gi:first-child) {
+      background-color: var(--code-added-bg);
+    }
+
+    &:has(> .cl > .gu:first-child) {
+      background-color: var(--code-hunk-bg);
     }
   }
 

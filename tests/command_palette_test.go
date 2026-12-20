@@ -20,10 +20,21 @@ func TestCommandPaletteInteraction(t *testing.T) {
 	page := newPage(t)
 	goto_(t, page, "/")
 
-	trigger := page.Locator("[data-command-open]")
-	require.Equal(t, 1, locatorCount(t, trigger))
+	trigger := page.Locator("[data-command-open]:visible")
+	require.Equal(t, 1, locatorCount(t, trigger), "one search button per layout is rendered")
+	all := page.Locator("[data-command-open]")
+	require.Equal(t, 2, locatorCount(t, all),
+		"touch and desktop copies keep DOM order = visual order")
+	expanded := func() []string {
+		t.Helper()
+		v, err := all.EvaluateAll(`els => els.map(el => el.getAttribute("aria-expanded"))`)
+		require.NoError(t, err)
+		return toStringSlice(v)
+	}
 	assert.Equal(t, "/", locatorAttr(t, trigger, "aria-keyshortcuts"))
-	assert.Contains(t, locatorText(t, trigger), "Search")
+	assert.Equal(t, "Open search", locatorAttr(t, trigger, "aria-label"))
+	assert.Equal(t, "Search (/)", locatorAttr(t, trigger, "title"))
+	assert.Empty(t, locatorText(t, trigger), "the search trigger is icon-only")
 
 	resources, err := page.Evaluate(`() => performance.getEntriesByType("resource").map(item => item.name)`)
 	require.NoError(t, err)
@@ -40,7 +51,8 @@ func TestCommandPaletteInteraction(t *testing.T) {
 	open, err := dialog.Evaluate(`element => element.open && element.matches(":modal")`, nil)
 	require.NoError(t, err)
 	assert.Equal(t, true, open, "search should use the browser's native modal dialog")
-	assert.Equal(t, "true", locatorAttr(t, trigger, "aria-expanded"))
+	assert.Equal(t, []string{"true", "true"}, expanded(),
+		"every trigger reports the open palette")
 
 	focused, err := page.Evaluate(`() => document.activeElement.id`)
 	require.NoError(t, err)
@@ -65,8 +77,7 @@ func TestCommandPaletteInteraction(t *testing.T) {
 
 	require.NoError(t, page.Keyboard().Press("Escape"))
 	assert.Eventually(t, func() bool {
-		expanded, err := trigger.GetAttribute("aria-expanded")
-		return err == nil && expanded == "false"
+		return slices.Equal([]string{"false", "false"}, expanded())
 	}, time.Second, 20*time.Millisecond)
 	focused, err = trigger.Evaluate(`element => element === document.activeElement`, nil)
 	require.NoError(t, err)
@@ -117,7 +128,7 @@ func TestCommandPaletteDismissalAndSearchStates(t *testing.T) {
 	t.Run("close button restores trigger focus", func(t *testing.T) {
 		page := newPage(t)
 		goto_(t, page, "/")
-		trigger := page.Locator("[data-command-open]")
+		trigger := page.Locator("[data-command-open]:visible")
 		require.NoError(t, trigger.Click())
 		require.NoError(t, page.Locator("[data-command-close]").Click())
 		open, err := page.Locator("[data-command-palette]").Evaluate(`element => element.open`, nil)
@@ -131,7 +142,7 @@ func TestCommandPaletteDismissalAndSearchStates(t *testing.T) {
 	t.Run("clearing a query restores navigation links", func(t *testing.T) {
 		page := newPage(t)
 		goto_(t, page, "/")
-		require.NoError(t, page.Locator("[data-command-open]").Click())
+		require.NoError(t, page.Locator("[data-command-open]:visible").Click())
 		input := page.Locator("[data-command-input]")
 		require.NoError(t, input.Fill("goroutine"))
 		require.NoError(t, page.Locator(`[data-command-source="pagefind"]`).First().WaitFor(
@@ -151,7 +162,7 @@ func TestCommandPaletteDismissalAndSearchStates(t *testing.T) {
 			}))
 		}))
 		goto_(t, page, "/")
-		require.NoError(t, page.Locator("[data-command-open]").Click())
+		require.NoError(t, page.Locator("[data-command-open]:visible").Click())
 		require.NoError(t, page.Locator("[data-command-input]").Fill("no matches"))
 		require.NoError(t, page.Locator("[data-command-empty]").WaitFor(
 			playwright.LocatorWaitForOptions{State: playwright.WaitForSelectorStateVisible},
@@ -171,7 +182,7 @@ func TestCommandPaletteDismissalAndSearchStates(t *testing.T) {
 			}))
 		}))
 		goto_(t, page, "/")
-		require.NoError(t, page.Locator("[data-command-open]").Click())
+		require.NoError(t, page.Locator("[data-command-open]:visible").Click())
 		input := page.Locator("[data-command-input]")
 		require.NoError(t, input.Fill("first"))
 		page.WaitForTimeout(150)
@@ -203,7 +214,7 @@ func TestCommandPaletteIndexCoverage(t *testing.T) {
 		t.Run(tc.query, func(t *testing.T) {
 			page := newPage(t)
 			goto_(t, page, "/")
-			require.NoError(t, page.Locator("[data-command-open]").Click())
+			require.NoError(t, page.Locator("[data-command-open]:visible").Click())
 			require.NoError(t, page.Locator("[data-command-input]").Fill(tc.query))
 			result := page.Locator(`[data-command-source="pagefind"]` + tc.selector).First()
 			require.NoError(t, result.WaitFor(playwright.LocatorWaitForOptions{
@@ -263,7 +274,7 @@ func TestCommandPaletteResponsiveLayout(t *testing.T) {
 			page, err := ctx.NewPage()
 			require.NoError(t, err)
 			goto_(t, page, "/")
-			require.NoError(t, page.Locator("[data-command-open]").Click())
+			require.NoError(t, page.Locator("[data-command-open]:visible").Click())
 
 			fits, err := page.Evaluate(`() => {
 				const dialog = document.querySelector('[data-command-palette]').getBoundingClientRect();

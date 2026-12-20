@@ -1,10 +1,13 @@
 package site_test
 
 import (
+	"crypto/sha256"
+	"encoding/hex"
 	"encoding/json"
 	"io/fs"
 	"os"
 	"path/filepath"
+	"regexp"
 	"slices"
 	"strings"
 	"testing"
@@ -195,7 +198,7 @@ func TestArticlesUseSiteCoverImage(t *testing.T) {
 	values := frontmatterValues(t, contentPath)
 	assert.NotContains(t, values, "images", "post frontmatter should not override the site cover")
 
-	_, err := os.Stat(filepath.Join("..", "public/images/home/cover-39e2ac8de020.png"))
+	_, err := os.Stat(filepath.Join("..", "public/images/home/cover-c28e16237e46.png"))
 	assert.True(t, os.IsNotExist(err), "site cover should stay in R2, not GitHub Pages")
 
 	page := newPage(t)
@@ -224,14 +227,34 @@ func TestMediaWorkflowUsesImmutableManualR2Uploads(t *testing.T) {
 	workflow, err := os.ReadFile("../.github/workflows/ci.yml")
 	require.NoError(t, err)
 	assert.Contains(t, string(workflow), "Cache Standard.site cover")
-	assert.Contains(t, string(workflow), "standard-site-cover-39e2ac8de020")
-	assert.Contains(t, string(workflow), "ci-seed-39e2ac8de020")
+	assert.Contains(t, string(workflow), "standard-site-cover-c28e16237e46")
+	assert.Contains(t, string(workflow), "ci-seed-c28e16237e46")
 	assert.Contains(t, string(workflow), "sha256sum -c -")
 	assert.Contains(t, string(workflow), "go run ./scripts/sequoia")
 	assert.NotContains(t, string(workflow), "CLOUDFLARE_API_TOKEN")
 	assert.NotContains(t, string(workflow), "r2 object get")
 	assert.NotContains(t, string(workflow), "r2 object put")
 	assert.NotContains(t, string(workflow), "upload-postcards")
+}
+
+// TestSiteCoverChecksum pins CI's full SITE_COVER_SHA256 to the local cover, so a
+// hand-edited digest fails here instead of at the deploy's sha256sum -c.
+func TestSiteCoverChecksum(t *testing.T) {
+	t.Parallel()
+
+	workflow, err := os.ReadFile("../.github/workflows/ci.yml")
+	require.NoError(t, err)
+	path := regexp.MustCompile(`SITE_COVER_PATH: (\S+)`).FindSubmatch(workflow)
+	want := regexp.MustCompile(`SITE_COVER_SHA256: (\S+)`).FindSubmatch(workflow)
+	require.Len(t, path, 2)
+	require.Len(t, want, 2)
+	raw, err := os.ReadFile(filepath.Join("..", string(path[1])))
+	if os.IsNotExist(err) {
+		t.Skip("cover not downloaded; CI's sha256sum -c checks it")
+	}
+	require.NoError(t, err)
+	sum := sha256.Sum256(raw)
+	assert.Equal(t, string(want[1]), hex.EncodeToString(sum[:]))
 }
 
 func TestStandardSiteFrontmatterPaths(t *testing.T) {

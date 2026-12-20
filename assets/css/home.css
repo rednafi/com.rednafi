@@ -24,26 +24,8 @@
 
 .hero {
   --hero-gutter: clamp(var(--space-6), 4cqw, var(--space-12));
-  position: relative;
-  overflow: clip;
   padding-inline: var(--hero-gutter);
   border-bottom: 1px solid var(--border);
-
-  &::before {
-    content: "";
-    position: absolute;
-    width: min(52rem, 82cqw);
-    aspect-ratio: 1;
-    top: 4%;
-    left: -34%;
-    pointer-events: none;
-    background: radial-gradient(
-      circle,
-      color-mix(in srgb, var(--text) 4%, transparent),
-      transparent 67%
-    );
-    filter: blur(2px);
-  }
 
   @media (width <= 1023px) {
     padding-inline: 0;
@@ -64,6 +46,7 @@
   @media (width <= 1023px) {
     grid-template-columns: 1fr;
     gap: 0;
+    padding-block: var(--space-10);
   }
 }
 
@@ -85,6 +68,10 @@
   display: flex;
   flex-direction: column;
   gap: var(--space-6);
+
+  @media (width <= 1023px) {
+    gap: var(--space-5);
+  }
 }
 
 .hero__lead {
@@ -143,7 +130,7 @@
   }
 
   @media (width <= 1023px) {
-    margin-bottom: var(--space-6);
+    margin-bottom: var(--space-10);
   }
 
   @media (width <= 640px) {
@@ -178,16 +165,13 @@
   font-size: var(--fs-sm);
   font-weight: var(--fw-medium);
   text-decoration: none;
-  transition:
-    transform var(--motion-fast),
-    var(--transition-control);
+  transition: var(--transition-control);
 
   &:visited {
     color: var(--text);
   }
 
   &:hover {
-    transform: translateY(-3px);
     background: var(--surface);
     border-color: var(--text);
   }
@@ -255,6 +239,7 @@
   margin: 0;
   aspect-ratio: 16 / 10;
   background: var(--surface);
+  box-shadow: inset 0 0 0 1px var(--border);
 
   @media (width >= 1024px) {
     flex: 1;
@@ -263,19 +248,64 @@
   }
 
   @media (width <= 640px) {
-    aspect-ratio: 9 / 10;
+    aspect-ratio: 4 / 3;
   }
 }
 
-.hero__image {
+/* A hand-drawn cube traced from a photo: ink plastic in the text colour,
+   stickers in the canvas colour, lower layers hatched in lighter tints. Strokes
+   keep a fixed pen width at every size. */
+.hero__cube {
+  --cube-ink: var(--text);
+  --cube-mid: color-mix(in srgb, var(--text) 72%, var(--bg));
+  --cube-low: color-mix(in srgb, var(--text) 50%, var(--bg));
+  --cube-face: var(--bg);
+
   position: absolute;
   inset: 0;
+  display: block;
   width: 100%;
   height: 100%;
-  display: block;
-  object-fit: cover;
-  object-position: center bottom;
-  filter: grayscale(1) contrast(1.08);
+
+  path {
+    fill: none;
+    stroke: var(--cube-ink);
+    stroke-width: 1.5px;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+    vector-effect: non-scaling-stroke;
+  }
+
+  .cube-core-fill {
+    fill: var(--cube-ink);
+    stroke: none;
+  }
+
+  .cube-face-fill {
+    fill: var(--cube-face);
+    stroke: none;
+  }
+
+  .cube-core-hatch {
+    stroke: color-mix(in srgb, var(--cube-ink), var(--bg) 30%);
+    stroke-width: 1px;
+  }
+
+  /* The lower layers are hatched in their tint rather than filled. */
+  .cube-paper {
+    fill: var(--surface);
+    stroke: none;
+  }
+
+  .cube-low-hatch {
+    stroke: var(--cube-low);
+    stroke-width: 1.1px;
+  }
+
+  .cube-mid-hatch {
+    stroke: var(--cube-mid);
+    stroke-width: 1.1px;
+  }
 }
 
 .hero__footer {
@@ -306,9 +336,7 @@
     align-items: center;
     justify-content: center;
     color: var(--faint);
-    transition:
-      color var(--motion-fast),
-      transform var(--motion-fast);
+    transition: color var(--motion-fast);
 
     &:visited {
       color: var(--faint);
@@ -316,7 +344,6 @@
 
     &:hover {
       color: var(--text);
-      transform: translateY(-2px);
     }
   }
 
@@ -338,11 +365,6 @@
 }
 
 .recent-writing__head {
-  display: flex;
-  flex-wrap: wrap;
-  justify-content: space-between;
-  align-items: baseline;
-  gap: var(--space-3) var(--space-8);
   margin-bottom: var(--space-8);
   padding-bottom: var(--space-6);
   border-bottom: 1px solid var(--border);
@@ -355,41 +377,18 @@
 .recent-writing-title {
   margin: 0;
   color: var(--text);
-  font-size: clamp(38px, 5vw, 52px);
+  /* A step above the 24px post titles below it (22px on phones). */
+  font-size: clamp(30px, 3.2vw, 36px);
   font-weight: var(--fw-normal);
   line-height: var(--lh-none);
   letter-spacing: -0.06em;
 
   @media (width <= 640px) {
-    font-size: 34px;
+    font-size: 28px;
   }
 }
 
-.recent-writing__archive {
-  display: inline-flex;
-  align-items: center;
-  gap: var(--space-3);
-  color: var(--text);
-  font-size: var(--fs-lg);
-  font-weight: var(--fw-medium);
-  text-decoration: none;
-
-  span {
-    transition: translate var(--motion-fast);
-  }
-
-  &:hover span {
-    translate: var(--space-1) 0;
-  }
-}
-
-/* 404 / recommendation eyebrow */
+/* 404 "Recent posts" label; its type is shared with .related-posts h2 in prose.css. */
 .home-section-title {
-  color: var(--faint);
-  font-size: var(--fs-2xs);
-  font-weight: var(--fw-semibold);
-  line-height: var(--lh-tight);
   margin: 0 0 var(--space-6);
-  text-transform: uppercase;
-  letter-spacing: 0.04em;
 }

@@ -1,4 +1,3 @@
-{{- $notes := site.Params.notesSection }}
 {{- $pages := .pages }}
 {{- $showExcerpt := .showExcerpt | default false }}
 <div class="post-list{{ if $showExcerpt }} post-list-rich{{ end }}"{{ if gt (len $pages) 0 }} role="list"{{ end }}>
@@ -6,10 +5,7 @@
   <p class="empty-state">No posts found.</p>
   {{- end }}
   {{- range $pages }}
-  {{- $cat := .Section }}
-  {{- if eq .Section $notes }}{{ $cat = "shards" }}{{ end }}
-  {{- with .Params.type_label }}{{ $cat = . }}{{ end }}
-  {{- $label := replace (replace (replace (humanize $cat) "Javascript" "JavaScript") "Typescript" "TypeScript") "Ai" "AI" }}
+  {{- $label := partial "section-label.html" (.Params.type_label | default .Section) }}
   <article class="post" role="listitem">
     <div class="post-meta-line">
       <time class="date" datetime="{{ .Date.Format "2006-01-02" }}">{{ .Date.Format site.Params.DateFormat }}</time>

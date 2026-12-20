@@ -24,8 +24,8 @@ const (
 	defaultStageDir        = ".cache/sequoia-publish"
 	defaultContentDir      = "content"
 	defaultImagesDir       = "images"
-	defaultSiteCoverSource = ".cache/site-cover/cover-39e2ac8de020.png"
-	defaultSiteCoverRel    = "images/home/cover-39e2ac8de020.png"
+	defaultSiteCoverSource = ".cache/site-cover/cover-c28e16237e46.png"
+	defaultSiteCoverRel    = "images/home/cover-c28e16237e46.png"
 	defaultCommand         = "npx -y sequoia-cli@0.5.8 publish"
 )
 

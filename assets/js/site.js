@@ -5,6 +5,7 @@
     var themeMeta = document.querySelector('meta[name="theme-color"][data-theme-color]')
     var schemeMeta = document.querySelector('meta[name="color-scheme"]')
     var buttons = Array.prototype.slice.call(document.querySelectorAll("[data-theme-set]"))
+    var flip = document.querySelector("[data-theme-flip]")
 
     function storedPreference() {
       try {
@@ -49,13 +50,12 @@
           schemeMeta.setAttribute("content", scheme)
         }
       }
-      if (
-        themeMeta &&
-        themeMeta.getAttribute("content") !== (theme === "dark" ? "#141414" : "#fafafa")
-      ) {
-        themeMeta.setAttribute("content", theme === "dark" ? "#141414" : "#fafafa")
+      var color = theme === "dark" ? "#1a2230" : "#f8f9fb"
+      if (themeMeta && themeMeta.getAttribute("content") !== color) {
+        themeMeta.setAttribute("content", color)
       }
       syncButtons(preference)
+      if (flip) flip.setAttribute("aria-pressed", String(theme === "dark"))
       if (changed && window.__mermaidRerender) window.__mermaidRerender()
     }
 
@@ -69,7 +69,6 @@
         if (keys.indexOf(event.key) === -1) return
 
         var index = buttons.indexOf(button)
-        if (index === -1) return
         event.preventDefault()
 
         if (event.key === "Home") index = 0
@@ -84,6 +83,12 @@
         applyTheme(buttons[index].getAttribute("data-theme-set"), true)
       })
     })
+
+    if (flip) {
+      flip.addEventListener("click", function () {
+        document.dispatchEvent(new CustomEvent("site:toggle-theme"))
+      })
+    }
 
     document.addEventListener("site:toggle-theme", function () {
       applyTheme(root.getAttribute("data-theme") === "dark" ? "light" : "dark", true)
@@ -124,7 +129,6 @@
 
       menu.hidden = false
       toggle.setAttribute("aria-expanded", "true")
-      toggle.setAttribute("aria-label", "Close menu")
       requestAnimationFrame(function () {
         if (isOpen()) menu.classList.add("is-open")
       })
@@ -137,7 +141,6 @@
 
       menu.classList.remove("is-open")
       toggle.setAttribute("aria-expanded", "false")
-      toggle.setAttribute("aria-label", "Open menu")
       document.removeEventListener("keydown", onKey)
       document.removeEventListener("click", onOutside, true)
 
@@ -168,39 +171,6 @@
     toggle.addEventListener("click", toggleMenu)
   }
 
-  function initBackToTop() {
-    var button = document.querySelector(".back-to-top")
-    if (!button) return
-    var visibleState
-
-    function setVisible(visible) {
-      if (visible === visibleState) return
-      visibleState = visible
-      button.classList.toggle("visible", visible)
-      button.setAttribute("aria-hidden", visible ? "false" : "true")
-      button.tabIndex = visible ? 0 : -1
-    }
-
-    window.addEventListener(
-      "scroll",
-      function () {
-        setVisible(window.scrollY > 300)
-      },
-      { passive: true }
-    )
-    button.addEventListener("click", function (event) {
-      event.preventDefault()
-      window.scrollTo({
-        top: 0,
-        behavior: window.matchMedia("(prefers-reduced-motion: reduce)").matches
-          ? "auto"
-          : "smooth"
-      })
-    })
-    setVisible(window.scrollY > 300)
-  }
-
   initThemeSwitcher()
   initNavigation()
-  initBackToTop()
 })()

@@ -51,7 +51,7 @@ func TestZZVisualAudit(t *testing.T) {
 
 	page := newPage(t)
 	goto_(t, page, "/")
-	require.NoError(t, page.Locator("[data-command-open]").Click())
+	require.NoError(t, page.Locator("[data-command-open]:visible").Click())
 	page.WaitForTimeout(250)
 	_, err := page.Screenshot(playwright.PageScreenshotOptions{
 		Path: new(outDir + "/command-palette-light.png"),
@@ -77,14 +77,14 @@ func TestZZVisualAudit(t *testing.T) {
 
 	page = newMobilePage(t)
 	goto_(t, page, "/")
-	require.NoError(t, page.Locator("[data-command-open]").Click())
+	require.NoError(t, page.Locator("[data-command-open]:visible").Click())
 	page.WaitForTimeout(250)
 	_, err = page.Screenshot(playwright.PageScreenshotOptions{
 		Path: new(outDir + "/command-palette-mobile.png"),
 	})
 	require.NoError(t, err)
 
-	page = newPage(t)
+	page = newSizedPage(t, 834, 1112) // the menu button only exists below 1024px
 	goto_(t, page, "/")
 	require.NoError(t, page.Locator("[data-nav-toggle]").Click())
 	page.WaitForTimeout(200)

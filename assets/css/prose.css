@@ -47,47 +47,32 @@
   }
 }
 
+/* "Author · Date · N min read" on one line whenever it fits. Each item after the
+   author draws its "·" in the gap before it (8px, ~0.2em dot, 8px). An item that
+   wraps to a line start puts its dot 8px left of the box, where the clip hides it;
+   -5px still keeps the 4px focus ring. */
 .post-meta {
   display: flex;
   flex-wrap: wrap;
   align-items: center;
-  gap: var(--space-1) var(--space-2);
+  gap: var(--space-1) calc(2 * var(--space-2) + 0.2em);
   color: var(--faint);
   font-size: var(--fs-sm);
   line-height: var(--lh-compact);
   font-variant-numeric: tabular-nums;
-
-  :is(time, .post-meta-reading) {
-    white-space: nowrap;
-  }
+  clip-path: inset(-6px -6px -6px -5px);
 }
 
-.post-meta-details {
-  display: inline-flex;
-  flex-wrap: wrap;
-  align-items: center;
-  gap: var(--space-1) var(--space-2);
-  min-width: 0;
+.post-meta-item {
+  position: relative;
+  white-space: nowrap;
 
-  @media (width <= 300px) {
-    display: grid;
-    grid-template-columns: minmax(0, 1fr);
-    width: 100%;
-
-    & > .post-meta-sep {
-      display: none;
-    }
-  }
-}
-
-.post-meta-sep {
-  margin: 0;
-  color: var(--border-strong);
-}
-
-.post-meta-sep--author {
-  @media (width <= 640px) {
-    display: none;
+  &::before {
+    content: "·";
+    content: "·" / "";
+    position: absolute;
+    right: calc(100% + var(--space-2));
+    color: var(--border-strong);
   }
 }
 
@@ -103,16 +88,11 @@
   &:hover {
     color: var(--link);
   }
-
-  @media (width <= 640px) {
-    flex-basis: 100%;
-  }
 }
 
 .section-desc {
   font-size: var(--fs-md);
   color: var(--muted);
-  font-style: italic;
 }
 
 /* Prose typography, headings, lists, links, media */
@@ -248,6 +228,7 @@ article {
 /* Snappier mobile taps without the 300ms delay or default flash. */
 :is(
   .site-title,
+  .site-nav a,
   .site-menu a,
   .nav-toggle,
   .theme-toggle,
@@ -255,7 +236,6 @@ article {
   .connect-icons a,
   .pagination a,
   .post-tags a,
-  .back-to-top,
   .copy-code,
   summary
 ) {
@@ -333,24 +313,24 @@ kbd {
 }
 
 /* Slim horizontal scrollbar for scrollable prose containers. */
-:is(pre, .mermaid, table) {
+:is(pre, .mermaid, .table-scroll) {
   scrollbar-width: thin;
 }
 
 @supports not (scrollbar-color: auto) {
-  :is(pre, .mermaid, table) {
+  :is(pre, .mermaid, .table-scroll) {
     scrollbar-width: auto;
   }
 
   pre::-webkit-scrollbar,
   .mermaid::-webkit-scrollbar,
-  table::-webkit-scrollbar {
+  .table-scroll::-webkit-scrollbar {
     height: 8px;
   }
 
   pre::-webkit-scrollbar-thumb,
   .mermaid::-webkit-scrollbar-thumb,
-  table::-webkit-scrollbar-thumb {
+  .table-scroll::-webkit-scrollbar-thumb {
     border-width: 1px;
   }
 }
@@ -613,18 +593,28 @@ blockquote:not(.alert) {
   }
 }
 
-/* Data tables (border-collapse: separate preserves border-radius without a wrapper). */
+/* Data tables. render-table.html wraps each in .table-scroll, which scrolls wide
+   tables; the table stays display:table so its rows span the full column. */
+.table-scroll {
+  margin: var(--article-gap) 0;
+  overflow-x: auto;
+  overflow-y: hidden;
+  overscroll-behavior-x: contain;
+  border-radius: var(--radius);
+
+  & > table {
+    margin: 0;
+  }
+}
+
+/* border-collapse: separate keeps the border-radius. */
 table {
-  display: block;
   width: 100%;
   margin: var(--article-gap) 0;
   border-collapse: separate;
   border-spacing: 0;
   border: 1px solid var(--border);
   border-radius: var(--radius);
-  overflow-x: auto;
-  overflow-y: hidden;
-  overscroll-behavior-x: contain;
   font-size: var(--fs-sm);
   font-variant-numeric: tabular-nums;
 
@@ -729,17 +719,20 @@ hr {
   background: var(--border);
 }
 
+/* One quiet label style: related/discussion headings and the 404 "Recent posts". */
+:is(.related-posts h2, .discussion-links h2, .home-section-title) {
+  color: var(--muted);
+  font-size: var(--fs-2xs);
+  font-weight: var(--fw-semibold);
+  line-height: var(--lh-tight);
+  letter-spacing: 0.04em;
+}
+
 :is(.related-posts, .discussion-links) {
   margin: var(--space-6) 0 0;
 
   h2 {
     margin: 0 0 var(--space-3);
-    color: var(--faint);
-    font-size: var(--fs-2xs);
-    font-weight: var(--fw-semibold);
-    line-height: var(--lh-tight);
-    text-transform: uppercase;
-    letter-spacing: 0.04em;
   }
 
   ul {
@@ -858,10 +851,25 @@ details {
   font-size: var(--fs-sm);
   line-height: var(--lh-compact);
 
+  /* Lighter than the default disclosure: a hairline on the page, soft fill on hover. */
   & > summary {
     min-height: 40px;
     font-size: var(--fs-sm);
     line-height: var(--lh-compact);
+    background-color: transparent;
+
+    &:hover {
+      border-color: var(--border);
+    }
+  }
+
+  &:not([open]) > summary:hover {
+    background-color: color-mix(in srgb, var(--surface-2) 60%, transparent);
+  }
+
+  /* Re-asserts details[open] > summary, which the hover hairline above outranks. */
+  &[open] > summary {
+    border-bottom-color: transparent;
   }
 
   nav {
@@ -903,7 +911,7 @@ details {
 }
 
 /* Shared Geist accent box-shadow focus ring for prose/list controls. */
-:is(table, .pagination a, .post-tags a, summary):focus-visible {
+:is(.table-scroll, .pagination a, .post-tags a, summary):focus-visible {
   outline: none;
   box-shadow: var(--ring);
 }

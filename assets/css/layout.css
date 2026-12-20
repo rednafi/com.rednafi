@@ -53,10 +53,12 @@ main {
   padding-inline: var(--rail);
   max-width: none;
   border-bottom: 1px solid var(--border);
-  background: var(--bg);
-  transition:
-    background-color var(--motion),
-    border-color var(--motion);
+  transition: border-color var(--motion);
+
+  /* Desktop: title and menu sit flush with the frame's side rules. */
+  @media (width >= 1024px) {
+    padding-inline: 0;
+  }
 }
 
 /* Crosshairs live on header (top-left) and main (bottom-right) on desktop. */
@@ -125,12 +127,59 @@ main::after {
 .header-actions {
   display: flex;
   align-items: center;
-  gap: var(--space-2);
   margin-inline-start: auto;
 
-  @media (width <= 1023px) {
-    gap: 0;
+  /* Desktop: .site-nav's auto margin already pushes the row right. */
+  @media (width >= 1024px) {
+    margin-inline-start: 0;
   }
+}
+
+/* Borderless header icon buttons: search everywhere, theme flip on desktop. */
+:is(.command-trigger, .theme-flip) {
+  width: 32px;
+  height: 32px;
+  flex: none;
+  padding: 0;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--muted);
+  background: none;
+  border: 0;
+  border-radius: var(--radius);
+  cursor: pointer;
+  transition: var(--transition-control);
+
+  svg {
+    width: 16px;
+    height: 16px;
+    flex: none;
+  }
+
+  &:hover {
+    color: var(--text);
+  }
+}
+
+/* Touch widths: a 44px target with the same ink as the menu icon beside it. */
+@media (width < 1024px) {
+  .command-trigger {
+    width: 44px;
+    height: 44px;
+    margin-block: -6px;
+    color: var(--text);
+  }
+}
+
+/* The flip shows the theme a click switches to. */
+.theme-flip__sun,
+[data-theme="dark"] .theme-flip__moon {
+  display: none;
+}
+
+[data-theme="dark"] .theme-flip__sun {
+  display: block;
 }
 
 /* Three-state Geist theme switcher */
@@ -141,9 +190,14 @@ main::after {
   position: relative;
   gap: 2px;
   padding: 2px;
-  background: var(--surface);
+  background: transparent;
   border: 1px solid var(--border);
   border-radius: var(--radius);
+  transition: border-color var(--motion-fast);
+
+  &:hover {
+    border-color: var(--border-strong);
+  }
 }
 
 .theme-toggle {
@@ -168,23 +222,11 @@ main::after {
 
   &:hover {
     color: var(--text);
-    background-color: var(--surface-2);
-  }
-
-  &:active {
-    background-color: var(--surface-2);
   }
 
   &[aria-checked="true"] {
     color: var(--text);
-    background-color: var(--toggle-active);
-    box-shadow: var(--shadow-sm);
-  }
-
-  &:focus-visible {
-    outline: none;
-    color: var(--text);
-    box-shadow: var(--ring);
+    background-color: var(--surface-2);
   }
 }
 
@@ -204,12 +246,6 @@ main::after {
   color: var(--text);
   cursor: pointer;
 
-  &:focus-visible {
-    outline: none;
-    color: var(--text);
-    box-shadow: var(--ring);
-  }
-
   &[aria-expanded="true"] .nav-toggle__icon {
     path:first-child {
       transform: translateY(5px) rotate(45deg);
@@ -218,6 +254,39 @@ main::after {
     path:last-child {
       transform: translateY(-5px) rotate(-45deg);
     }
+  }
+
+  /* Desktop: a "More" text item in the link row (type shared with .site-nav a below). */
+  @media (width >= 1024px) {
+    width: auto;
+    margin-block: 0;
+    gap: var(--space-1);
+    font: inherit;
+    letter-spacing: inherit;
+  }
+}
+
+/* Hamburger + hidden "Menu" name below desktop; "More" + chevron on desktop. */
+@media (width < 1024px) {
+  .nav-toggle :is(.nav-toggle__more, .nav-toggle__chevron) {
+    display: none;
+  }
+}
+
+@media (width >= 1024px) {
+  .nav-toggle :is(.nav-toggle__menu, .nav-toggle__icon) {
+    display: none;
+  }
+}
+
+.nav-toggle__chevron {
+  width: 16px;
+  height: 16px;
+  flex: none;
+  transition: rotate var(--motion-fast);
+
+  [aria-expanded="true"] > & {
+    rotate: 180deg;
   }
 }
 
@@ -232,19 +301,83 @@ main::after {
   }
 }
 
-/* Geist ships ↓ but not → or ↗; rotating ↓ keeps every arrow in Geist across OSes. */
-.arrow-e {
-  rotate: -90deg;
-}
-
+/* Geist ships ↓ but not ↗; rotating ↓ keeps the arrow in Geist across OSes. */
 .arrow-ne {
   rotate: -135deg;
 }
 
-/* Navigation popover anchored to the menu trigger */
+/* Desktop: primary links inline after the title, theme flip beside search. */
+.site-nav {
+  /* Links sit right, with the controls, so the title stands alone as the brand. */
+  margin-inline-start: auto;
+
+  ul {
+    display: flex;
+    gap: var(--space-6);
+    list-style: none;
+    margin: 0;
+    padding: 0;
+  }
+
+  a {
+    display: inline-flex;
+    align-items: center;
+    text-decoration: none;
+
+    &:visited {
+      color: var(--muted);
+    }
+
+    &[aria-current] {
+      text-decoration: underline;
+      text-decoration-thickness: 1px;
+      text-decoration-color: var(--faint);
+      text-underline-offset: 0.4em;
+    }
+  }
+}
+
+/* The desktop link row: primary links and the More toggle share one type. */
+@media (width >= 1024px) {
+  :is(.site-nav a, .nav-toggle) {
+    height: 32px;
+    color: var(--muted);
+    font-size: var(--fs-base);
+    line-height: 24px;
+    transition: color var(--motion-fast);
+
+    &:is(:hover, [aria-current], [aria-expanded="true"]) {
+      color: var(--text);
+    }
+  }
+}
+
+/* Tablet and phone: the inline nav and theme flip collapse into the menu. */
+@media (width < 1024px) {
+  .site-nav,
+  .theme-flip,
+  .command-trigger--desktop {
+    display: none;
+  }
+}
+
+/* Search renders before the menu below desktop and after it on desktop, so DOM
+   (Tab) order matches what is drawn; display: none drops the other copy. */
+@media (width >= 1024px) {
+  .command-trigger--touch {
+    display: none;
+  }
+}
+
+/* Navigation popover anchored to the menu trigger. Below desktop it sits after
+   search; on desktop it follows About with the link row's 24px gap (12px + header gap). */
 .nav-menu {
   position: relative;
   display: inline-flex;
+
+  @media (width >= 1024px) {
+    margin-inline: var(--space-3);
+  }
 }
 
 .site-menu {
@@ -256,12 +389,14 @@ main::after {
   max-height: calc(100dvh - 88px);
   overflow-y: auto;
   overscroll-behavior: contain;
-  padding: var(--space-3);
+  padding: var(--space-2);
   color: var(--text);
-  background: var(--bg-2);
+  background: var(--glass);
+  -webkit-backdrop-filter: var(--glass-blur);
+  backdrop-filter: var(--glass-blur);
   border: 1px solid var(--border-strong);
   border-radius: var(--radius-lg);
-  box-shadow: 0 18px 48px color-mix(in srgb, var(--text) 16%, transparent);
+  box-shadow: var(--glass-edge), var(--shadow-popover);
   transform-origin: top right;
   transition:
     opacity var(--motion-fast),
@@ -284,6 +419,29 @@ main::after {
     transform: none;
   }
 
+  @media (width <= 640px) {
+    width: calc(100vw - 2 * var(--rail));
+    max-height: calc(100dvh - 76px);
+  }
+
+  /* Desktop: a content-width popover holding only the non-primary links, with
+     pointer-sized 40px rows and a softer edge than the full-width mobile sheet. */
+  @media (width >= 1024px) {
+    width: max-content;
+    min-width: 200px;
+    border-color: color-mix(in srgb, var(--border-strong) 55%, var(--border));
+
+    [data-primary] {
+      display: none;
+    }
+
+    .site-menu__links a {
+      min-height: 40px;
+    }
+  }
+}
+
+.site-menu__links {
   ul {
     display: flex;
     flex-direction: column;
@@ -293,9 +451,33 @@ main::after {
     padding: 0;
   }
 
-  @media (width <= 640px) {
-    width: calc(100vw - 2 * var(--rail));
-    max-height: calc(100dvh - 76px);
+  a {
+    min-height: 44px;
+    display: flex;
+    align-items: center;
+    padding: var(--space-2) var(--space-3);
+    overflow: hidden;
+    color: var(--text);
+    font-size: var(--fs-sm);
+    letter-spacing: -0.025em;
+    line-height: var(--lh-ui);
+    text-overflow: ellipsis;
+    white-space: nowrap;
+    text-decoration: none;
+    border-radius: var(--radius);
+    transition: background-color var(--motion-fast);
+
+    &:visited {
+      color: var(--text);
+    }
+
+    &:is(:hover, [aria-current]) {
+      background: var(--surface-2);
+    }
+
+    @media (width <= 640px) {
+      font-size: var(--fs-base);
+    }
   }
 }
 
@@ -304,121 +486,18 @@ main::after {
   align-items: center;
   justify-content: space-between;
   gap: var(--space-4);
-  margin-bottom: var(--space-3);
-  padding: 0 0 var(--space-3);
-  border-bottom: 1px solid var(--border);
-
-  .site-menu__eyebrow {
-    padding: 0;
-  }
+  margin-top: var(--space-2);
+  padding: var(--space-3) var(--space-3) var(--space-1);
+  border-top: 1px solid var(--border);
 }
 
-.site-menu__links {
-  display: flex;
-  flex-direction: column;
-  gap: var(--space-3);
-  counter-reset: site-menu-item;
-}
-
-.site-menu__eyebrow {
-  margin: 0;
-  padding: 0 var(--space-2) var(--space-1);
-  color: var(--faint);
+.site-menu__label {
+  color: var(--muted);
   font-family: var(--font-mono);
   font-size: var(--fs-2xs);
   font-weight: var(--fw-normal);
   letter-spacing: 0.04em;
   line-height: var(--lh-tight);
-  text-transform: uppercase;
-}
-
-.site-menu__group {
-  min-width: 0;
-
-  & + & {
-    padding-top: var(--space-3);
-    border-top: 1px solid var(--border);
-  }
-
-  li {
-    min-width: 0;
-    counter-increment: site-menu-item;
-
-    strong {
-      min-width: 0;
-      overflow: hidden;
-      text-overflow: ellipsis;
-      white-space: nowrap;
-      font-size: var(--fs-sm);
-      font-weight: var(--fw-normal);
-      letter-spacing: -0.025em;
-      line-height: var(--lh-ui);
-
-      @media (width <= 640px) {
-        font-size: var(--fs-base);
-      }
-    }
-
-    a {
-      min-height: 48px;
-      display: grid;
-      grid-template-columns: 24px minmax(0, 1fr) 14px;
-      align-items: center;
-      gap: var(--space-2);
-      padding: var(--space-2) var(--space-3);
-      color: var(--text);
-      border: 1px solid transparent;
-      border-radius: var(--radius-pill);
-      text-decoration: none;
-      transition:
-        color var(--motion-fast),
-        background-color var(--motion-fast);
-
-      &:visited {
-        color: var(--text);
-      }
-
-      &::before {
-        content: "0" counter(site-menu-item);
-        color: var(--faint);
-        font-family: var(--font-mono);
-        font-size: var(--fs-2xs);
-        letter-spacing: 0.02em;
-      }
-
-      &::after {
-        content: "↓";
-        content: "↓" / "";
-        color: var(--faint);
-        font-size: var(--fs-sm);
-        rotate: -135deg;
-        translate: -2px 2px;
-        transition: translate var(--motion-fast);
-      }
-
-      &:is(:hover, [aria-current="page"]) {
-        color: var(--bg);
-        background: var(--text);
-        border-color: var(--text);
-
-        &::before,
-        &::after {
-          color: inherit;
-          opacity: 0.72;
-        }
-      }
-
-      &:is(:hover, :focus-visible)::after {
-        translate: 1px -1px;
-      }
-
-      @media (width <= 640px) {
-        min-height: 50px;
-        grid-template-columns: 22px minmax(0, 1fr) 12px;
-        padding-inline: var(--space-2);
-      }
-    }
-  }
 }
 
 .site-footer {
@@ -431,17 +510,33 @@ main::after {
   font-family: var(--font-mono);
   font-size: var(--fs-2xs);
   letter-spacing: 0.04em;
-  text-transform: uppercase;
   color: var(--faint);
-  background: color-mix(in srgb, var(--surface) 72%, var(--bg));
   border-inline: 1px solid var(--border);
   border-bottom: 1px solid var(--border);
-  transition:
-    background-color var(--motion),
-    border-color var(--motion);
+  transition: border-color var(--motion);
 
-  .footer-byline {
+  :is(ul, .footer-byline) {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: var(--space-1) var(--space-2);
     margin: 0;
+  }
+
+  ul {
+    list-style: none;
+    padding: 0;
+  }
+
+  li + li::before {
+    content: "·";
+    content: "·" / "";
+    margin-inline-end: var(--space-2);
+    color: var(--border-strong);
+  }
+
+  .footer-sep {
+    color: var(--border-strong);
   }
 
   a {
@@ -452,7 +547,7 @@ main::after {
       color: var(--muted);
     }
 
-    &:is(:hover, [aria-current="page"]) {
+    &:is(:hover, [aria-current]) {
       color: var(--text);
       text-decoration: underline;
       text-decoration-thickness: 1px;
@@ -465,16 +560,37 @@ main::after {
     border-inline: 0;
   }
 
+  /* Phones wrap the row; a wider gap replaces the dots so no line starts with one. */
   @media (width <= 640px) {
     padding: var(--space-8) var(--rail) var(--space-6);
+
+    :is(ul, .footer-byline) {
+      gap: var(--space-2) var(--space-4);
+    }
+
+    li + li::before {
+      content: none;
+    }
+
+    .footer-sep {
+      display: none;
+    }
   }
+}
+
+/* Shared focus ring for the header's icon buttons and theme radios */
+:is(.command-trigger, .theme-flip, .theme-toggle, .nav-toggle):focus-visible {
+  outline: none;
+  color: var(--text);
+  box-shadow: var(--ring);
 }
 
 /* Shared focus ring for layout chrome controls */
 :is(
   .site-title,
   .hero__cta,
-  .site-menu__group li a,
+  .site-nav a,
+  .site-menu__links a,
   .connect-icons a,
   .site-footer a
 ):focus-visible {

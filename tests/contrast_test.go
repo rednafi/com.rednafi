@@ -6,6 +6,7 @@ import (
 	"strings"
 	"testing"
 
+	"github.com/mxschmitt/playwright-go"
 	"github.com/stretchr/testify/assert"
 	"github.com/stretchr/testify/require"
 )
@@ -34,6 +35,28 @@ func contrastRatio(a, b string) float64 {
 		la, lb = lb, la
 	}
 	return (la + 0.05) / (lb + 0.05)
+}
+
+// cssHex resolves any CSS colour (a var(), a color-mix()) on the page to #rrggbb,
+// reading both the rgb() and color(srgb ...) forms getComputedStyle returns.
+func cssHex(t *testing.T, page playwright.Page, color string) string {
+	t.Helper()
+	value, err := page.Evaluate(
+		`color => {
+			const probe = document.createElement("span");
+			probe.style.color = color;
+			document.body.appendChild(probe);
+			const computed = getComputedStyle(probe).color;
+			probe.remove();
+			const parts = computed.match(/[\d.]+/g).map(Number).slice(0, 3);
+			const rgb = computed.startsWith("color(srgb") ? parts.map(v => v * 255) : parts;
+			return "#" + rgb.map(v => Math.round(v).toString(16).padStart(2, "0")).join("");
+		}`,
+		color,
+	)
+	require.NoError(t, err)
+	text, _ := value.(string)
+	return text
 }
 
 // TestColorContrastAA pins the site's text colours to WCAG AA on their actual
@@ -74,7 +97,7 @@ func TestColorContrastAA(t *testing.T) {
 	}
 
 	check("light")
-	require.NoError(t, themeButton(t, page, "dark").Click())
+	useTheme(t, page, "dark")
 	check("dark")
 }
 
@@ -85,22 +108,7 @@ func TestCommandPaletteColorContrastAA(t *testing.T) {
 	page := newPage(t)
 	goto_(t, page, "/")
 
-	read := func(name string) string {
-		value, err := page.Evaluate(
-			`name => {
-				const probe = document.createElement("span");
-				probe.style.color = "var(" + name + ")";
-				document.body.appendChild(probe);
-				const rgb = getComputedStyle(probe).color.match(/\d+/g).slice(0, 3);
-				probe.remove();
-				return "#" + rgb.map(value => Number(value).toString(16).padStart(2, "0")).join("");
-			}`,
-			name,
-		)
-		require.NoError(t, err)
-		text, _ := value.(string)
-		return text
-	}
+	read := func(name string) string { return cssHex(t, page, "var("+name+")") }
 	check := func(theme string) {
 		background := read("--bg-2")
 		for _, name := range []string{"--text", "--muted", "--faint"} {
@@ -119,7 +127,7 @@ func TestCommandPaletteColorContrastAA(t *testing.T) {
 	}
 
 	check("light")
-	require.NoError(t, themeButton(t, page, "dark").Click())
+	useTheme(t, page, "dark")
 	check("dark")
 }
 
@@ -132,7 +140,7 @@ func TestFocusRingIsOpaque(t *testing.T) {
 	page := newPage(t)
 	goto_(t, page, "/")
 
-	toggle := themeButton(t, page, "dark")
+	toggle := page.Locator("[data-theme-flip]")
 	require.NoError(t, toggle.Focus())
 
 	bs, err := toggle.Evaluate(`el => getComputedStyle(el).boxShadow`, nil)
@@ -163,4 +171,31 @@ func TestCodeBlockPaddingBalanced(t *testing.T) {
 	require.NoError(t, err)
 	assert.GreaterOrEqual(t, top, 14.0,
 		"code block vertical padding should be generous (Geist ~16px)")
+}
+
+// TestPageCanvasIsFlat pins the page background to the plain --bg in both
+// themes: no gradient wash on the canvas and no patch behind the hero.
+func TestPageCanvasIsFlat(t *testing.T) {
+	t.Parallel()
+	page := newPage(t)
+	goto_(t, page, "/")
+
+	style := func(js string) string {
+		value, err := page.Evaluate(js)
+		require.NoError(t, err)
+		text, _ := value.(string)
+		return text
+	}
+	check := func(theme string) {
+		assert.Equal(t, "none",
+			style(`() => getComputedStyle(document.documentElement).backgroundImage`),
+			"%s theme: page canvas should be flat --bg", theme)
+		assert.Equal(t, "none",
+			style(`() => getComputedStyle(document.querySelector(".hero"), "::before").backgroundImage`),
+			"%s theme: the hero should have no background patch", theme)
+	}
+
+	check("light")
+	useTheme(t, page, "dark")
+	check("dark")
 }

@@ -47,7 +47,7 @@ Body.
 	}
 	wantPost := `---
 title: "Request coalescing with Go singleflight"
-ogImage: "images/home/cover-39e2ac8de020.png"
+ogImage: "images/home/cover-c28e16237e46.png"
 aliases: []
 ---
 Body.
@@ -174,7 +174,7 @@ Body.
 	}
 	wantNew := `---
 title: "New post"
-ogImage: "images/home/cover-39e2ac8de020.png"
+ogImage: "images/home/cover-c28e16237e46.png"
 aliases: []
 atprotoPath: /go/new-post/
 ---
@@ -190,7 +190,7 @@ Body.
 	}
 	wantPublished := `---
 title: "Published post"
-ogImage: "images/home/cover-39e2ac8de020.png"
+ogImage: "images/home/cover-c28e16237e46.png"
 aliases: []
 atprotoPath: /go/published-post/
 atUri: "at://did:plc:example/site.standard.document/abc"

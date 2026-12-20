@@ -1,48 +1,40 @@
 <header class="site-header">
   <a href="/" class="site-title" translate="no">{{ site.Title }}</a>
-  {{- $cur := .RelPermalink }}
   {{- $navigation := partial "navigation-data.html" . }}
+  <nav class="site-nav" aria-label="Primary">
+    <ul>
+      {{- range where $navigation.items "primary" true }}
+      <li>{{ partial "nav-link.html" (dict "page" $ "item" .) }}</li>
+      {{- end }}
+    </ul>
+  </nav>
   <div class="header-actions">
-    <button
-      class="command-trigger"
-      type="button"
-      aria-label="Open search"
-      aria-haspopup="dialog"
-      aria-controls="command-palette"
-      aria-expanded="false"
-      aria-keyshortcuts="/"
-      data-command-open
-    >
-      <svg xmlns="http://www.w3.org/2000/svg" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m21 21-4.3-4.3"/></svg>
-      <span class="command-trigger__label">Search</span>
-      <kbd>/</kbd>
-    </button>
+    {{ partial "search-trigger.html" "touch" }}
     <div class="nav-menu" data-nav>
-      <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="site-menu" aria-label="Open menu" data-nav-toggle>
+      <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="site-menu" data-nav-toggle>
+        <span class="nav-toggle__more">More</span>
+        <span class="nav-toggle__menu sr-only">Menu</span>
+        <svg class="nav-toggle__chevron" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m4 6 4 4 4-4"/></svg>
         <svg class="nav-toggle__icon" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" aria-hidden="true"><path d="M0 3h16"/><path d="M0 13h16"/></svg>
       </button>
       <div id="site-menu" class="site-menu" data-nav-menu hidden>
+        <nav class="site-menu__links" aria-label="Site">
+          <ul>
+            {{- range $navigation.items }}
+            <li{{ if .primary }} data-primary{{ end }}>{{ partial "nav-link.html" (dict "page" $ "item" .) }}</li>
+            {{- end }}
+          </ul>
+        </nav>
         <div class="site-menu__theme">
-          <p class="site-menu__eyebrow">Site</p>
+          <span class="site-menu__label" aria-hidden="true">Theme</span>
           {{ partial "header-controls.html" . }}
         </div>
-        <nav class="site-menu__links" aria-label="Primary">
-          {{- range $navigation.groups }}
-          <div class="site-menu__group">
-            <p class="site-menu__eyebrow">{{ .title }}</p>
-            <ul>
-              {{- range .items }}
-              <li>
-                <a href="{{ .url }}"{{ if eq $cur .url }} aria-current="page"{{ end }}>
-                  <strong>{{ .label }}</strong>
-                </a>
-              </li>
-              {{- end }}
-            </ul>
-          </div>
-          {{- end }}
-        </nav>
       </div>
     </div>
+    {{ partial "search-trigger.html" "desktop" }}
+    <button class="theme-flip" type="button" aria-label="Dark theme" title="Toggle theme" aria-pressed="false" data-theme-flip>
+      <svg class="theme-flip__sun" xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2"/><path d="M12 20v2"/><path d="m4.93 4.93 1.41 1.41"/><path d="m17.66 17.66 1.41 1.41"/><path d="M2 12h2"/><path d="M20 12h2"/><path d="m6.34 17.66-1.41 1.41"/><path d="m19.07 4.93-1.41 1.41"/></svg>
+      <svg class="theme-flip__moon" xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20.985 12.486A9 9 0 1 1 11.514 3.015a7 7 0 0 0 9.471 9.471Z"/></svg>
+    </button>
   </div>
 </header>

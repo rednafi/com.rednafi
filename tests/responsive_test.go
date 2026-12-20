@@ -211,6 +211,30 @@ func TestMobileHighlightedLineFullWidth(t *testing.T) {
 		"highlighted line should extend to the end of the code content")
 }
 
+// TestDiffRowsTintFullLine verifies added/removed diff rows tint the whole
+// code line, like highlighted lines, rather than only the text run.
+func TestDiffRowsTintFullLine(t *testing.T) {
+	t.Parallel()
+	page := newPage(t)
+	goto_(t, page, "/go/gofix/")
+
+	diffRows := page.Locator(".highlight .line:has(> .cl > :is(.gd, .gi))")
+	rows, err := diffRows.EvaluateAll(`lines => lines.map(line => {
+		const code = line.closest("code").getBoundingClientRect();
+		const box = line.getBoundingClientRect();
+		const bg = getComputedStyle(line).backgroundColor;
+		return bg !== "rgba(0, 0, 0, 0)" &&
+			box.left <= code.left + 1 && box.right >= code.right - 1;
+	})`)
+	require.NoError(t, err)
+	list, ok := rows.([]any)
+	require.True(t, ok)
+	require.NotEmpty(t, list, "gofix should render diff rows")
+	for i, row := range list {
+		assert.Equal(t, true, row, "diff row %d should tint the full line", i)
+	}
+}
+
 // TestMobileArticleBreadcrumbs verifies breadcrumbs are visible and properly
 // sized on mobile viewports.
 func TestMobileArticleBreadcrumbs(t *testing.T) {

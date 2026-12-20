@@ -72,7 +72,6 @@ jobs:
           pagefind_version=$(latest_npm pagefind)
           prettier_version=$(latest_npm prettier)
           sequoia_version=$(latest_npm sequoia-cli)
-          wrangler_version=$(latest_npm wrangler)
 
           update_ci_env HUGO_VERSION "${hugo_version}"
           update_ci_env NODE_VERSION "${node_version}"
@@ -82,9 +81,7 @@ jobs:
 
           update_make_var PAGEFIND_VERSION "${pagefind_version}"
           update_make_var PRETTIER_VERSION "${prettier_version}"
-          update_make_var WRANGLER_VERSION "${wrangler_version}"
 
-          perl -0pi -e "s/(defaultWrangler\\s*=\\s*\"npx -y wrangler@)[^\"]+(\")/\${1}${wrangler_version}\${2}/" scripts/media/main.go
           perl -0pi -e "s/(defaultCommand\\s*=\\s*\"npx -y sequoia-cli@)[^\"]+( publish\")/\${1}${sequoia_version}\${2}/" scripts/sequoia/main.go
 
           go get -u ./...

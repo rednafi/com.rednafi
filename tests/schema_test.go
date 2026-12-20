@@ -302,6 +302,15 @@ func TestBreadcrumbSchema(t *testing.T) {
 		assert.NotEmpty(t, article["name"])
 		assert.Equal(t, float64(3), article["position"])
 	})
+
+	t.Run("section crumb points at an indexable page in the sitemap", func(t *testing.T) {
+		items, _ := schema["itemListElement"].([]any)
+		require.Len(t, items, 3)
+		section, _ := items[1].(map[string]any)
+		assert.Equal(t, "https://rednafi.com/go/", section["item"])
+		assert.Contains(t, httpGet(t, baseURL+"/sitemap.xml"),
+			"<loc>https://rednafi.com/go/</loc>")
+	})
 }
 
 // TestOGImageDimensions verifies og:image includes width and height meta,
@@ -314,7 +323,7 @@ func TestOGImageDimensions(t *testing.T) {
 	t.Run("has og:image", func(t *testing.T) {
 		src, err := page.Locator(`meta[property="og:image"]`).GetAttribute("content")
 		require.NoError(t, err)
-		assert.Equal(t, "https://blob.rednafi.com/home/cover-39e2ac8de020.png", src)
+		assert.Equal(t, "https://blob.rednafi.com/home/cover-c28e16237e46.png", src)
 	})
 
 	t.Run("has og:image:width", func(t *testing.T) {

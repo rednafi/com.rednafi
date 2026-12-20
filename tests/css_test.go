@@ -1,6 +1,7 @@
 package site_test
 
 import (
+	"strconv"
 	"strings"
 	"testing"
 
@@ -37,15 +38,15 @@ func TestCSSVariablesDefinedInDark(t *testing.T) {
 	t.Parallel()
 	page := newPage(t)
 	goto_(t, page, "/")
-	require.NoError(t, themeButton(t, page, "dark").Click())
+	useTheme(t, page, "dark")
 
 	expectedDark := map[string]string{
-		"--bg":      "#141414",
-		"--text":    "#ededed",
-		"--code-bg": "#1c1c1c",
-		"--border":  "#2e2e2e",
-		"--link":    "#52a8ff",
-		"--visited": "#52a8ff",
+		"--bg":      "#1a2230",
+		"--text":    "#e4e8ef",
+		"--code-bg": "#212b3a",
+		"--border":  "#2c3747",
+		"--link":    "#6cb6ff",
+		"--visited": "#6cb6ff",
 	}
 
 	for v, expected := range expectedDark {
@@ -199,4 +200,111 @@ func TestFooterStylesAreScoped(t *testing.T) {
 	)
 	require.NoError(t, err)
 	assert.NotEqual(t, "center", articleAlign)
+}
+
+// TestFloatingSurfacesAreGlass verifies the More popover / mobile menu sheet and
+// the command palette panel use a translucent, blurred fill with a high enough
+// alpha to keep body-level contrast, plus a dark-theme top highlight.
+func TestFloatingSurfacesAreGlass(t *testing.T) {
+	t.Parallel()
+	page := newPage(t)
+	goto_(t, page, "/")
+
+	check := func(theme string) {
+		for _, sel := range []string{".site-menu", ".command-palette__dialog"} {
+			v, err := page.Evaluate(`sel => {
+				const c = getComputedStyle(document.querySelector(sel));
+				const alpha = c.backgroundColor.match(/\/\s*([\d.]+)\)$|rgba\([^)]*,\s*([\d.]+)\)$/);
+				return {
+					filter: c.backdropFilter || c.webkitBackdropFilter,
+					alpha: alpha ? Number(alpha[1] ?? alpha[2]) : 1,
+					shadow: c.boxShadow,
+				};
+			}`, sel)
+			require.NoError(t, err)
+			got := v.(map[string]any)
+			assert.Contains(t, got["filter"], "blur(16px)", "%s %s: backdrop blur", theme, sel)
+			alpha, _ := got["alpha"].(float64)
+			assert.Less(t, alpha, 1.0, "%s %s: fill should be translucent", theme, sel)
+			assert.GreaterOrEqual(t, alpha, 0.82, "%s %s: fill alpha keeps text contrast", theme, sel)
+			if theme == "dark" {
+				assert.Contains(t, got["shadow"], "rgba(255, 255, 255, 0.04)", "%s %s: top inner highlight", theme, sel)
+			}
+		}
+	}
+
+	check("light")
+	useTheme(t, page, "dark")
+	check("dark")
+}
+
+// TestQuietControls pins the hairline control language: pagination uses a
+// --border hairline and --radius with no hover lift (44px on phones), and the
+// TOC summary sits transparent on the page with the same hairline.
+func TestQuietControls(t *testing.T) {
+	t.Parallel()
+	const probe = `(el, token) => {
+		const p = document.createElement("span");
+		p.style.color = "var(" + token + ")";
+		document.body.append(p);
+		const value = getComputedStyle(p).color;
+		p.remove();
+		return value;
+	}`
+	for _, tc := range []struct {
+		width     int
+		minHeight float64
+	}{{1440, 32}, {390, 44}} {
+		page := newSizedPage(t, tc.width, 900)
+		goto_(t, page, "/")
+		link := page.Locator(".pagination a").First()
+		border, err := link.Evaluate(probe, "--border")
+		require.NoError(t, err)
+		got, err := link.Evaluate(`el => {
+			const c = getComputedStyle(el);
+			return [c.borderTopColor, c.borderTopLeftRadius, c.transitionProperty, el.getBoundingClientRect().height.toFixed(2)];
+		}`, nil)
+		require.NoError(t, err)
+		v := toStringSlice(got)
+		assert.Equal(t, border, v[0], "%d: pagination uses the --border hairline", tc.width)
+		assert.Equal(t, "6px", v[1], "%d: pagination uses --radius, not a pill", tc.width)
+		assert.NotContains(t, v[2], "transform", "%d: no hover lift", tc.width)
+		height, err := strconv.ParseFloat(v[3], 64)
+		require.NoError(t, err)
+		assert.GreaterOrEqual(t, height, tc.minHeight-0.5, "%d: pagination target height", tc.width)
+	}
+
+	page := newPage(t)
+	goto_(t, page, "/go/gofix/")
+	summary := page.Locator(".toc > summary")
+	border, err := summary.Evaluate(probe, "--border")
+	require.NoError(t, err)
+	got, err := summary.Evaluate(`el => {
+		const c = getComputedStyle(el);
+		return [c.backgroundColor, c.borderTopColor];
+	}`, nil)
+	require.NoError(t, err)
+	v := toStringSlice(got)
+	assert.Equal(t, "rgba(0, 0, 0, 0)", v[0], "TOC summary is transparent on the page")
+	assert.Equal(t, border, v[1], "TOC summary keeps the --border hairline")
+}
+
+// TestHomeHoverHasNoLift verifies the hero CTAs and connect icons change colour
+// or fill on hover without moving.
+func TestHomeHoverHasNoLift(t *testing.T) {
+	t.Parallel()
+	page := newSizedPage(t, 1440, 900)
+	goto_(t, page, "/")
+	for _, sel := range []string{".hero__cta", ".connect-icons a"} {
+		el := page.Locator(sel).First()
+		top := func() float64 {
+			v, err := el.Evaluate(`el => el.getBoundingClientRect().top`, nil)
+			require.NoError(t, err)
+			return toFloat(v)
+		}
+		before := top()
+		require.NoError(t, el.Hover())
+		page.WaitForTimeout(300)
+		assert.InDelta(t, before, top(), 0.01, "%s should not move on hover", sel)
+	}
 }

@@ -1,7 +1,7 @@
 ;(function () {
   var dialog = document.querySelector("[data-command-palette]")
   var panel = dialog && dialog.querySelector(".command-palette__dialog")
-  var trigger = document.querySelector("[data-command-open]")
+  var triggers = document.querySelectorAll("[data-command-open]")
   var input = dialog && dialog.querySelector("[data-command-input]")
   var results = dialog && dialog.querySelector("[data-command-results]")
   var label = dialog && dialog.querySelector("[data-command-group-label]")
@@ -11,7 +11,7 @@
   if (
     !dialog ||
     !panel ||
-    !trigger ||
+    !triggers.length ||
     !input ||
     !results ||
     !label ||
@@ -250,15 +250,23 @@
     input.value = ""
     showQuickLinks()
     dialog.showModal()
-    trigger.setAttribute("aria-expanded", "true")
+    setExpanded(true)
     input.focus()
+  }
+
+  function setExpanded(open) {
+    triggers.forEach(function (trigger) {
+      trigger.setAttribute("aria-expanded", String(open))
+    })
   }
 
   function closePalette() {
     if (dialog.open) dialog.close()
   }
 
-  trigger.addEventListener("click", openPalette)
+  triggers.forEach(function (trigger) {
+    trigger.addEventListener("click", openPalette)
+  })
   dialog.querySelector("[data-command-close]").addEventListener("click", closePalette)
   dialog.addEventListener("click", function (event) {
     if (event.target === dialog) closePalette()
@@ -267,7 +275,7 @@
     clearTimeout(timer)
     sequence += 1
     input.value = ""
-    trigger.setAttribute("aria-expanded", "false")
+    setExpanded(false)
     if (lastFocus && lastFocus.focus) lastFocus.focus()
   })
   input.addEventListener("input", function () {

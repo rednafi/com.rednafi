@@ -1,0 +1,15 @@
+{{- /* The header search button, rendered twice so DOM order matches each layout's
+       visual order. Context is the modifier class: "touch" or "desktop". */ -}}
+<button
+  class="command-trigger command-trigger--{{ . }}"
+  type="button"
+  aria-label="Open search"
+  title="Search (/)"
+  aria-haspopup="dialog"
+  aria-controls="command-palette"
+  aria-expanded="false"
+  aria-keyshortcuts="/"
+  data-command-open
+>
+  <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m21 21-4.3-4.3"/></svg>
+</button>

@@ -239,7 +239,7 @@ func TestAlertRendering(t *testing.T) {
 		}
 
 		checkColors("light")
-		require.NoError(t, themeButton(t, page, "dark").Click())
+		useTheme(t, page, "dark")
 		checkColors("dark")
 	})
 }
@@ -344,12 +344,30 @@ func TestTableRendering(t *testing.T) {
 	require.NoError(t, err)
 	require.Greater(t, count, 0, "page should contain a table")
 
-	t.Run("table is full width", func(t *testing.T) {
-		width, err := table.First().Evaluate(
-			`el => getComputedStyle(el).width`, nil,
-		)
+	t.Run("table and its rows span the reading column", func(t *testing.T) {
+		// A display:block table shrink-wraps its rows, leaving header and row
+		// dividers short of the table's own border on wide screens.
+		widths, err := table.First().Evaluate(`el => {
+			const col = el.closest(".article-content").getBoundingClientRect().width;
+			const row = el.querySelector("tr").getBoundingClientRect().width + 2;
+			return [col, el.getBoundingClientRect().width, row];
+		}`, nil)
 		require.NoError(t, err)
-		assert.NotEmpty(t, width, "table should have computed width")
+		w := toFloat64Slice(widths)
+		assert.InDelta(t, w[0], w[1], 0.5, "table should fill the column")
+		assert.InDelta(t, w[1], w[2], 0.5, "rows should fill the table")
+	})
+
+	t.Run("wide tables scroll inside their wrapper on phones", func(t *testing.T) {
+		phone := newSizedPage(t, 320, 700)
+		goto_(t, phone, "/go/testing-unary-grpc-services/")
+		state, err := phone.Locator(".article-content .table-scroll").First().Evaluate(`el => [
+			getComputedStyle(el).overflowX,
+			el.scrollWidth > el.clientWidth,
+			document.documentElement.scrollWidth <= innerWidth,
+		].join(" ")`, nil)
+		require.NoError(t, err)
+		assert.Equal(t, "auto true true", state)
 	})
 
 	t.Run("table is a rounded Geist data-table", func(t *testing.T) {
@@ -548,7 +566,7 @@ func TestSyntaxHighlightingDarkTheme(t *testing.T) {
 	require.NotNil(t, lightColor)
 
 	// Switch to dark theme
-	require.NoError(t, themeButton(t, page, "dark").Click())
+	useTheme(t, page, "dark")
 
 	// Get keyword color in dark theme
 	darkColor, err := page.Evaluate(
@@ -566,6 +584,6 @@ func TestSyntaxHighlightingDarkTheme(t *testing.T) {
 
 	assert.Equal(t, "rgb(179, 29, 40)", lightColor,
 		"light keyword should be the AA-darkened Primer red #b31d28")
-	assert.Equal(t, "rgb(255, 123, 114)", darkColor,
-		"dark keyword should be Primer dark red #ff7b72")
+	assert.Equal(t, "rgb(255, 147, 140)", darkColor,
+		"dark keyword should be the AA-lightened Primer red #ff938c")
 }

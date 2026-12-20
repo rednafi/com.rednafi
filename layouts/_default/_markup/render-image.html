@@ -1,8 +1,9 @@
 {{- $u := urls.Parse .Destination -}}
 {{- $siteURL := urls.Parse site.BaseURL -}}
 {{- $isExternal := and $u.IsAbs (ne $u.Host $siteURL.Host) -}}
-{{- /* author attrs win; else read intrinsic dims from the remote at build time.
-       svg + failed fetches degrade to dimensionless, never a broken build. */ -}}
+{{- /* author attrs win; else read intrinsic dims from the remote at build time
+       (raster: decoded size; svg: its viewBox). Failed fetches degrade to
+       dimensionless, never a broken build. */ -}}
 {{- $w := .Attributes.width -}}
 {{- $h := .Attributes.height -}}
 {{- if and (not $w) (not $h) $u.IsAbs -}}
@@ -11,7 +12,12 @@
     {{- with .Err -}}
       {{- warnf "render-image: could not fetch %s: %s" $dest . -}}
     {{- else with .Value -}}
-      {{- if and (eq .MediaType.MainType "image") (ne .MediaType.SubType "svg") -}}
+      {{- if eq .MediaType.SubType "svg" -}}
+        {{- with findRESubmatch `<svg\b[^>]*?\sviewBox=["']\s*[-\d.]+[\s,]+[-\d.]+[\s,]+([\d.]+)[\s,]+([\d.]+)` .Content 1 -}}
+          {{- $w = index . 0 1 | float | math.Round | int -}}
+          {{- $h = index . 0 2 | float | math.Round | int -}}
+        {{- end -}}
+      {{- else if eq .MediaType.MainType "image" -}}
         {{- $w = .Width -}}
         {{- $h = .Height -}}
       {{- end -}}

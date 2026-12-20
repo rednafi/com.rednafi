@@ -1,7 +1,9 @@
 package site_test
 
 import (
+	"strings"
 	"testing"
+	"time"
 
 	"github.com/stretchr/testify/assert"
 	"github.com/stretchr/testify/require"
@@ -108,44 +110,24 @@ func TestArticleLinkUnderlineAnimation(t *testing.T) {
 	})
 }
 
-// TestTagPillStyling verifies tag pills on article pages have the expected
-// pill-shaped styling (rounded corners, background, border).
-func TestTagPillStyling(t *testing.T) {
+// TestTagChipStyling verifies article tags are soft chips: a translucent
+// --surface-2 fill at rest that turns solid on hover, with no border (shape and
+// tap targets are pinned in TestPostTagChips).
+func TestTagChipStyling(t *testing.T) {
 	t.Parallel()
 	page := newPage(t)
 	goto_(t, page, "/go/anemic-stack-traces/")
 
-	tags := page.Locator("ul.post-tags a")
-	count, err := tags.Count()
-	require.NoError(t, err)
-	if count == 0 {
-		t.Skip("no tags on this page")
+	tag := page.Locator("ul.post-tags a").First()
+	fill := func() string {
+		bg, err := tag.Evaluate(`el => getComputedStyle(el).backgroundColor`, nil)
+		require.NoError(t, err)
+		s, _ := bg.(string)
+		return s
 	}
-
-	tag := tags.First()
-
-	t.Run("uses the shared text-action pill radius", func(t *testing.T) {
-		radius, err := tag.Evaluate(
-			`el => getComputedStyle(el).borderTopLeftRadius`, nil,
-		)
-		require.NoError(t, err)
-		assert.Equal(t, "9999px", radius, "tags should match the site's rounded text actions")
-	})
-
-	t.Run("has a quiet transparent background", func(t *testing.T) {
-		bg, err := tag.Evaluate(
-			`el => getComputedStyle(el).backgroundColor`, nil,
-		)
-		require.NoError(t, err)
-		assert.Equal(t, "rgba(0, 0, 0, 0)", bg,
-			"tag pills should use their border, not a heavy resting fill")
-	})
-
-	t.Run("has border", func(t *testing.T) {
-		borderStyle, err := tag.Evaluate(
-			`el => getComputedStyle(el).borderStyle`, nil,
-		)
-		require.NoError(t, err)
-		assert.Equal(t, "solid", borderStyle, "tag pill should have solid border")
-	})
+	assert.Regexp(t, `/ 0\.6\d*\)$`, fill(), "resting chip uses a 60-69% --surface-2 fill")
+	require.NoError(t, tag.Hover())
+	require.Eventually(t, func() bool {
+		return !strings.Contains(fill(), "/")
+	}, 2*time.Second, 50*time.Millisecond, "hover turns the chip fill solid")
 }

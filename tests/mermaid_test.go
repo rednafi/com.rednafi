@@ -150,7 +150,7 @@ func TestMermaidPagesRenderAndRerender(t *testing.T) {
 			require.NoError(t, err)
 			assert.Equal(t, tc.BlockCount, svgCount, "each Mermaid block should render to SVG")
 
-			require.NoError(t, themeButton(t, page, "dark").Click())
+			useTheme(t, page, "dark")
 
 			_, err = page.WaitForFunction(
 				`() => document.documentElement.getAttribute('data-theme') === 'dark' &&
@@ -168,7 +168,7 @@ func TestMermaidPagesRenderAndRerender(t *testing.T) {
 			require.NoError(t, err)
 			assert.Equal(t, "dark", darkTheme)
 
-			require.NoError(t, themeButton(t, page, "light").Click())
+			useTheme(t, page, "light")
 
 			_, err = page.WaitForFunction(
 				`() => document.documentElement.getAttribute('data-theme') === 'light' &&

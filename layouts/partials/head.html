@@ -7,14 +7,20 @@
 {{- $aboutURL := "about/" | absURL }}
 {{- $isArticlePage := and .IsPage (or (in site.Params.mainSections .Section) (eq site.Params.notesSection .Section)) }}
 {{- $pageImages := .Params.images | default site.Params.images }}
-{{- $isPaginatedHome := false }}
+{{- /* Same paginators list.html renders; taxonomy pages never paginate. */}}
+{{- $pageNumber := 1 }}
 {{- if .IsHome }}
-{{- $pages := partial "home-pages.html" . }}
-{{- $homePaginator := .Paginate $pages }}
-{{- $isPaginatedHome = gt $homePaginator.PageNumber 1 }}
+{{- $pageNumber = (.Paginate (partial "home-pages.html" .)).PageNumber }}
+{{- else if in (slice "section" "term") .Kind }}
+{{- $pageNumber = .Paginator.PageNumber }}
 {{- end }}
-{{- $isIndexablePage := or (and .IsHome (not $isPaginatedHome)) $isArticlePage .Params.profilePage .Params.indexable }}
-{{- $pageTitle := cond .IsHome site.Title (printf "%s | %s" .Title site.Title) }}
+{{- $isPaginated := gt $pageNumber 1 }}
+{{- $isIndexablePage := partial "indexable.html" (dict "page" . "paged" $isPaginated) }}
+{{- $titleBase := cond .IsHome site.Title .Title }}
+{{- if $isPaginated }}{{ $titleBase = printf "%s — Page %d" $titleBase $pageNumber }}{{ end }}
+{{- $pageTitle := cond .IsHome $titleBase (printf "%s | %s" $titleBase site.Title) }}
+{{- /* drop the site suffix when it would push the title past ~60 chars, where search results truncate */}}
+{{- if gt (strings.RuneCount $pageTitle) 60 }}{{ $pageTitle = $titleBase }}{{ end }}
 
 {{- /* Title */ -}}
 <title>{{ $pageTitle }}</title>
@@ -36,7 +42,7 @@
 <link rel="canonical" href="{{ .Params.canonicalURL | default .Permalink }}">
 {{- if not (hugo.IsProduction | or (eq site.Params.env "production")) }}
 <meta name="robots" content="noindex, nofollow">
-{{- else if and $isIndexablePage (not .Params.robotsNoIndex) (ne .Kind "404") }}
+{{- else if $isIndexablePage }}
 <meta name="robots" content="index, follow">
 {{- else }}
 <meta name="robots" content="noindex, follow">
@@ -77,9 +83,9 @@
 <link rel="icon" type="image/png" href="{{ printf "%s?v=%d" $png $pngV | safeURL }}">
 <link rel="apple-touch-icon" href="{{ printf "%s?v=%d" $png $pngV | safeURL }}">
 <meta name="color-scheme" content="light dark">
-<meta name="theme-color" content="#fafafa" data-theme-color>
-<meta name="theme-color" content="#fafafa" media="(prefers-color-scheme: light)">
-<meta name="theme-color" content="#141414" media="(prefers-color-scheme: dark)">
+<meta name="theme-color" content="#f8f9fb" data-theme-color>
+<meta name="theme-color" content="#f8f9fb" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#1a2230" media="(prefers-color-scheme: dark)">
 
 {{- /* RSS */ -}}
 {{- $siteRSS := "index.xml" | absURL }}
@@ -110,7 +116,7 @@
 {{- /* Open Graph */ -}}
 {{- $iso8601 := "2006-01-02T15:04:05-07:00" }}
 {{- if hugo.IsProduction | or (eq site.Params.env "production") }}
-<meta property="og:title" content="{{ if .IsHome }}{{ $pageTitle }}{{ else }}{{ .Title }}{{ end }}">
+<meta property="og:title" content="{{ $titleBase }}">
 <meta property="og:description" content="{{ $desc }}">
 <meta property="og:type" content="{{ if $isArticlePage }}article{{ else if .Params.profilePage }}profile{{ else }}website{{ end }}">
 <meta property="og:url" content="{{ .Permalink }}">
@@ -157,7 +163,7 @@
 {{- /* Schema.org JSON-LD */ -}}
 {{- $websiteId := printf "%s#website" $homeURL }}
 {{- $personId := printf "%s#person" $homeURL }}
-{{- if and .IsHome (not $isPaginatedHome) }}
+{{- if and .IsHome (not $isPaginated) }}
 {{- $person := partial "schema-person.html" (dict "@type" "Person" "name" site.Params.author "url" $aboutURL) }}
 {{- $website := dict "@type" "WebSite" "@id" $websiteId "name" site.Title "alternateName" site.Params.schema.websiteAlternateName "url" site.BaseURL "description" site.Params.description "inLanguage" site.Language.Lang "author" (dict "@id" $personId) "publisher" (dict "@id" $personId) }}
 {{- $recentListId := printf "%s#recent-writing" $homeURL }}
@@ -192,7 +198,7 @@
 {{- /* BreadcrumbList JSON-LD */ -}}
 {{- if and $isArticlePage .Section }}
 {{- /* humanized section label ("Go", "JavaScript") — this is the crumb Google shows */}}
-{{- $sectionLabel := replace (replace (replace (humanize .Section) "Javascript" "JavaScript") "Typescript" "TypeScript") "Ai" "AI" }}
+{{- $sectionLabel := partial "section-label.html" .Section }}
 {{- $items := slice (dict "@type" "ListItem" "position" 1 "name" "Home" "item" site.BaseURL) (dict "@type" "ListItem" "position" 2 "name" $sectionLabel "item" (printf "%s/" .Section | absURL)) (dict "@type" "ListItem" "position" 3 "name" .Title) }}
 {{- $bc := dict "@context" "https://schema.org" "@type" "BreadcrumbList" "itemListElement" $items }}
 {{ printf `<script type="application/ld+json">%s</script>` ($bc | jsonify) | safeHTML }}

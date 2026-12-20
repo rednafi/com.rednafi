@@ -112,40 +112,6 @@ func TestTOCExpandCollapse(t *testing.T) {
 	})
 }
 
-// TestBackToTopVisibility verifies the back-to-top button stays keyboard
-// reachable while scrolled down and hides only when returning near the top.
-func TestBackToTopVisibility(t *testing.T) {
-	t.Parallel()
-	page := newPage(t)
-	goto_(t, page, "/archive/")
-
-	btn := page.Locator("a.back-to-top")
-
-	// Scroll down to trigger visibility
-	_, err := page.Evaluate(`() => window.scrollTo(0, 500)`)
-	require.NoError(t, err)
-	time.Sleep(300 * time.Millisecond)
-
-	hasVisible, err := btn.Evaluate(`el => el.classList.contains("visible")`, nil)
-	require.NoError(t, err)
-	assert.True(t, hasVisible.(bool), "should be visible after scroll")
-
-	// It should not disappear while the user is still scrolled down.
-	time.Sleep(2 * time.Second)
-
-	hasVisible, err = btn.Evaluate(`el => el.classList.contains("visible")`, nil)
-	require.NoError(t, err)
-	assert.True(t, hasVisible.(bool), "should stay visible while scrolled down")
-
-	_, err = page.Evaluate(`() => window.scrollTo(0, 0)`)
-	require.NoError(t, err)
-	time.Sleep(300 * time.Millisecond)
-
-	hasVisible, err = btn.Evaluate(`el => el.classList.contains("visible")`, nil)
-	require.NoError(t, err)
-	assert.False(t, hasVisible.(bool), "should hide near the top")
-}
-
 // TestBreadcrumbsOnDifferentPages verifies breadcrumb navigation renders
 // correctly across different page types (articles, sections).
 func TestBreadcrumbsOnDifferentPages(t *testing.T) {
@@ -198,14 +164,14 @@ func TestPostListHoverCSS(t *testing.T) {
 	})
 
 	t.Run("rows are separated by a hairline", func(t *testing.T) {
-		// A top border sits between siblings (.post + .post): the first row has
-		// none, the second carries a solid hairline.
-		borderStyle, err := page.Locator(".post-list .post").Nth(1).Evaluate(
-			`el => getComputedStyle(el).borderTopStyle`, nil,
+		// A top border sits between siblings (.post + .post). On home page 1 the
+		// featured card's own edge separates it, so the hairline starts after it.
+		borders, err := page.Locator(".post-list .post").EvaluateAll(
+			`els => els.slice(0, 3).map(el => getComputedStyle(el).borderTopStyle)`,
 		)
 		require.NoError(t, err)
-		assert.Equal(t, "solid", borderStyle,
-			"rows after the first should have a solid top hairline")
+		assert.Equal(t, []string{"none", "none", "solid"}, toStringSlice(borders),
+			"rows after the one following the featured card carry a solid top hairline")
 	})
 
 	t.Run("meta line is a kicker above the title", func(t *testing.T) {
@@ -233,7 +199,7 @@ func TestDarkThemeCodeBackground(t *testing.T) {
 	require.NoError(t, err)
 
 	// Switch to dark
-	require.NoError(t, themeButton(t, page, "dark").Click())
+	useTheme(t, page, "dark")
 
 	// Get the --code-bg variable value in dark theme
 	darkCodeBg, err := page.Evaluate(
@@ -244,7 +210,7 @@ func TestDarkThemeCodeBackground(t *testing.T) {
 	assert.NotEqual(t, lightCodeBg, darkCodeBg,
 		"--code-bg should differ between light (%v) and dark (%v) themes",
 		lightCodeBg, darkCodeBg)
-	assert.Equal(t, "#1c1c1c", darkCodeBg)
+	assert.Equal(t, "#212b3a", darkCodeBg)
 }
 
 // TestCopyCodeButton verifies the code-block copy button copies the block's

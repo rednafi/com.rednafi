@@ -1,59 +1,9 @@
-.command-trigger {
-  height: 32px;
-  min-height: 32px;
-  padding: 3px 3px 3px 11px;
-  display: inline-flex;
-  align-items: center;
-  gap: 10px;
-  color: var(--muted);
-  background: var(--surface);
-  border: 1px solid var(--border);
-  border-radius: var(--radius-pill);
-  font: inherit;
-  font-size: var(--fs-sm);
-  line-height: var(--lh-compact);
-  cursor: pointer;
-  transition: var(--transition-control);
-
-  & > svg {
-    width: 16px;
-    height: 16px;
-    flex: none;
-  }
-
-  &:hover {
-    color: var(--text);
-    background: var(--surface-2);
-    border-color: var(--border-strong);
-  }
-
-  @media (width >= 961px) {
-    font-size: var(--fs-base);
-    line-height: 24px;
-  }
-
-  @media (width <= 1023px) {
-    width: 44px;
-    height: 44px;
-    min-height: 44px;
-    margin-block: -6px;
-    padding: 0;
-    justify-content: center;
-    background: transparent;
-    border-color: transparent;
-
-    :is(.command-trigger__label, kbd) {
-      display: none;
-    }
-  }
-}
-
-:is(.command-trigger, .command-palette__close):focus-visible {
+.command-palette__close:focus-visible {
   outline: none;
   box-shadow: var(--ring);
 }
 
-:is(.command-trigger, .command-palette) kbd {
+.command-palette kbd {
   min-width: 22px;
   height: 22px;
   padding: 0 6px;
@@ -113,10 +63,12 @@ body:has(.command-palette[open]) {
   flex-direction: column;
   overflow: hidden;
   color: var(--text);
-  background: var(--bg-2);
+  background: var(--glass);
+  -webkit-backdrop-filter: var(--glass-blur);
+  backdrop-filter: var(--glass-blur);
   border: 1px solid var(--border-strong);
   border-radius: var(--radius-lg);
-  box-shadow: var(--shadow-dialog);
+  box-shadow: var(--glass-edge), var(--shadow-dialog);
 }
 
 .command-palette__search {

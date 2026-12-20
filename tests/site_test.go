@@ -76,15 +76,29 @@ func newPage(t *testing.T) playwright.Page {
 	return page
 }
 
-// themeButton reveals the nav menu panel and returns the theme toggle for the given variant
-// ("light"/"dark"/"system"). Idempotent: safe to call repeatedly.
+// useTheme switches a desktop page to the "light" or "dark" theme by clicking
+// the header flip button when the theme differs. Idempotent.
+func useTheme(t *testing.T, page playwright.Page, variant string) {
+	t.Helper()
+	require.Contains(t, []string{"light", "dark"}, variant)
+	current, err := page.Locator("html").GetAttribute("data-theme")
+	require.NoError(t, err)
+	if current != variant {
+		require.NoError(t, page.Locator("[data-theme-flip]").Click())
+	}
+}
+
+// themeButton returns the menu's theme radio for the given variant
+// ("light"/"dark"/"system"), revealing the menu first. The menu exists only
+// below 1024px; desktop has the flip button instead. Idempotent.
 func themeButton(t *testing.T, page playwright.Page, variant string) playwright.Locator {
 	t.Helper()
 	_, err := page.Evaluate(`() => {
-		const m = document.querySelector('[data-nav-menu]');
 		const b = document.querySelector('[data-nav-toggle]');
-		if (m) { m.hidden = false; m.classList.add('is-open'); }
-		if (b) b.setAttribute('aria-expanded', 'true');
+		if (!b || !b.checkVisibility()) return;
+		const m = document.querySelector('[data-nav-menu]');
+		m.hidden = false; m.classList.add('is-open');
+		b.setAttribute('aria-expanded', 'true');
 	}`)
 	require.NoError(t, err)
 	return page.Locator("button[data-theme-set='" + variant + "']")
@@ -93,8 +107,14 @@ func themeButton(t *testing.T, page playwright.Page, variant string) playwright.
 // newMobilePage creates a page with a mobile viewport.
 func newMobilePage(t *testing.T) playwright.Page {
 	t.Helper()
+	return newSizedPage(t, 390, 844)
+}
+
+// newSizedPage creates a page with the given viewport.
+func newSizedPage(t *testing.T, width, height int) playwright.Page {
+	t.Helper()
 	ctx, err := browser.NewContext(playwright.BrowserNewContextOptions{
-		Viewport: &playwright.Size{Width: 390, Height: 844},
+		Viewport: &playwright.Size{Width: width, Height: height},
 	})
 	require.NoError(t, err)
 	t.Cleanup(func() { ctx.Close() })
@@ -145,7 +165,7 @@ func TestBaseLayout(t *testing.T) {
 		require.NoError(t, err)
 		assert.Equal(t, "Redowan's Reflections", title)
 
-		toggleVisible, err := themeButton(t, page, "dark").IsVisible()
+		toggleVisible, err := page.Locator("[data-theme-flip]").IsVisible()
 		require.NoError(t, err)
 		assert.True(t, toggleVisible)
 	})
@@ -162,22 +182,6 @@ func TestBaseLayout(t *testing.T) {
 		assert.Contains(t, hrefList, "/blogroll/")
 		assert.Contains(t, hrefList, "/maxims/")
 		assert.Contains(t, hrefList, "/tags/")
-
-		footerText, err := page.Locator(".site-footer").Evaluate(
-			`el => el.innerText.replace(/\s+/g, " ").trim()`,
-			nil,
-		)
-		require.NoError(t, err)
-		assert.Contains(t, footerText, "BLOGROLL \u00b7 MAXIMS \u00b7 TAGS")
-	})
-
-	t.Run("has back-to-top button with aria-label", func(t *testing.T) {
-		page := newPage(t)
-		goto_(t, page, "/")
-		btn := page.Locator("a.back-to-top")
-		label, err := btn.GetAttribute("aria-label")
-		require.NoError(t, err)
-		assert.Equal(t, "Back to top", label)
 	})
 
 }
@@ -276,6 +280,25 @@ func TestHomepage(t *testing.T) {
 		)
 		require.NoError(t, err)
 		assert.Equal(t, "none", marker)
+		assert.Zero(t, locatorCount(t, page.Locator(`.pagination a[href="/archive/"]`)),
+			"only home page 1 adds the archive link")
+	})
+
+	t.Run("home page 1 links the archive from the pagination row", func(t *testing.T) {
+		page := newPage(t)
+		goto_(t, page, "/")
+
+		assert.Zero(t, locatorCount(t, page.Locator(".recent-writing__head a")),
+			"the Recent writing heading stands alone")
+		all := page.Locator(`nav.pagination a[href="/archive/"]`)
+		require.Equal(t, 1, locatorCount(t, all))
+		assert.Equal(t, "All posts", locatorText(t, all))
+
+		featured := page.Locator(".recent-writing--featured .post").First()
+		marker, err := featured.Evaluate(
+			`post => getComputedStyle(post, "::after").content`, nil)
+		require.NoError(t, err)
+		assert.Equal(t, "none", marker, "the featured card has no ghost numeral")
 	})
 }
 
@@ -295,14 +318,14 @@ func TestThemeToggle(t *testing.T) {
 	t.Run("clicking toggle switches to dark", func(t *testing.T) {
 		page := newPage(t)
 		goto_(t, page, "/")
-		require.NoError(t, themeButton(t, page, "dark").Click())
+		useTheme(t, page, "dark")
 		theme, err := page.Locator("html").GetAttribute("data-theme")
 		require.NoError(t, err)
 		assert.Equal(t, "dark", theme)
 	})
 
 	t.Run("active dark choice is idempotent", func(t *testing.T) {
-		page := newPage(t)
+		page := newMobilePage(t)
 		goto_(t, page, "/")
 		require.NoError(t, themeButton(t, page, "dark").Click())
 		require.NoError(t, themeButton(t, page, "dark").Click())
@@ -314,7 +337,7 @@ func TestThemeToggle(t *testing.T) {
 	t.Run("persists across navigation via localStorage", func(t *testing.T) {
 		page := newPage(t)
 		goto_(t, page, "/")
-		require.NoError(t, themeButton(t, page, "dark").Click())
+		useTheme(t, page, "dark")
 
 		stored, err := page.Evaluate(`() => localStorage.getItem("theme")`)
 		require.NoError(t, err)
@@ -362,38 +385,36 @@ func TestThemeToggle(t *testing.T) {
 
 }
 
+// TestBackToTop verifies the footer's "Back to top" link is a plain anchor:
+// it works with JavaScript off and nothing floats over the page while reading.
 func TestBackToTop(t *testing.T) {
 	t.Parallel()
-	t.Run("hidden initially, appears on scroll", func(t *testing.T) {
-		page := newPage(t)
-		goto_(t, page, "/archive/")
-		btn := page.Locator("a.back-to-top")
+	ctx, err := browser.NewContext(playwright.BrowserNewContextOptions{JavaScriptEnabled: new(false)})
+	require.NoError(t, err)
+	t.Cleanup(func() { ctx.Close() })
+	page, err := ctx.NewPage()
+	require.NoError(t, err)
+	goto_(t, page, "/archive/")
 
-		hasClass, err := btn.Evaluate(`el => el.classList.contains("visible")`, nil)
-		require.NoError(t, err)
-		assert.False(t, hasClass.(bool))
+	top, err := page.Evaluate(`() => {
+		const id = document.body.id;
+		const pos = getComputedStyle(document.querySelector(".footer-top")).position;
+		return id + " " + pos;
+	}`)
+	require.NoError(t, err)
+	assert.Equal(t, "top static", top, "body carries the #top anchor; the link sits in flow")
 
-		_, err = page.Evaluate(`() => window.scrollTo(0, 500)`)
-		require.NoError(t, err)
-		time.Sleep(300 * time.Millisecond)
+	assert.Zero(t, locatorCount(t, page.Locator(".back-to-top")), "the floating FAB is gone")
+	link := page.Locator(".footer-byline a.footer-top")
+	assert.Contains(t, locatorText(t, link), "Back to top")
+	require.NoError(t, link.ScrollIntoViewIfNeeded())
+	scrolled, err := page.Evaluate(`() => window.scrollY`)
+	require.NoError(t, err)
+	require.Greater(t, toFloat(scrolled), 0.0, "archive should scroll to reach the footer")
 
-		hasClass, err = btn.Evaluate(`el => el.classList.contains("visible")`, nil)
-		require.NoError(t, err)
-		assert.True(t, hasClass.(bool))
-	})
-
-	t.Run("clicking scrolls to top", func(t *testing.T) {
-		page := newPage(t)
-		goto_(t, page, "/archive/")
-		_, err := page.Evaluate(`() => window.scrollTo(0, 500)`)
-		require.NoError(t, err)
-		time.Sleep(300 * time.Millisecond)
-		require.NoError(t, page.Locator("a.back-to-top").Click())
-		time.Sleep(500 * time.Millisecond)
-		scrollY, err := page.Evaluate(`() => window.scrollY`)
-		require.NoError(t, err)
-		assert.EqualValues(t, 0, scrollY)
-	})
+	require.NoError(t, link.Click())
+	_, err = page.WaitForFunction(`() => window.scrollY === 0`, nil)
+	require.NoError(t, err, "the #top anchor should scroll back without JavaScript")
 }
 
 // ---------- SEO & Meta Tags ----------
@@ -452,11 +473,11 @@ func TestSEOHomepage(t *testing.T) {
 	t.Run("theme-color meta", func(t *testing.T) {
 		light, err := page.Locator(`meta[name="theme-color"][media*="light"]`).GetAttribute("content")
 		require.NoError(t, err)
-		assert.Equal(t, "#fafafa", light)
+		assert.Equal(t, "#f8f9fb", light)
 
 		dark, err := page.Locator(`meta[name="theme-color"][media*="dark"]`).GetAttribute("content")
 		require.NoError(t, err)
-		assert.Equal(t, "#141414", dark)
+		assert.Equal(t, "#1a2230", dark)
 	})
 
 	t.Run("favicon links", func(t *testing.T) {
@@ -476,13 +497,7 @@ func TestSEOArticle(t *testing.T) {
 	page := newPage(t)
 	goto_(t, page, article)
 
-	t.Run("title includes site name", func(t *testing.T) {
-		title, err := page.Title()
-		require.NoError(t, err)
-		assert.Contains(t, title, "Redowan's Reflections")
-		assert.Greater(t, len(title), 20)
-	})
-
+	// <title> suffix rules: TestPaginatedListTitles (frontmatter_test.go)
 	t.Run("og:type is article", func(t *testing.T) {
 		ogType, err := page.Locator(`meta[property="og:type"]`).GetAttribute("content")
 		require.NoError(t, err)
@@ -708,19 +723,38 @@ func TestArchive(t *testing.T) {
 	})
 }
 
+// TestListMetaIsMuted keeps list dates and categories in --muted so titles lead,
+// while the featured card keeps its own inverted colours.
+func TestListMetaIsMuted(t *testing.T) {
+	t.Parallel()
+	page := newPage(t)
+	goto_(t, page, "/")
+	got, err := page.Evaluate(`() => {
+		const probe = document.createElement("span");
+		probe.style.color = "var(--muted)";
+		document.body.append(probe);
+		const muted = getComputedStyle(probe).color;
+		probe.remove();
+		const color = sel => getComputedStyle(document.querySelector(sel)).color;
+		const plain = ".post-list .post:nth-child(2) ";
+		return [
+			String(color(plain + ".date") === muted),
+			String(color(plain + ".post-cat") === muted),
+			String(color(".post-list .post:first-child .date") !== muted),
+		];
+	}`)
+	require.NoError(t, err)
+	assert.Equal(t, []string{"true", "true", "true"}, toStringSlice(got),
+		"list date and category are --muted; the featured card keeps its own colours")
+}
+
 func TestTagsPage(t *testing.T) {
 	t.Parallel()
 	page := newPage(t)
 	goto_(t, page, "/tags/")
 
-	t.Run("lists tags", func(t *testing.T) {
-		count, err := page.Locator(".tag-cloud a").Count()
-		require.NoError(t, err)
-		assert.Greater(t, count, 0)
-	})
-
 	t.Run("tag links resolve", func(t *testing.T) {
-		hrefs, err := page.Locator(".tag-cloud a").EvaluateAll(
+		hrefs, err := page.Locator(".tag-index a").EvaluateAll(
 			`els => els.slice(0, 5).map(e => e.getAttribute("href"))`,
 		)
 		require.NoError(t, err)
@@ -901,7 +935,13 @@ func TestSemanticHTML(t *testing.T) {
 	t.Run("theme toggle has aria-label", func(t *testing.T) {
 		page := newPage(t)
 		goto_(t, page, "/")
-		label, err := themeButton(t, page, "dark").GetAttribute("aria-label")
+		label, err := page.Locator("[data-theme-flip]").GetAttribute("aria-label")
+		require.NoError(t, err)
+		assert.Equal(t, "Dark theme", label, "aria-pressed reads as dark theme on/off")
+
+		mobile := newMobilePage(t)
+		goto_(t, mobile, "/")
+		label, err = themeButton(t, mobile, "dark").GetAttribute("aria-label")
 		require.NoError(t, err)
 		assert.Equal(t, "Use dark theme", label)
 	})
@@ -923,7 +963,7 @@ func TestSemanticHTML(t *testing.T) {
 	t.Run("keyboard: theme toggle accessible", func(t *testing.T) {
 		page := newPage(t)
 		goto_(t, page, "/")
-		require.NoError(t, themeButton(t, page, "dark").Focus())
+		require.NoError(t, page.Locator("[data-theme-flip]").Focus())
 		require.NoError(t, page.Keyboard().Press("Enter"))
 		theme, err := page.Locator("html").GetAttribute("data-theme")
 		require.NoError(t, err)
@@ -1020,7 +1060,7 @@ func TestPrintStyles(t *testing.T) {
 		Media: playwright.MediaPrint,
 	}))
 
-	for _, sel := range []string{".site-header", ".site-footer", ".command-palette", ".breadcrumbs", ".back-to-top", ".skip-link"} {
+	for _, sel := range []string{".site-header", ".site-footer", ".command-palette", ".breadcrumbs", ".skip-link"} {
 		t.Run(sel+" hidden in print", func(t *testing.T) {
 			// Use page.Evaluate because locator.Evaluate auto-waits for visibility,
 			// which times out on display:none elements.
@@ -1192,7 +1232,7 @@ func TestHeaderMenuLinksResolve(t *testing.T) {
 
 func TestHeaderMenuUsesExplicitToggle(t *testing.T) {
 	t.Parallel()
-	page := newPage(t)
+	page := newSizedPage(t, 834, 1112) // the menu button only exists below 1024px
 	goto_(t, page, "/")
 
 	expanded := func() string {
@@ -1218,7 +1258,7 @@ func TestHeaderMenuUsesExplicitToggle(t *testing.T) {
 
 func TestHeaderMenuDoesNotHideFocusedControls(t *testing.T) {
 	t.Parallel()
-	page := newPage(t)
+	page := newSizedPage(t, 834, 1112) // the menu button only exists below 1024px
 	goto_(t, page, "/")
 
 	toggle := page.Locator("[data-nav-toggle]")
@@ -1247,7 +1287,7 @@ func TestHeaderMenuResponsiveSurface(t *testing.T) {
 		{Width: 320, Height: 568},
 		{Width: 390, Height: 844},
 		{Width: 768, Height: 1024},
-		{Width: 1280, Height: 800},
+		{Width: 1023, Height: 800},
 	} {
 		t.Run(fmt.Sprintf("%dx%d", viewport.Width, viewport.Height), func(t *testing.T) {
 			ctx, err := browser.NewContext(playwright.BrowserNewContextOptions{Viewport: &viewport})
@@ -1267,7 +1307,11 @@ func TestHeaderMenuResponsiveSurface(t *testing.T) {
 			assert.LessOrEqual(t, box.Y+box.Height, float64(viewport.Height))
 			assert.Zero(t, locatorCount(t, menu.Locator("small")),
 				"the label-only menu should not add page descriptions")
-			assert.Equal(t, "Site", locatorText(t, menu.Locator(".site-menu__theme .site-menu__eyebrow")))
+			assert.Equal(t, "Theme",
+				locatorText(t, menu.Locator(".site-menu__theme .site-menu__label")))
+			switcherVisible, err := menu.Locator(".theme-switcher").IsVisible()
+			require.NoError(t, err)
+			assert.True(t, switcherVisible, "the menu carries the theme switcher below desktop")
 
 			minHeight, err := menu.Locator("nav a").First().Evaluate(
 				`el => parseFloat(getComputedStyle(el).minHeight)`, nil,

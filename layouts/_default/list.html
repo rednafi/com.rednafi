@@ -33,18 +33,7 @@
         </div>
         <div class="hero__art">
           <figure class="hero__art-stage">
-            <img
-              class="hero__image"
-              src="https://blob.rednafi.com/home/bare-tree-720-94d8aede5a87.jpg"
-              srcset="https://blob.rednafi.com/home/bare-tree-720-94d8aede5a87.jpg 720w, https://blob.rednafi.com/home/bare-tree-1440-4d255ba67226.jpg 1440w, https://blob.rednafi.com/home/bare-tree-2400-a9e2a45476dd.jpg 2400w"
-              sizes="(max-width: 1023px) calc(100vw - 2rem), 46vw"
-              width="1200"
-              height="1800"
-              alt="Weathered bare tree against a pale sky"
-              loading="eager"
-              fetchpriority="high"
-              decoding="async"
-            >
+            {{ partial "hero-cube.html" . }}
           </figure>
         </div>
       </div>
@@ -59,10 +48,9 @@
   <section class="recent-writing{{ if $isFirstPage }} recent-writing--featured{{ end }}" aria-labelledby="recent-writing">
     <div class="recent-writing__head">
       <h2 id="recent-writing" class="recent-writing-title">Recent writing</h2>
-      <a class="recent-writing__archive" href="/archive/">Browse the archive <span class="arrow-e" aria-hidden="true">↓</span></a>
     </div>
     {{ partial "post-list.html" (dict "pages" $paginator.Pages "showExcerpt" true) }}
-    {{ partial "pagination.html" $paginator }}
+    {{ partial "pagination.html" (dict "paginator" $paginator "archive" $isFirstPage) }}
   </section>
 </div>
 
@@ -75,15 +63,15 @@
 
   {{- if eq .Kind "taxonomy" }}
   {{- /* All tags on one page, most-used first — no pagination. */}}
-  <ul class="post-tags tag-cloud">
+  <ul class="tag-index" role="list">
     {{- range .Data.Terms.ByCount }}
-    <li><a href="{{ .Page.RelPermalink }}">{{ .Page.LinkTitle }}<span class="tag-count">{{ .Count }}<span class="sr-only"> {{ if eq .Count 1 }}post{{ else }}posts{{ end }}</span></span></a></li>
+    <li><a href="{{ .Page.RelPermalink }}"><span class="tag-name">{{ .Page.LinkTitle }}</span><span class="tag-count">{{ .Count }}<span class="sr-only"> {{ if eq .Count 1 }}post{{ else }}posts{{ end }}</span></span></a></li>
     {{- end }}
   </ul>
   {{- else }}
   {{- $paginator := .Paginator }}
   {{ partial "post-list.html" (dict "pages" $paginator.Pages "showExcerpt" true) }}
-  {{ partial "pagination.html" $paginator }}
+  {{ partial "pagination.html" (dict "paginator" $paginator) }}
   {{- end }}
 </div>
 {{- end }}

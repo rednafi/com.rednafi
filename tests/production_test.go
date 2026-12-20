@@ -115,7 +115,7 @@ func TestFeedPages(t *testing.T) {
 }
 
 // TestTOCSummaryStyling verifies the table of contents summary element has
-// the interactive cursor and background styling that signals clickability.
+// the interactive cursor and padding (its hairline is pinned in TestQuietControls).
 func TestTOCSummaryStyling(t *testing.T) {
 	t.Parallel()
 	page := newPage(t)
@@ -134,15 +134,6 @@ func TestTOCSummaryStyling(t *testing.T) {
 		)
 		require.NoError(t, err)
 		assert.Equal(t, "pointer", cursor)
-	})
-
-	t.Run("has background color", func(t *testing.T) {
-		bg, err := summary.Evaluate(
-			`el => getComputedStyle(el).backgroundColor`, nil,
-		)
-		require.NoError(t, err)
-		assert.NotEqual(t, "rgba(0, 0, 0, 0)", bg,
-			"summary should have background color")
 	})
 
 	t.Run("has padding", func(t *testing.T) {
@@ -183,34 +174,18 @@ func TestPageHasNoLoadAnimation(t *testing.T) {
 	}
 }
 
-func TestHeroImageIsResponsiveAndAnimationFree(t *testing.T) {
+func TestHeroCubeIsInlineAndAnimationFree(t *testing.T) {
 	t.Parallel()
 	body := httpGet(t, baseURL+"/")
 
-	assert.Contains(t, body, `class=hero__image`)
-	assert.Contains(t, body, `srcset=`)
-	assert.Contains(t, body, `loading=eager`)
-	assert.Contains(t, body, `fetchpriority=high`)
-	assert.Contains(t, body, `https://blob.rednafi.com/home/bare-tree-720-94d8aede5a87.jpg`)
-	assert.Contains(t, body, `https://blob.rednafi.com/home/bare-tree-1440-4d255ba67226.jpg`)
-	assert.Contains(t, body, `https://blob.rednafi.com/home/bare-tree-2400-a9e2a45476dd.jpg`)
+	assert.Contains(t, body, `class="hero__cube"`)
+	assert.Contains(t, body, `aria-label="Illustration of a Rubik's cube seen from above, its layers twisted"`)
+	assert.NotContains(t, body, `class=hero__image`, "the hero is an inline illustration, not a photograph")
 	assert.NotContains(t, body, `images.unsplash.com`)
 	assert.NotContains(t, body, "hero-rain")
 }
 
-func TestHeroImageLoads(t *testing.T) {
-	t.Parallel()
-	page := newPage(t)
-	goto_(t, page, "/")
-
-	rendered, err := page.Locator(".hero__image").Evaluate(
-		`image => image.complete && image.naturalWidth > 0 && image.naturalHeight > 0`, nil,
-	)
-	require.NoError(t, err)
-	assert.Equal(t, true, rendered, "the hero photograph should load successfully")
-}
-
-func TestHeroImageFitsItsStageAcrossViewports(t *testing.T) {
+func TestHeroCubeFitsItsStageAcrossViewports(t *testing.T) {
 	for _, viewport := range []playwright.Size{
 		{Width: 320, Height: 568},
 		{Width: 390, Height: 844},
@@ -234,8 +209,7 @@ func TestHeroImageFitsItsStageAcrossViewports(t *testing.T) {
 				const actions = document.querySelector('.hero__actions').getBoundingClientRect();
 				const footer = document.querySelector('.hero__footer').getBoundingClientRect();
 				const footerItems = [...document.querySelectorAll('.hero__footer a')];
-				const scene = document.querySelector('.hero__image').getBoundingClientRect();
-				const image = document.querySelector('.hero__image');
+				const scene = document.querySelector('.hero__cube').getBoundingClientRect();
 				const balancedStackedSpacing = window.innerWidth > 1023 ||
 					Math.abs((stage.top - actions.bottom) - (footer.top - stage.bottom)) < 0.5;
 				const stageShapeFits = window.innerWidth > 1023
@@ -245,7 +219,7 @@ func TestHeroImageFitsItsStageAcrossViewports(t *testing.T) {
 						Math.abs(stage.right - footer.right) < 0.5 &&
 						footerItems.every((item) => item.getBoundingClientRect().right <= footer.right)
 					: window.innerWidth <= 640
-						? Math.abs(stage.width / stage.height - 0.9) < 0.01
+						? Math.abs(stage.width / stage.height - 4 / 3) < 0.01
 						: Math.abs(stage.width / stage.height - 1.6) < 0.01;
 				return stage.width > 0 && stage.height > 0 &&
 					stageShapeFits &&
@@ -253,11 +227,10 @@ func TestHeroImageFitsItsStageAcrossViewports(t *testing.T) {
 					Math.abs(scene.left - stage.left) < 0.5 &&
 					Math.abs(scene.right - stage.right) < 0.5 &&
 					Math.abs(scene.top - stage.top) < 0.5 &&
-					Math.abs(scene.bottom - stage.bottom) < 0.5 &&
-					image.complete && image.naturalWidth > 0 && image.naturalHeight > 0;
+					Math.abs(scene.bottom - stage.bottom) < 0.5;
 			}`)
 			require.NoError(t, err)
-			assert.Equal(t, true, fits, "the hero photograph should fit every stage edge")
+			assert.Equal(t, true, fits, "the hero cube should fill its stage at every size")
 		})
 	}
 }

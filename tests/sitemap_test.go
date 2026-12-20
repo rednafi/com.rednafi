@@ -22,6 +22,12 @@ func TestSitemapContainsKeyPages(t *testing.T) {
 		// so the sitemap must advertise it
 		"https://rednafi.com/about/",
 		"https://rednafi.com/appearances/",
+		// writing-section landing pages (page 1) are indexable, so the
+		// BreadcrumbList section crumb resolves to a listed page
+		"https://rednafi.com/go/",
+		"https://rednafi.com/python/",
+		"https://rednafi.com/misc/",
+		"https://rednafi.com/shards/",
 	}
 
 	for _, page := range keyPages {
@@ -39,14 +45,6 @@ func TestSitemapContainsKeyPages(t *testing.T) {
 		"noindex utility pages should not be listed in sitemap")
 	assert.NotContains(t, body, "<loc>https://rednafi.com/page/2/</loc>",
 		"paginated homepage pages are noindex and should not be listed in sitemap")
-	assert.NotContains(t, body, "<loc>https://rednafi.com/shards/</loc>",
-		"duplicate shard index should not be listed in sitemap")
-	assert.NotContains(t, body, "<loc>https://rednafi.com/python/</loc>",
-		"section pages should not be listed in sitemap")
-	assert.NotContains(t, body, "<loc>https://rednafi.com/go/</loc>",
-		"section pages should not be listed in sitemap")
-	assert.NotContains(t, body, "<loc>https://rednafi.com/misc/</loc>",
-		"section pages should not be listed in sitemap")
 	assert.NotContains(t, body, "<loc>https://rednafi.com/feed/2025/</loc>",
 		"feed detail pages should not be listed in sitemap")
 	assert.NotContains(t, body, "<loc>https://rednafi.com/tags/</loc>",

@@ -39,7 +39,7 @@ func TestDarkThemeMutedTextColor(t *testing.T) {
 	)
 	require.NoError(t, err)
 
-	require.NoError(t, themeButton(t, page, "dark").Click())
+	useTheme(t, page, "dark")
 
 	darkMuted, err := page.Evaluate(
 		`() => getComputedStyle(document.documentElement).getPropertyValue("--muted").trim()`,
@@ -49,5 +49,5 @@ func TestDarkThemeMutedTextColor(t *testing.T) {
 	assert.NotEqual(t, lightMuted, darkMuted,
 		"muted color should change between themes")
 	// Dark muted should be lighter than light muted for contrast
-	assert.Equal(t, "#a1a1a1", darkMuted)
+	assert.Equal(t, "#b2bccb", darkMuted)
 }

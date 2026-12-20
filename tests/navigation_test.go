@@ -1,6 +1,10 @@
 package site_test
 
 import (
+	"fmt"
+	"os"
+	"path/filepath"
+	"regexp"
 	"slices"
 	"strings"
 	"testing"
@@ -86,7 +90,7 @@ func TestInternalNavigationStaysOnLocalOrigin(t *testing.T) {
 		page := newPage(t)
 		goto_(t, page, "/")
 
-		require.NoError(t, page.Locator("[data-command-open]").Click())
+		require.NoError(t, page.Locator("[data-command-open]:visible").Click())
 		require.NoError(t, page.Locator("[data-command-input]").Fill("postgres"))
 
 		result := page.Locator(`[data-command-source="pagefind"]`).First()
@@ -191,11 +195,25 @@ func TestArchiveYearAnchorNavigation(t *testing.T) {
 		}
 	})
 
-	t.Run("archive has year post counts", func(t *testing.T) {
-		sups := page.Locator(".archive-year h2 sup")
-		count, err := sups.Count()
+	t.Run("archive has quiet inline year post counts", func(t *testing.T) {
+		count, err := page.Locator(".archive-year h2 .archive-count").Count()
 		require.NoError(t, err)
 		require.Greater(t, count, 0, "year headings should show post counts")
+		assert.Zero(t, locatorCount(t, page.Locator(".archive-year h2 sup")), "no superscript counts")
+		got, err := page.Locator(".archive-year h2 .archive-count").First().Evaluate(`el => {
+			const c = getComputedStyle(el), probe = document.createElement("span");
+			probe.style.color = "var(--faint)";
+			el.append(probe);
+			const faint = getComputedStyle(probe).color;
+			probe.remove();
+			return [c.verticalAlign, c.fontVariantNumeric, String(c.color === faint), el.textContent.trim()];
+		}`, nil)
+		require.NoError(t, err)
+		v := toStringSlice(got)
+		assert.Equal(t, "baseline", v[0], "count sits on the heading baseline")
+		assert.Equal(t, "tabular-nums", v[1])
+		assert.Equal(t, "true", v[2], "count uses --faint")
+		assert.Regexp(t, `^\d+`, v[3])
 	})
 
 	t.Run("archive has no month section headings", func(t *testing.T) {
@@ -260,4 +278,380 @@ func TestPaginationStructure(t *testing.T) {
 		require.NoError(t, err)
 		assert.Contains(t, strings.ToLower(text), "next", "pagination on page 2 should have next link")
 	})
+}
+
+type navItem struct {
+	url, label string
+	primary    bool
+}
+
+// navigationItems parses layouts/partials/navigation-data.html, the single
+// source the header, menu, and footer render from, in "items" order.
+func navigationItems(t *testing.T) []navItem {
+	t.Helper()
+	raw, err := os.ReadFile(
+		filepath.Join("..", "layouts", "partials", "navigation-data.html"))
+	require.NoError(t, err)
+	src := string(raw)
+
+	byVar := map[string]navItem{}
+	def := regexp.MustCompile(
+		`\$(\w+) := dict "url" "([^"]+)" "label" "([^"]+)"( "primary" true)?`)
+	for _, m := range def.FindAllStringSubmatch(src, -1) {
+		byVar[m[1]] = navItem{url: m[2], label: m[3], primary: m[4] != ""}
+	}
+	order := regexp.MustCompile(`"items" \(slice ([^)]+)\)`).FindStringSubmatch(src)
+	require.NotNil(t, order, "navigation-data.html should define items")
+
+	var items []navItem
+	for _, v := range strings.Fields(order[1]) {
+		item, ok := byVar[strings.TrimPrefix(v, "$")]
+		require.True(t, ok, "unknown navigation item %s", v)
+		items = append(items, item)
+	}
+	require.NotEmpty(t, items)
+	return items
+}
+
+func navURLs(items []navItem, primaryOnly bool) []string {
+	var urls []string
+	for _, item := range items {
+		if !primaryOnly || item.primary {
+			urls = append(urls, item.url)
+		}
+	}
+	return urls
+}
+
+func hrefsOf(t *testing.T, locator playwright.Locator) []string {
+	t.Helper()
+	hrefs, err := locator.EvaluateAll(`els => els.map(e => e.getAttribute("href"))`)
+	require.NoError(t, err)
+	return toStringSlice(hrefs)
+}
+
+// TestSiteNavigation pins the header, menu, and footer to navigation-data.html:
+// desktop shows primary links, a "More" popover with the rest, and borderless
+// search and theme-flip icons; narrower viewports fold everything into the menu,
+// and the footer lists every item.
+func TestSiteNavigation(t *testing.T) {
+	t.Parallel()
+	items := navigationItems(t)
+	all, primary := navURLs(items, false), navURLs(items, true)
+	require.NotEmpty(t, primary, "some navigation items should be primary")
+	var secondary []string
+	for _, item := range items {
+		if !item.primary {
+			secondary = append(secondary, item.url)
+		}
+	}
+	require.NotEmpty(t, secondary, "some navigation items should sit under More")
+	toggleNamed := func(t *testing.T, page playwright.Page, name string) int {
+		t.Helper()
+		return locatorCount(t, page.GetByRole("button", playwright.PageGetByRoleOptions{
+			Name: name, Exact: new(true)}))
+	}
+
+	visible := func(t *testing.T, locator playwright.Locator) bool {
+		t.Helper()
+		v, err := locator.IsVisible()
+		require.NoError(t, err)
+		return v
+	}
+
+	for _, width := range []int{1024, 1440} {
+		t.Run(fmt.Sprintf("desktop %d", width), func(t *testing.T) {
+			page := newSizedPage(t, width, 900)
+			goto_(t, page, "/")
+			assert.Equal(t, primary, hrefsOf(t, page.Locator(".site-nav a:visible")))
+			assert.True(t, visible(t, page.Locator("[data-theme-flip]")))
+			assert.Zero(t, locatorCount(t, page.Locator(".site-header [role=radiogroup]:visible")),
+				"desktop flips the theme with one button; System lives in the menu")
+			assert.True(t, visible(t, page.Locator("[data-nav-toggle]")), "desktop shows More")
+			assert.Equal(t, 1, toggleNamed(t, page, "More"), "the toggle is named by its visible text")
+			fits, err := page.Evaluate(`() => document.documentElement.scrollWidth <= innerWidth`)
+			require.NoError(t, err)
+			assert.Equal(t, true, fits)
+
+			icons, err := page.Locator(".site-header").Evaluate(`header => {
+				const sides = ["Top", "Right", "Bottom", "Left"];
+				const bordered = [...header.querySelectorAll("*")].filter(el => {
+					if (!el.checkVisibility()) return false;
+					const s = getComputedStyle(el);
+					return sides.some(side => parseFloat(s["border" + side + "Width"]) > 0 &&
+						s["border" + side + "Style"] !== "none");
+				}).map(el => el.className.baseVal ?? el.className);
+				const box = sel => header.querySelector(sel).getBoundingClientRect();
+				const icon = sel => [...header.querySelectorAll(sel + " svg")]
+					.find(svg => svg.checkVisibility()).getBoundingClientRect();
+				const search = box(".command-trigger--desktop"), flip = box(".theme-flip");
+				const row = box(".site-title");
+				return {
+					bordered,
+					text: header.querySelector(".command-trigger--desktop").textContent.trim(),
+					sizes: [search.width, search.height, flip.width, flip.height,
+						icon(".command-trigger--desktop").width, icon(".theme-flip").width],
+					centred: [search, flip].every(r =>
+						Math.abs(r.top + r.height / 2 - (row.top + row.height / 2)) < 0.5),
+				};
+			}`, nil)
+			require.NoError(t, err)
+			got := icons.(map[string]any)
+			assert.Empty(t, got["bordered"], "the desktop header has no bordered elements")
+			assert.Empty(t, got["text"], "search is icon-only")
+			sizes := toFloat64Slice(got["sizes"])
+			assert.Equal(t, []float64{32, 32, 32, 32, 16, 16}, sizes, "32px boxes around 16px icons")
+			assert.Equal(t, true, got["centred"], "icons share the title row's centre line")
+
+			more, err := page.Locator(".site-header").Evaluate(`header => {
+				const props = ["fontFamily", "fontSize", "fontWeight", "letterSpacing",
+					"lineHeight", "color", "height"];
+				const type = el => props.map(p => getComputedStyle(el)[p]);
+				const links = [...header.querySelectorAll(".site-nav a")];
+				const toggle = header.querySelector(".nav-toggle");
+				const box = el => el.getBoundingClientRect();
+				const shown = sel => [...toggle.querySelectorAll(sel)].map(el => el.checkVisibility());
+				const chevron = box(toggle.querySelector(".nav-toggle__chevron"));
+				return {
+					link: type(links.find(a => !a.hasAttribute("aria-current"))),
+					more: type(toggle),
+					text: toggle.querySelector(".nav-toggle__more").textContent,
+					shown: [...shown(".nav-toggle__more, .nav-toggle__chevron"),
+						...shown(".nav-toggle__menu, .nav-toggle__icon")],
+					chevron: [chevron.width, chevron.height,
+						toggle.querySelector(".nav-toggle__chevron").getAttribute("stroke-width")],
+					gaps: [box(links[1]).left - box(links[0]).right,
+						box(toggle).left - box(links.at(-1)).right],
+					beforeSearch: box(toggle).right <=
+						box(header.querySelector(".command-trigger--desktop")).left,
+				};
+			}`, nil)
+			require.NoError(t, err)
+			m := more.(map[string]any)
+			assert.Equal(t, m["link"], m["more"], "More is typed and coloured like .site-nav a")
+			assert.Equal(t, "More", m["text"])
+			assert.Equal(t, []any{true, true, false, false}, m["shown"],
+				"desktop shows More and the chevron, not the hamburger")
+			assert.Equal(t, []any{16, 16, "1.5"}, m["chevron"])
+			gaps := toFloat64Slice(m["gaps"])
+			assert.InDelta(t, gaps[0], gaps[1], 0.5, "More follows About with the link gap")
+			assert.Equal(t, true, m["beforeSearch"], "More sits before the search icon")
+
+			toggle := page.Locator("[data-nav-toggle]")
+			require.NoError(t, toggle.Click())
+			menu := page.Locator("[data-nav-menu]")
+			assert.Equal(t, secondary, hrefsOf(t, menu.Locator("nav a:visible")),
+				"the popover lists exactly the non-primary items")
+			assert.Equal(t, primary, hrefsOf(t, menu.Locator("[data-primary] a")),
+				"primary items are marked so desktop can hide them")
+			assert.Equal(t, 3, locatorCount(t, menu.Locator("[role=radiogroup]:visible [role=radio]")),
+				"the popover carries the three-state theme radiogroup")
+			assert.Equal(t, "Theme", locatorText(t, menu.Locator(".site-menu__theme .site-menu__label")))
+			assert.Eventually(t, func() bool {
+				v, err := toggle.Evaluate(
+					`el => getComputedStyle(el.querySelector(".nav-toggle__chevron")).rotate`, nil)
+				return err == nil && v == "180deg"
+			}, time.Second, 20*time.Millisecond, "the chevron flips while open")
+			placed, err := page.Evaluate(`() => {
+				const box = sel => document.querySelector(sel).getBoundingClientRect();
+				const menu = box("[data-nav-menu]"), toggle = box("[data-nav-toggle]");
+				const frame = box(".site-header");
+				return [menu.left >= frame.left && menu.right <= frame.right &&
+					menu.bottom <= innerHeight && menu.top >= toggle.bottom,
+					Math.abs(menu.right - toggle.right) < 0.5, menu.width];
+			}`)
+			require.NoError(t, err)
+			p := placed.([]any)
+			assert.Equal(t, true, p[0], "the popover stays inside the frame, under More")
+			assert.Equal(t, true, p[1], "the popover is right-aligned with More")
+			assert.GreaterOrEqual(t, toFloat(p[2]), 200.0)
+			assert.Less(t, toFloat(p[2]), 300.0, "the popover fits its content, not the mobile sheet")
+
+			require.NoError(t, page.Keyboard().Press("Escape"))
+			assert.Equal(t, "false", locatorAttr(t, toggle, "aria-expanded"))
+			focused, err := toggle.Evaluate(`el => el === document.activeElement`, nil)
+			require.NoError(t, err)
+			assert.Equal(t, true, focused, "Escape returns focus to More")
+			assert.Eventually(t, func() bool { return !visible(t, menu) },
+				time.Second, 20*time.Millisecond, "Escape hides the popover")
+		})
+	}
+
+	t.Run("desktop flip toggles and persists the theme", func(t *testing.T) {
+		page := newSizedPage(t, 1440, 900)
+		goto_(t, page, "/")
+		flip := page.Locator("[data-theme-flip]")
+		state := func() []string {
+			t.Helper()
+			v, err := page.Evaluate(`() => [
+				document.documentElement.dataset.theme,
+				String(localStorage.getItem("theme")),
+				document.querySelector("[data-theme-flip]").getAttribute("aria-pressed"),
+				[...document.querySelectorAll("[data-theme-flip] svg")]
+					.filter(svg => svg.checkVisibility()).map(svg => svg.getAttribute("class")).join(),
+			]`)
+			require.NoError(t, err)
+			return toStringSlice(v)
+		}
+		assert.Equal(t, []string{"light", "null", "false", "theme-flip__moon"}, state())
+		require.NoError(t, flip.Click())
+		assert.Equal(t, []string{"dark", "dark", "true", "theme-flip__sun"}, state())
+		require.NoError(t, flip.Click())
+		assert.Equal(t, []string{"light", "light", "false", "theme-flip__moon"}, state())
+		require.NoError(t, flip.Click())
+		goto_(t, page, "/archive/")
+		assert.Equal(t, []string{"dark", "dark", "true", "theme-flip__sun"}, state(),
+			"the choice survives navigation")
+	})
+
+	t.Run("desktop search icon and / open the palette", func(t *testing.T) {
+		page := newSizedPage(t, 1440, 900)
+		goto_(t, page, "/")
+		dialog := page.Locator("[data-command-palette]")
+		isOpen := func() bool {
+			t.Helper()
+			v, err := dialog.Evaluate(`el => el.open`, nil)
+			require.NoError(t, err)
+			return v == true
+		}
+		require.NoError(t, page.Locator(".command-trigger:visible").Click())
+		assert.True(t, isOpen(), "clicking the search icon opens the palette")
+		require.NoError(t, page.Keyboard().Press("Escape"))
+		assert.Eventually(t, func() bool { return !isOpen() }, time.Second, 20*time.Millisecond)
+		require.NoError(t, page.Locator(".command-trigger:visible").Blur())
+		require.NoError(t, page.Keyboard().Press("/"))
+		assert.True(t, isOpen(), "/ opens the palette")
+	})
+
+	for _, width := range []int{320, 390, 834, 1023} {
+		t.Run(fmt.Sprintf("menu %d", width), func(t *testing.T) {
+			page := newSizedPage(t, width, 900)
+			goto_(t, page, "/")
+			inline := page.Locator(".site-nav a:visible, [data-theme-flip]:visible")
+			assert.Zero(t, locatorCount(t, inline), "inline links and theme flip sit in the menu")
+			assert.Equal(t, 1, toggleNamed(t, page, "Menu"), "the hamburger is named Menu")
+			assert.Zero(t, locatorCount(t, page.Locator(
+				".nav-toggle :is(.nav-toggle__more, .nav-toggle__chevron):visible")),
+				"More and the chevron are desktop-only")
+			header, err := page.Locator(".site-header").Evaluate(`el => [
+				el.scrollWidth <= el.clientWidth &&
+					document.documentElement.scrollWidth <= innerWidth,
+				el.querySelector(".command-trigger--touch").getBoundingClientRect().width,
+			]`, nil)
+			require.NoError(t, err)
+			got := header.([]any)
+			assert.Equal(t, true, got[0], "header must not overflow")
+			assert.InDelta(t, 44, toFloat(got[1]), 0.5, "search is an icon-only button")
+			ink, err := page.Evaluate(`() => [
+				".command-trigger--touch", ".nav-toggle"].map(sel => {
+				const el = document.querySelector(sel);
+				const svg = [...el.querySelectorAll("svg")].find(s => s.checkVisibility());
+				return [getComputedStyle(el).color, svg.getBoundingClientRect().width];
+			})`)
+			require.NoError(t, err)
+			pair := ink.([]any)
+			assert.Equal(t, pair[1], pair[0], "search and menu icons share colour and size")
+
+			require.NoError(t, page.Locator("[data-nav-toggle]").Click())
+			menu := page.Locator("[data-nav-menu]")
+			assert.Equal(t, all, hrefsOf(t, menu.Locator("nav a:visible")))
+			// The old numbers and arrows were ::before/::after content, which TextContent skips.
+			pseudo, err := menu.Locator("nav").Evaluate(`nav => [...nav.querySelectorAll("a")]
+				.flatMap(a => ["::before", "::after"].map(p => getComputedStyle(a, p).content))
+				.filter(c => c !== "none" && c !== "normal")`, nil)
+			require.NoError(t, err)
+			assert.Empty(t, pseudo, "menu links carry no numbers or arrows")
+		})
+	}
+
+	t.Run("footer lists every item and RSS", func(t *testing.T) {
+		page := newMobilePage(t)
+		goto_(t, page, "/maxims/")
+		footer := page.Locator(".site-footer nav a")
+		assert.Equal(t, append(append([]string{}, all...), "/index.xml"), hrefsOf(t, footer))
+		for i, item := range items {
+			assert.Equal(t, item.label, locatorText(t, footer.Nth(i)))
+		}
+		sep := func(p playwright.Page) string {
+			v, err := p.Locator(".site-footer li + li").First().Evaluate(
+				`el => getComputedStyle(el, "::before").content`, nil)
+			require.NoError(t, err)
+			return v.(string)
+		}
+		// a wrapped phone row would start with a stray dot, so phones use gap only
+		assert.Equal(t, "none", sep(page), "phones drop the · separator")
+		wide := newSizedPage(t, 1440, 900)
+		goto_(t, wide, "/maxims/")
+		assert.Contains(t, sep(wide), "·", "wider screens keep the · separator")
+	})
+
+	t.Run("aria-current marks the page and primary ancestors", func(t *testing.T) {
+		page := newSizedPage(t, 1440, 900)
+		current := func(path string) map[string]string {
+			goto_(t, page, path)
+			raw, err := page.Locator(".site-nav a").EvaluateAll(`els => Object.fromEntries(
+				els.map(e => [e.getAttribute("href"), e.getAttribute("aria-current") || ""]))`)
+			require.NoError(t, err)
+			out := map[string]string{}
+			for k, v := range raw.(map[string]any) {
+				out[k] = v.(string)
+			}
+			return out
+		}
+		tags := func(state string) map[string]string {
+			return map[string]string{"/archive/": "", "/tags/": state, "/about/": ""}
+		}
+		assert.Equal(t, tags("page"), current("/tags/"))
+		assert.Equal(t, tags("true"), current("/tags/go/"))
+		assert.Equal(t, tags(""), current("/go/"))
+
+		goto_(t, page, "/blogroll/")
+		assert.Equal(t, []string{"/blogroll/"},
+			hrefsOf(t, page.Locator(`.site-footer [aria-current="page"]`)))
+	})
+
+	t.Run("menu theme radios rove focus and sync the flip", func(t *testing.T) {
+		page := newSizedPage(t, 834, 900)
+		goto_(t, page, "/")
+		require.NoError(t, themeButton(t, page, "system").Focus())
+		require.NoError(t, page.Keyboard().Press("ArrowRight"))
+
+		focused, err := page.Evaluate(`() => document.activeElement.dataset.themeSet`)
+		require.NoError(t, err)
+		assert.Equal(t, "dark", focused, "arrow keys move to the next radio")
+
+		checked, err := page.Locator(`[data-theme-set]`).EvaluateAll(
+			`els => els.map(e => e.getAttribute("aria-checked") + ":" + e.tabIndex)`)
+		require.NoError(t, err)
+		assert.Equal(t, []string{"false:-1", "false:-1", "true:0"}, toStringSlice(checked),
+			"one radiogroup with roving tabindex")
+		assert.Equal(t, "true", locatorAttr(t, page.Locator("[data-theme-flip]"), "aria-pressed"),
+			"the hidden desktop flip tracks the menu's choice")
+	})
+
+	// WCAG 2.4.3: Tab walks the header controls in the order they are drawn.
+	for _, width := range []int{390, 834, 1440} {
+		t.Run(fmt.Sprintf("focus order %d", width), func(t *testing.T) {
+			page := newSizedPage(t, width, 900)
+			goto_(t, page, "/")
+			name := `el => el.getAttribute("aria-label") || el.innerText.trim()`
+			visual, err := page.Locator(".site-header :is(a, button)").EvaluateAll(`els => els
+				.filter(el => el.checkVisibility())
+				.sort((a, b) => a.getBoundingClientRect().x - b.getBoundingClientRect().x)
+				.map(` + name + `)`)
+			require.NoError(t, err)
+			visualNames := toStringSlice(visual)
+			require.GreaterOrEqual(t, len(visualNames), 3, "title, menu and search at least")
+
+			require.NoError(t, page.Locator(".site-title").Focus())
+			var tabbed []string
+			for range visualNames {
+				v, err := page.Evaluate(`() => (` + name + `)(document.activeElement)`)
+				require.NoError(t, err)
+				tabbed = append(tabbed, v.(string))
+				require.NoError(t, page.Keyboard().Press("Tab"))
+			}
+			assert.Equal(t, visualNames, tabbed, "Tab order must match left-to-right order")
+		})
+	}
 }
