@@ -7,8 +7,7 @@ description: >-
     with intuitive operators and unified file operations.
 tags:
     - Python
-aliases:
-    - /python/pathlib/
+aliases: []
 discussions: []
 mermaid: false
 type_label: ""

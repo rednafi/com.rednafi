@@ -10,6 +10,7 @@
 @import "./command-palette.css" layer(components);
 @import "./chroma.css" layer(chroma);
 @import "./print.css" layer(print) print;
+@import "./bskycard.css";
 
 /* Geist — variable body & mono fonts (top-level so @font-face stays outside layers). */
 @font-face {

@@ -7,8 +7,7 @@ description: >-
     functions, decorator patterns, and advanced techniques.
 tags:
     - Python
-aliases:
-    - /python/decorators/
+aliases: []
 discussions: []
 mermaid: false
 type_label: ""

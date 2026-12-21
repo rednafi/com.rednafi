@@ -1,5 +1,4 @@
 ---
 aliases:
-  - /about/
   - /articles/
 ---

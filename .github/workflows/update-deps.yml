@@ -74,6 +74,8 @@ jobs:
           sequoia_version=$(latest_npm sequoia-cli)
 
           update_ci_env HUGO_VERSION "${hugo_version}"
+          # Local builds must match CI: make check-hugo enforces this minimum.
+          perl -0pi -e "s/(^    min: \").*?(\")/\${1}${hugo_version}\${2}/m" hugo.yaml
           update_ci_env NODE_VERSION "${node_version}"
           update_ci_env PAGEFIND_VERSION "${pagefind_version}"
           update_ci_env PRETTIER_VERSION "${prettier_version}"
@@ -101,6 +103,6 @@ jobs:
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add .github/workflows/ci.yml Makefile scripts/media/main.go scripts/sequoia/main.go go.mod go.sum
+          git add .github/workflows/ci.yml hugo.yaml Makefile scripts/media/main.go scripts/sequoia/main.go go.mod go.sum
           git commit -m "chore: update dependencies"
           git push

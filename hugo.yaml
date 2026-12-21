@@ -1,0 +1,130 @@
+baseURL: "https://rednafi.com"
+locale: en
+title: Redowan's Reflections
+pluralizelisttitles: false
+
+enableRobotsTXT: true
+enableGitInfo: true
+
+# Local and CI builds must use the same Hugo; update-deps bumps both.
+module:
+  hugoVersion:
+    min: "0.172.4"
+
+frontmatter:
+  lastmod:
+    - lastmod
+    - :git
+    - date
+
+taxonomies:
+  tag: tags
+
+related:
+  includeNewer: true
+  threshold: 20
+  toLower: true
+  indices:
+    - name: tags
+      weight: 100
+      type: basic
+    - name: date
+      weight: 10
+      pattern: "2006"
+
+minify:
+  disableXML: true
+  minifyOutput: true
+
+pagination:
+  pagerSize: 15
+
+params:
+  author: "Redowan Delowar"
+
+  social:
+    twitter: rednafi
+
+  standardSite:
+    publicationUri: "at://did:plc:fgtm2c26vfcj74rfmeggbyqj/site.standard.publication/3mnl6f7ob462z"
+
+  schema:
+    jobTitle: Software Engineer
+    givenName: Redowan
+    familyName: Delowar
+    description: >-
+      Redowan Delowar - platform engineer in Berlin working at Wolt/DoorDash. Notes on
+      software, distributed systems, testing, and tools.
+    alternateName:
+      - Redowan Nafi
+      - rednafi
+      - Redowan
+    image: "https://blob.rednafi.com/about/profile-2026-262bdaae0852.jpg"
+    worksFor:
+      name: Wolt
+      url: "https://wolt.com"
+      parentName: DoorDash
+      parentUrl: "https://www.doordash.com"
+    knowsAbout:
+      - "Go"
+      - "Python"
+      - "Backend Engineering"
+      - "Distributed Systems"
+      - "Platform Engineering"
+      - "Databases"
+      - "Software Design"
+    sameAs:
+      - "https://github.com/rednafi"
+      - "https://www.linkedin.com/in/rednafi/"
+      - "https://bsky.app/profile/rednafi.com"
+      - "https://fosstodon.org/@rednafi"
+      - "https://x.com/rednafi"
+    websiteAlternateName:
+      - "rednafi"
+      - "Redowan Delowar"
+  description: >-
+    Software engineering blog by Redowan Delowar covering platform engineering, backend
+    systems, distributed systems, reliability, databases, Go, Python, TypeScript, and
+    pragmatic engineering practice.
+
+  mainSections:
+    - ai
+    - javascript
+    - misc
+    - zephyr
+    - python
+    - typescript
+    - go
+    - system
+
+  notesSection: "shards"
+
+  images: ["https://blob.rednafi.com/home/cover-c28e16237e46.png"]
+
+  analytics:
+    google:
+      SiteVerificationTag: "GoibEK52o5Z7xpKQ7ppTd8bA_s1wQp5hcG7aIWPJJfk"
+    yandex:
+      SiteVerificationTag: "cb037a09f985e313"
+    naver:
+      SiteVerificationTag: "097e5d3cd7b9e1ee3ad0addb5aaeea1b1a50be20"
+
+# Only settings that differ from Hugo's defaults.
+markup:
+  highlight:
+    noClasses: false # chroma.css styles the classes
+  goldmark:
+    parser:
+      attribute:
+        block: true
+    renderer:
+      unsafe: true # posts embed raw HTML
+
+outputs:
+  taxonomy: ["html"] # no feed for the tag index
+
+services:
+  googleAnalytics:
+    id: G-11NK905JK8
+  rss:
+    limit: 15

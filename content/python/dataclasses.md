@@ -7,8 +7,7 @@ description: >-
     hashing, default values, and post-init processing.
 tags:
     - Python
-aliases:
-    - /python/dataclasses/
+aliases: []
 discussions: []
 mermaid: false
 type_label: ""

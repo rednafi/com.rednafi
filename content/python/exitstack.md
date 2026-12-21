@@ -7,8 +7,7 @@ description: >-
     request rollbacks, and avoiding nested with statements.
 tags:
     - Python
-aliases:
-    - /python/exitstack/
+aliases: []
 discussions: []
 mermaid: false
 type_label: ""

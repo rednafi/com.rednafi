@@ -3,9 +3,6 @@ public/
 resources/_gen/
 .hugo_build.lock
 
-# Dependencies
-node_modules/
-
 # OS
 .DS_Store
 
@@ -16,13 +13,9 @@ node_modules/
 # Wrangler
 .wrangler/
 
-# Playwright
-tests/test-results/
-
 # Cache
 .cache/
 .claude/
-public-test/
 
-# Local dev probe (rewrite from scratch if missing; not shipped)
-scripts/verceltype/
+# Screenshot test output (actual and diff images)
+tests/.visual-out/

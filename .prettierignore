@@ -1,12 +1,10 @@
 public/
 resources/
-node_modules/
 .cache/
 .wrangler/
 .claude/
 static/
 layouts/
-themes/
 
 **/*.html
 Makefile

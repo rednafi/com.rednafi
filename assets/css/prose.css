@@ -855,6 +855,11 @@ details {
   & > summary {
     min-height: 40px;
     font-size: var(--fs-sm);
+
+    /* Touch widths: a 44px target, like the other controls. */
+    @media (width < 1024px) {
+      min-height: 44px;
+    }
     line-height: var(--lh-compact);
     background-color: transparent;
 

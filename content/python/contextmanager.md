@@ -7,8 +7,7 @@ description: >-
     __enter__/__exit__, use contextlib decorators, and manage resources elegantly.
 tags:
     - Python
-aliases:
-    - /python/contextmanager/
+aliases: []
 discussions: []
 mermaid: false
 type_label: ""

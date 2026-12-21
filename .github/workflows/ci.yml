@@ -44,11 +44,13 @@ jobs:
         id: cache-hugo
         with:
           path: ~/hugo.deb
-          key: hugo-${{ runner.os }}-${{ env.HUGO_VERSION }}
+          key: hugo-std-${{ runner.os }}-${{ env.HUGO_VERSION }}
 
+      # The standard edition, as Homebrew installs locally; the site needs no
+      # extended features.
       - name: Download Hugo
         if: steps.cache-hugo.outputs.cache-hit != 'true'
-        run: curl -fsSL --retry 3 --retry-delay 2 -o ~/hugo.deb "https://github.com/gohugoio/hugo/releases/download/v${HUGO_VERSION}/hugo_extended_${HUGO_VERSION}_linux-amd64.deb"
+        run: curl -fsSL --retry 3 --retry-delay 2 -o ~/hugo.deb "https://github.com/gohugoio/hugo/releases/download/v${HUGO_VERSION}/hugo_${HUGO_VERSION}_linux-amd64.deb"
 
       - name: Install Hugo
         run: sudo dpkg -i ~/hugo.deb
@@ -86,6 +88,7 @@ jobs:
           path: |
             ~/.cache/ms-playwright
             ~/.cache/ms-playwright-go
+            .cache/ms-playwright-go
           # go.sum pins playwright-go, which pins the browser build
           key: playwright-${{ runner.os }}-${{ hashFiles('go.sum') }}
 
@@ -153,14 +156,9 @@ jobs:
         id: pages
         uses: actions/configure-pages@v6
 
-      - name: Build with Hugo
-        run: hugo --environment production --minify --gc --cleanDestinationDir
-
-      - name: Build Pagefind search index
-        run: npx -y "pagefind@${PAGEFIND_VERSION}"
-
-      - name: Prune unused Pagefind assets
-        run: make prune-pagefind
+      # The same build as local: Hugo version check, Hugo, Pagefind, prune.
+      - name: Build site
+        run: make build
 
       - name: Check GitHub Pages artifact size
         run: |
@@ -173,6 +171,19 @@ jobs:
 
       - name: Run Go tests
         run: go test -v -count=1 ./...
+
+      # Same pinned container as local runs, so baselines match byte for byte.
+      # -o build: test the public/ that was built and size-checked above.
+      - name: Run style and screenshot snapshots
+        run: make -o build test-snapshots
+
+      - name: Upload snapshot diffs
+        if: failure()
+        uses: actions/upload-artifact@v7
+        with:
+          name: snapshot-diffs
+          path: tests/.visual-out/
+          if-no-files-found: ignore
 
       - name: Upload artifact
         uses: actions/upload-pages-artifact@v5

@@ -1,0 +1,20 @@
+{{- /* Each script is an ES module that js.Build bundles and minifies. */ -}}
+{{- /* Pagefind writes its runtime after the Hugo build, so it stays external. */ -}}
+{{- $js := dict "minify" true "format" "esm" "externals" (slice "/pagefind/pagefind.js") }}
+{{- with resources.Get "js/site.js" | js.Build $js | fingerprint }}
+<script type="module" src="{{ .RelPermalink }}"></script>
+{{- end }}
+{{- with resources.Get "js/command-palette.js" | js.Build $js | fingerprint }}
+<script type="module" src="{{ .RelPermalink }}"></script>
+{{- end }}
+{{- if .Store.Get "hasCopyableCode" }}
+{{- with resources.Get "js/copy-code.js" | js.Build $js | fingerprint }}
+<script type="module" src="{{ .RelPermalink }}"></script>
+{{- end }}
+{{- end }}
+{{- if .Params.mermaid }}
+{{- with resources.Get "js/mermaid.js" | js.Build $js | fingerprint }}
+<script type="module" src="{{ .RelPermalink }}" data-mermaid-runtime="https://cdn.jsdelivr.net/npm/mermaid@11.16.0/dist/mermaid.min.js"></script>
+{{- end }}
+{{- end }}
+{{- partial "analytics.html" . }}

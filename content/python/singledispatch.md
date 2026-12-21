@@ -7,8 +7,7 @@ description: >-
     dispatch and cleaner polymorphic behavior in Python.
 tags:
     - Python
-aliases:
-    - /python/singledispatch/
+aliases: []
 discussions: []
 mermaid: false
 type_label: ""

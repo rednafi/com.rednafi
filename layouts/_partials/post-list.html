@@ -1,0 +1,24 @@
+{{- $pages := .pages }}
+{{- $showExcerpt := .showExcerpt | default false }}
+<div class="post-list{{ if $showExcerpt }} post-list-rich{{ end }}"{{ if gt (len $pages) 0 }} role="list"{{ end }}>
+  {{- if eq (len $pages) 0 }}
+  <p class="empty-state">No posts found.</p>
+  {{- end }}
+  {{- range $pages }}
+  {{- $label := partial "section-label.html" (.Params.type_label | default .Section) }}
+  <article class="post" role="listitem">
+    <div class="post-meta-line">
+      <time class="date" datetime="{{ .Date.Format "2006-01-02" }}">{{ .Date | time.Format ":date_long" }}</time>
+      {{- with .Section }}
+      <a class="post-cat" href="{{ printf "/%s/" . }}">{{ $label }}</a>
+      {{- end }}
+    </div>
+    <a href="{{ .RelPermalink }}">{{ .Title }}</a>
+    {{- if $showExcerpt }}
+    {{- with (.Description | default .Summary | plainify | htmlUnescape) }}
+    <p>{{ . }}</p>
+    {{- end }}
+    {{- end }}
+  </article>
+  {{- end }}
+</div>

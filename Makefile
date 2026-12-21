@@ -2,13 +2,18 @@ SHELL := /usr/bin/env bash
 .SHELLFLAGS := -euo pipefail -c
 MAKEFLAGS += --silent
 
-.PHONY: init build prune-pagefind dev run test lint format upload-post-image img-upload
+.PHONY: init check-hugo build prune-pagefind dev test test-snapshots update-snapshots drills snapshot-bin lint format upload-post-image img-upload
 
 BREW_PACKAGES := go hugo node oxipng
 
 PAGEFIND_VERSION ?= 1.6.0
 PRETTIER_VERSION ?= 3.10.3
 WRANGLER_VERSION ?= latest
+
+# screenshots render only in this image (linux/amd64, as on CI); keep it on the
+# Playwright version that go.sum pins for playwright-go
+PLAYWRIGHT_IMAGE ?= mcr.microsoft.com/playwright:v1.64.1-noble
+SNAPSHOT_BIN := .cache/snapshots
 
 PAGEFIND := npx -y pagefind@$(PAGEFIND_VERSION)
 PRETTIER := npx -y prettier@$(PRETTIER_VERSION)
@@ -40,26 +45,67 @@ init:
 	$(PRETTIER) --version
 	$(WRANGLER) --version
 	oxipng --version
-	hugo version
-	hugo --environment production --renderToMemory --quiet
+	$(MAKE) check-hugo
+	hugo --renderToMemory --quiet
 	echo "init: all dependencies ready"
 
-build:
+# hugo only warns when it is older than hugo.yaml's module.hugoVersion.min
+check-hugo:
+	@want="$$(sed -n 's/^ *min: "\(.*\)"/\1/p' hugo.yaml)"; \
+	have="$$(hugo version | sed -E 's/^hugo v([0-9.]+).*/\1/')"; \
+	if [ "$$(printf '%s\n%s\n' "$$want" "$$have" | sort -V | head -n 1)" != "$$want" ]; then \
+		echo "hugo $$have is older than $$want (hugo.yaml); run: brew upgrade hugo"; exit 1; \
+	fi
+
+build: check-hugo
 	go run ./scripts/frontmatter
-	hugo --environment production --minify --gc --cleanDestinationDir
+	hugo --gc --cleanDestinationDir
 	$(PAGEFIND)
 	$(MAKE) prune-pagefind
 
 prune-pagefind:
 	rm -f $(PAGEFIND_EXTRAS)
 
-dev: build
-	hugo server --disableFastRender -e production --bind 0.0.0.0 --ignoreCache
+# a development build in .cache/dev, so the server never overwrites the
+# production public/ that the tests read; Pagefind indexes it once up front
+DEV_DIR := .cache/dev
 
-run: dev
+dev:
+	go run ./scripts/frontmatter
+	hugo --destination $(DEV_DIR) --cleanDestinationDir --quiet
+	$(PAGEFIND) --site $(DEV_DIR) --quiet
+	hugo server --destination $(DEV_DIR) --disableFastRender --bind 0.0.0.0 --ignoreCache
 
 test: build
 	go test -count=1 ./...
+
+# style and screenshot snapshots, in the pinned container because text renders
+# differently per OS; a cross-compiled test binary, so the image needs no Go
+SNAPSHOTS ?= ^(TestStyleSnapshot|TestVisualSnapshot)$$
+
+test-snapshots: build snapshot-bin
+	$(call run-snapshots,)
+
+# a human runs this after approving a style or screenshot change
+update-snapshots: build snapshot-bin
+	$(call run-snapshots,-e UPDATE_GOLDEN=1)
+
+# prove each test catches the deliberate break it guards against
+drills:
+	go run ./scripts/drills
+
+snapshot-bin:
+	mkdir -p $(SNAPSHOT_BIN) .cache/ms-playwright-go
+	GOOS=linux GOARCH=amd64 CGO_ENABLED=0 go test -c -o $(SNAPSHOT_BIN)/site.test ./tests
+	GOOS=linux GOARCH=amd64 CGO_ENABLED=0 go build -o $(SNAPSHOT_BIN)/playwright github.com/mxschmitt/playwright-go/cmd/playwright
+
+define run-snapshots
+	docker run --rm --platform linux/amd64 --init --ipc=host $(1) \
+		-e SNAPSHOTS=1 -v "$(CURDIR)":/site -w /site/tests \
+		-v "$(CURDIR)/.cache/ms-playwright-go":/root/.cache/ms-playwright-go \
+		$(PLAYWRIGHT_IMAGE) sh -c '/site/$(SNAPSHOT_BIN)/playwright --version >/dev/null && \
+		/site/$(SNAPSHOT_BIN)/site.test -test.count=1 -test.run "$(SNAPSHOTS)"'
+endef
 
 lint:
 	go vet ./...

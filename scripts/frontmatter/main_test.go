@@ -15,7 +15,7 @@ import (
 func TestPostFrontmatterConformsToCanonicalFormat(t *testing.T) {
 	root := repoRoot(t)
 
-	publishing, err := loadPublishConfig(filepath.Join(root, "config.yml"))
+	publishing, err := loadPublishConfig(filepath.Join(root, "hugo.yaml"))
 	if err != nil {
 		t.Fatal(err)
 	}

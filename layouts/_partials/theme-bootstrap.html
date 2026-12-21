@@ -1,0 +1,17 @@
+{{- /* Inline and blocking, so the stored theme applies before first paint. */ -}}
+<script>
+  {
+    let preference = "system"
+    try {
+      const stored = localStorage.getItem("theme")
+      if (stored === "light" || stored === "dark") preference = stored
+    } catch {}
+    const dark =
+      preference === "dark" ||
+      (preference === "system" && matchMedia("(prefers-color-scheme: dark)").matches)
+    document.documentElement.dataset.theme = dark ? "dark" : "light"
+    document.documentElement.dataset.themePreference = preference
+    const scheme = document.querySelector('meta[name="color-scheme"]')
+    if (scheme) scheme.content = preference === "system" ? "light dark" : preference
+  }
+</script>

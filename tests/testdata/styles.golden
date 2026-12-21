@@ -1,0 +1,2158 @@
+404 .home-section-title @1440 dark | color: rgb(178, 188, 203)
+404 .home-section-title @390 dark | color: rgb(178, 188, 203)
+404 .home-section-title @390 light | margin: 0px 0px 22px
+404 .home-section-title @834 dark | color: rgb(178, 188, 203)
+404 .home-section-title | color: rgb(71, 81, 99)
+404 .home-section-title | display: block
+404 .home-section-title | font-size: 12px
+404 .home-section-title | font-weight: 600
+404 .home-section-title | letter-spacing: 0.48px
+404 .home-section-title | line-height: 14.4px
+404 .home-section-title | margin: 0px 0px 24px
+404 main h1 @390 light | font-size: 32px
+404 main h1 @390 light | letter-spacing: -1.92px
+404 main h1 @390 light | line-height: 37.3333px
+404 main h1 @390 light | margin: 0px 0px 14.6667px
+404 main h1 | display: block
+404 main h1 | font-size: 40px
+404 main h1 | font-weight: 450
+404 main h1 | letter-spacing: -2.4px
+404 main h1 | line-height: 46.6667px
+404 main h1 | margin: 0px 0px 16px
+:root tokens @1440 dark | --accent: #6cb6ff
+:root tokens @1440 dark | --amber-200: #331b00
+:root tokens @1440 dark | --amber-400: #573300
+:root tokens @1440 dark | --amber-900: #f2a20d
+:root tokens @1440 dark | --backdrop: rgba(8, 12, 20, .68)
+:root tokens @1440 dark | --bg-2: #212b3a
+:root tokens @1440 dark | --bg: #1a2230
+:root tokens @1440 dark | --blue-200: #10233d
+:root tokens @1440 dark | --blue-400: #0d3868
+:root tokens @1440 dark | --blue-900: #52a8ff
+:root tokens @1440 dark | --border-strong: #3e4b5e
+:root tokens @1440 dark | --border: #2c3747
+:root tokens @1440 dark | --code-added-bg: #23413c
+:root tokens @1440 dark | --code-added: #c8f0cd
+:root tokens @1440 dark | --code-bg: #212b3a
+:root tokens @1440 dark | --code-builtin: #79c0ff
+:root tokens @1440 dark | --code-comment: #aab4c3
+:root tokens @1440 dark | --code-constant: #79c0ff
+:root tokens @1440 dark | --code-func: #d2a8ff
+:root tokens @1440 dark | --code-hunk-bg: #2c3747
+:root tokens @1440 dark | --code-keyword: #ff938c
+:root tokens @1440 dark | --code-removed-bg: #4a323d
+:root tokens @1440 dark | --code-removed: #ffd7d3
+:root tokens @1440 dark | --code-string: #a5d6ff
+:root tokens @1440 dark | --code-type: #ffa657
+:root tokens @1440 dark | --code-variable: #ffa657
+:root tokens @1440 dark | --faint: #9aa6b6
+:root tokens @1440 dark | --glass-edge: inset 0 1px 0 rgb(255 255 255 / .04)
+:root tokens @1440 dark | --glass: color-mix(in srgb, #212b3a 88%, transparent)
+:root tokens @1440 dark | --green-200: #0f2e18
+:root tokens @1440 dark | --green-400: #0c451b
+:root tokens @1440 dark | --green-900: #62c073
+:root tokens @1440 dark | --grid-cross: #6b7a90
+:root tokens @1440 dark | --link: #6cb6ff
+:root tokens @1440 dark | --muted: #b2bccb
+:root tokens @1440 dark | --purple-200: #2e1938
+:root tokens @1440 dark | --purple-400: #4f2768
+:root tokens @1440 dark | --purple-900: #bf7af0
+:root tokens @1440 dark | --red-200: #3c1618
+:root tokens @1440 dark | --red-400: #671e21
+:root tokens @1440 dark | --red-900: #ff6166
+:root tokens @1440 dark | --ring: 0 0 0 2px #1a2230, 0 0 0 4px #6cb6ff
+:root tokens @1440 dark | --shadow-dialog: 0 24px 80px rgba(8, 12, 20, .5), 0 8px 24px rgba(8, 12, 20, .38)
+:root tokens @1440 dark | --shadow-key: 0 1px 0 #3e4b5e
+:root tokens @1440 dark | --shadow-popover: 0 14px 32px -12px rgba(8, 12, 20, .7), 0 2px 6px rgba(8, 12, 20, .3)
+:root tokens @1440 dark | --shadow-sm: 0 1px 2px rgba(8, 12, 20, .3), 0 1px 3px rgba(8, 12, 20, .4)
+:root tokens @1440 dark | --surface-2: #273344
+:root tokens @1440 dark | --surface: #212b3a
+:root tokens @1440 dark | --text: #e4e8ef
+:root tokens @1440 dark | --visited: #6cb6ff
+:root tokens @390 dark | --accent: #6cb6ff
+:root tokens @390 dark | --amber-200: #331b00
+:root tokens @390 dark | --amber-400: #573300
+:root tokens @390 dark | --amber-900: #f2a20d
+:root tokens @390 dark | --backdrop: rgba(8, 12, 20, .68)
+:root tokens @390 dark | --bg-2: #212b3a
+:root tokens @390 dark | --bg: #1a2230
+:root tokens @390 dark | --blue-200: #10233d
+:root tokens @390 dark | --blue-400: #0d3868
+:root tokens @390 dark | --blue-900: #52a8ff
+:root tokens @390 dark | --border-strong: #3e4b5e
+:root tokens @390 dark | --border: #2c3747
+:root tokens @390 dark | --code-added-bg: #23413c
+:root tokens @390 dark | --code-added: #c8f0cd
+:root tokens @390 dark | --code-bg: #212b3a
+:root tokens @390 dark | --code-builtin: #79c0ff
+:root tokens @390 dark | --code-comment: #aab4c3
+:root tokens @390 dark | --code-constant: #79c0ff
+:root tokens @390 dark | --code-func: #d2a8ff
+:root tokens @390 dark | --code-hunk-bg: #2c3747
+:root tokens @390 dark | --code-keyword: #ff938c
+:root tokens @390 dark | --code-removed-bg: #4a323d
+:root tokens @390 dark | --code-removed: #ffd7d3
+:root tokens @390 dark | --code-string: #a5d6ff
+:root tokens @390 dark | --code-type: #ffa657
+:root tokens @390 dark | --code-variable: #ffa657
+:root tokens @390 dark | --faint: #9aa6b6
+:root tokens @390 dark | --glass-edge: inset 0 1px 0 rgb(255 255 255 / .04)
+:root tokens @390 dark | --glass: color-mix(in srgb, #212b3a 88%, transparent)
+:root tokens @390 dark | --green-200: #0f2e18
+:root tokens @390 dark | --green-400: #0c451b
+:root tokens @390 dark | --green-900: #62c073
+:root tokens @390 dark | --grid-cross: #6b7a90
+:root tokens @390 dark | --link: #6cb6ff
+:root tokens @390 dark | --muted: #b2bccb
+:root tokens @390 dark | --purple-200: #2e1938
+:root tokens @390 dark | --purple-400: #4f2768
+:root tokens @390 dark | --purple-900: #bf7af0
+:root tokens @390 dark | --red-200: #3c1618
+:root tokens @390 dark | --red-400: #671e21
+:root tokens @390 dark | --red-900: #ff6166
+:root tokens @390 dark | --ring: 0 0 0 2px #1a2230, 0 0 0 4px #6cb6ff
+:root tokens @390 dark | --shadow-dialog: 0 24px 80px rgba(8, 12, 20, .5), 0 8px 24px rgba(8, 12, 20, .38)
+:root tokens @390 dark | --shadow-key: 0 1px 0 #3e4b5e
+:root tokens @390 dark | --shadow-popover: 0 14px 32px -12px rgba(8, 12, 20, .7), 0 2px 6px rgba(8, 12, 20, .3)
+:root tokens @390 dark | --shadow-sm: 0 1px 2px rgba(8, 12, 20, .3), 0 1px 3px rgba(8, 12, 20, .4)
+:root tokens @390 dark | --surface-2: #273344
+:root tokens @390 dark | --surface: #212b3a
+:root tokens @390 dark | --text: #e4e8ef
+:root tokens @390 dark | --visited: #6cb6ff
+:root tokens @390 light | --article-gap: calc(24px * calc(16.5 / 18))
+:root tokens @390 light | --article-h2-lead: calc(48px * calc(16.5 / 18))
+:root tokens @390 light | --article-h3-lead: calc(40px * calc(16.5 / 18))
+:root tokens @390 light | --fs-article: 16.75px
+:root tokens @390 light | --fs-base: calc(16px * calc(16.5 / 18))
+:root tokens @390 light | --fs-code: max(13px, calc(14px * calc(16.5 / 18)))
+:root tokens @390 light | --fs-h1: 32px
+:root tokens @390 light | --fs-h2: 23px
+:root tokens @390 light | --fs-h3: 19px
+:root tokens @390 light | --fs-h4: 17px
+:root tokens @390 light | --fs-lg: calc(20px * calc(16.5 / 18))
+:root tokens @390 light | --fs-list-title: calc(24px * calc(16.5 / 18))
+:root tokens @390 light | --fs-md: calc(16px * calc(16.5 / 18))
+:root tokens @390 light | --fs-sm: max(13px, calc(14px * calc(16.5 / 18)))
+:root tokens @390 light | --k: calc(16.5 / 18)
+:root tokens @390 light | --lh-code: calc(22px * calc(16.5 / 18))
+:root tokens @390 light | --lh-compact: calc(20px * calc(16.5 / 18))
+:root tokens @390 light | --rail: 18px
+:root tokens @834 dark | --accent: #6cb6ff
+:root tokens @834 dark | --amber-200: #331b00
+:root tokens @834 dark | --amber-400: #573300
+:root tokens @834 dark | --amber-900: #f2a20d
+:root tokens @834 dark | --backdrop: rgba(8, 12, 20, .68)
+:root tokens @834 dark | --bg-2: #212b3a
+:root tokens @834 dark | --bg: #1a2230
+:root tokens @834 dark | --blue-200: #10233d
+:root tokens @834 dark | --blue-400: #0d3868
+:root tokens @834 dark | --blue-900: #52a8ff
+:root tokens @834 dark | --border-strong: #3e4b5e
+:root tokens @834 dark | --border: #2c3747
+:root tokens @834 dark | --code-added-bg: #23413c
+:root tokens @834 dark | --code-added: #c8f0cd
+:root tokens @834 dark | --code-bg: #212b3a
+:root tokens @834 dark | --code-builtin: #79c0ff
+:root tokens @834 dark | --code-comment: #aab4c3
+:root tokens @834 dark | --code-constant: #79c0ff
+:root tokens @834 dark | --code-func: #d2a8ff
+:root tokens @834 dark | --code-hunk-bg: #2c3747
+:root tokens @834 dark | --code-keyword: #ff938c
+:root tokens @834 dark | --code-removed-bg: #4a323d
+:root tokens @834 dark | --code-removed: #ffd7d3
+:root tokens @834 dark | --code-string: #a5d6ff
+:root tokens @834 dark | --code-type: #ffa657
+:root tokens @834 dark | --code-variable: #ffa657
+:root tokens @834 dark | --faint: #9aa6b6
+:root tokens @834 dark | --glass-edge: inset 0 1px 0 rgb(255 255 255 / .04)
+:root tokens @834 dark | --glass: color-mix(in srgb, #212b3a 88%, transparent)
+:root tokens @834 dark | --green-200: #0f2e18
+:root tokens @834 dark | --green-400: #0c451b
+:root tokens @834 dark | --green-900: #62c073
+:root tokens @834 dark | --grid-cross: #6b7a90
+:root tokens @834 dark | --link: #6cb6ff
+:root tokens @834 dark | --muted: #b2bccb
+:root tokens @834 dark | --purple-200: #2e1938
+:root tokens @834 dark | --purple-400: #4f2768
+:root tokens @834 dark | --purple-900: #bf7af0
+:root tokens @834 dark | --red-200: #3c1618
+:root tokens @834 dark | --red-400: #671e21
+:root tokens @834 dark | --red-900: #ff6166
+:root tokens @834 dark | --ring: 0 0 0 2px #1a2230, 0 0 0 4px #6cb6ff
+:root tokens @834 dark | --shadow-dialog: 0 24px 80px rgba(8, 12, 20, .5), 0 8px 24px rgba(8, 12, 20, .38)
+:root tokens @834 dark | --shadow-key: 0 1px 0 #3e4b5e
+:root tokens @834 dark | --shadow-popover: 0 14px 32px -12px rgba(8, 12, 20, .7), 0 2px 6px rgba(8, 12, 20, .3)
+:root tokens @834 dark | --shadow-sm: 0 1px 2px rgba(8, 12, 20, .3), 0 1px 3px rgba(8, 12, 20, .4)
+:root tokens @834 dark | --surface-2: #273344
+:root tokens @834 dark | --surface: #212b3a
+:root tokens @834 dark | --text: #e4e8ef
+:root tokens @834 dark | --visited: #6cb6ff
+:root tokens @834 light | --rail: 64px
+:root tokens | --accent: #0065c0
+:root tokens | --amber-200: #fff4d6
+:root tokens | --amber-400: #ffdd8f
+:root tokens | --amber-900: #985700
+:root tokens | --article-gap: calc(24px * 1)
+:root tokens | --article-h2-lead: calc(48px * 1)
+:root tokens | --article-h3-lead: calc(40px * 1)
+:root tokens | --backdrop: rgba(26, 34, 48, .42)
+:root tokens | --bg-2: #f8f9fb
+:root tokens | --bg: #f8f9fb
+:root tokens | --blue-200: #edf4ff
+:root tokens | --blue-400: #cce6ff
+:root tokens | --blue-900: #0068d6
+:root tokens | --border-strong: #c4ccd8
+:root tokens | --border: #dfe4eb
+:root tokens | --code-added-bg: #dafbe1
+:root tokens | --code-added: #116329
+:root tokens | --code-bg: #ecf0f5
+:root tokens | --code-builtin: #0550ae
+:root tokens | --code-comment: #535d67
+:root tokens | --code-constant: #0550ae
+:root tokens | --code-func: #6c32d9
+:root tokens | --code-hunk-bg: #e3e7ee
+:root tokens | --code-keyword: #b31d28
+:root tokens | --code-removed-bg: #ffebe9
+:root tokens | --code-removed: #82071e
+:root tokens | --code-string: #0a3069
+:root tokens | --code-type: #953800
+:root tokens | --code-variable: #953800
+:root tokens | --content-top-band: clamp(1.5rem, 3vw, 2rem)
+:root tokens | --content-width: 760px
+:root tokens | --ease-out: cubic-bezier(.4, 0, .2, 1)
+:root tokens | --faint: #5f6a7b
+:root tokens | --font-mono: "Geist Mono", ui-monospace, monospace
+:root tokens | --font-sans: "Geist", sans-serif
+:root tokens | --fs-2xs: 12px
+:root tokens | --fs-article: 17px
+:root tokens | --fs-base: calc(16px * 1)
+:root tokens | --fs-code: max(13px, calc(14px * 1))
+:root tokens | --fs-h1: 40px
+:root tokens | --fs-h2: 26px
+:root tokens | --fs-h3: 21px
+:root tokens | --fs-h4: 18px
+:root tokens | --fs-lg: calc(20px * 1)
+:root tokens | --fs-list-title: calc(24px * 1)
+:root tokens | --fs-md: calc(16px * 1)
+:root tokens | --fs-sm: max(13px, calc(14px * 1))
+:root tokens | --fs-xs: 13px
+:root tokens | --fw-display: 450
+:root tokens | --fw-medium: 500
+:root tokens | --fw-normal: 400
+:root tokens | --fw-semibold: 600
+:root tokens | --glass-blur: blur(16px) saturate(1.4)
+:root tokens | --glass-edge: inset 0 0 0 transparent
+:root tokens | --glass: color-mix(in srgb, #f8f9fb 88%, transparent)
+:root tokens | --green-200: #ebfaeb
+:root tokens | --green-400: #c6f1c7
+:root tokens | --green-900: #297a3a
+:root tokens | --grid-cross: #a3adbb
+:root tokens | --k: 1
+:root tokens | --lh-article: calc(28 / 18)
+:root tokens | --lh-code: calc(22px * 1)
+:root tokens | --lh-compact: calc(20px * 1)
+:root tokens | --lh-display: 1.1
+:root tokens | --lh-none: 1
+:root tokens | --lh-normal: 1.5
+:root tokens | --lh-relaxed: 1.6
+:root tokens | --lh-snug: 1.3
+:root tokens | --lh-tight: 1.2
+:root tokens | --lh-ui: 1.4
+:root tokens | --link: #0065c0
+:root tokens | --motion-fast: .15s ease
+:root tokens | --motion: .2s ease
+:root tokens | --muted: #475163
+:root tokens | --op-dim: .72
+:root tokens | --op-faint: .4
+:root tokens | --page-width: 1150px
+:root tokens | --pre-pad: 20px
+:root tokens | --purple-200: #f9f1fe
+:root tokens | --purple-400: #eddcf9
+:root tokens | --purple-900: #7820bc
+:root tokens | --radius-lg: 12px
+:root tokens | --radius-pill: 9999px
+:root tokens | --radius-sm: 4px
+:root tokens | --radius: 6px
+:root tokens | --rail: clamp(24px, 2vw, 2rem)
+:root tokens | --red-200: #ffebeb
+:root tokens | --red-400: #fdd8d8
+:root tokens | --red-900: #cb2a2f
+:root tokens | --ring: 0 0 0 2px #f8f9fb, 0 0 0 4px #0065c0
+:root tokens | --shadow-dialog: 0 24px 80px rgba(26, 34, 48, .18), 0 8px 24px rgba(26, 34, 48, .12)
+:root tokens | --shadow-key: 0 1px 0 #c4ccd8
+:root tokens | --shadow-popover: 0 12px 28px -12px rgba(26, 34, 48, .2), 0 2px 6px rgba(26, 34, 48, .05)
+:root tokens | --shadow-sm: 0 1px 2px rgba(26, 34, 48, .05), 0 1px 3px rgba(26, 34, 48, .07)
+:root tokens | --space-10: 2.5rem
+:root tokens | --space-12: 3rem
+:root tokens | --space-1: .25rem
+:root tokens | --space-2: .5rem
+:root tokens | --space-3: .75rem
+:root tokens | --space-4: 1rem
+:root tokens | --space-5: 1.25rem
+:root tokens | --space-6: 1.5rem
+:root tokens | --space-8: 2rem
+:root tokens | --surface-2: #e3e7ee
+:root tokens | --surface: #ecf0f5
+:root tokens | --text: #1a2230
+:root tokens | --transition-control: color .15s ease, border-color .15s ease, background-color .15s ease
+:root tokens | --visited: #0065c0
+archive .archive-cat @1440 dark | color: rgb(178, 188, 203)
+archive .archive-cat @390 dark | color: rgb(178, 188, 203)
+archive .archive-cat @834 dark | color: rgb(178, 188, 203)
+archive .archive-cat | color: rgb(71, 81, 99)
+archive .archive-cat | cursor: pointer
+archive .archive-cat | display: block
+archive .archive-cat | font-family: "Geist Mono", ui-monospace, monospace
+archive .archive-cat | font-size: 12px
+archive .archive-cat | letter-spacing: 0.48px
+archive .archive-cat | line-height: 16.8px
+archive .archive-cat | transition-duration: 0.15s
+archive .archive-cat | transition-property: color
+archive .archive-cat | white-space: nowrap
+archive .archive-count @1440 dark | color: rgb(154, 166, 182)
+archive .archive-count @390 dark | color: rgb(154, 166, 182)
+archive .archive-count @390 light | font-size: 13.3px
+archive .archive-count @390 light | letter-spacing: -0.76px
+archive .archive-count @390 light | line-height: 14.63px
+archive .archive-count @390 light | margin: 0px 0px 0px 7.33333px
+archive .archive-count @834 dark | color: rgb(154, 166, 182)
+archive .archive-count | color: rgb(95, 106, 123)
+archive .archive-count | font-size: 14.7px
+archive .archive-count | letter-spacing: -0.84px
+archive .archive-count | line-height: 16.17px
+archive .archive-count | margin: 0px 0px 0px 8px
+archive .archive-date @1440 dark | color: rgb(178, 188, 203)
+archive .archive-date @390 dark | color: rgb(178, 188, 203)
+archive .archive-date @834 dark | color: rgb(178, 188, 203)
+archive .archive-date | color: rgb(71, 81, 99)
+archive .archive-date | display: block
+archive .archive-date | font-family: "Geist Mono", ui-monospace, monospace
+archive .archive-date | font-size: 13px
+archive .archive-date | letter-spacing: -0.13px
+archive .archive-date | line-height: 18.2px
+archive .archive-date | white-space: nowrap
+archive .archive-list | display: block
+archive .archive-row @1440 dark | border-bottom: 1px solid rgb(44, 55, 71)
+archive .archive-row @390 dark | border-bottom: 1px solid rgb(44, 55, 71)
+archive .archive-row @390 light | gap: 3.66667px 14.6667px
+archive .archive-row @390 light | margin: 0px 0px 7.33333px
+archive .archive-row @390 light | padding: 11px 0px
+archive .archive-row @834 dark | border-bottom: 1px solid rgb(44, 55, 71)
+archive .archive-row | border-bottom: 1px solid rgb(223, 228, 235)
+archive .archive-row | display: grid
+archive .archive-row | gap: 12px 16px
+archive .archive-row | margin: 0px 0px 8px
+archive .archive-row | padding: 12px 0px
+archive .archive-title @390 light | letter-spacing: -0.161333px
+archive .archive-title @390 light | line-height: 19.0667px
+archive .archive-title | cursor: pointer
+archive .archive-title | display: block
+archive .archive-title | letter-spacing: -0.176px
+archive .archive-title | line-height: 20.8px
+archive .archive-title | transition-duration: 0.15s
+archive .archive-title | transition-property: color
+archive .archive-year @390 light | margin: 29.3333px 0px 0px
+archive .archive-year | display: block
+archive .archive-year | margin: 32px 0px 0px
+fixture .alert-caution .alert-title @1440 dark | color: rgb(255, 97, 102)
+fixture .alert-caution .alert-title @390 dark | color: rgb(255, 97, 102)
+fixture .alert-caution .alert-title @390 light | gap: 7.33333px
+fixture .alert-caution .alert-title @390 light | margin: 0px 0px 7.33333px
+fixture .alert-caution .alert-title @834 dark | color: rgb(255, 97, 102)
+fixture .alert-caution .alert-title | color: rgb(203, 42, 47)
+fixture .alert-caution .alert-title | display: flex
+fixture .alert-caution .alert-title | font-family: "Geist Mono", ui-monospace, monospace
+fixture .alert-caution .alert-title | font-size: 13px
+fixture .alert-caution .alert-title | font-weight: 500
+fixture .alert-caution .alert-title | gap: 8px
+fixture .alert-caution .alert-title | letter-spacing: 1.04px
+fixture .alert-caution .alert-title | line-height: 18.2px
+fixture .alert-caution .alert-title | margin: 0px 0px 8px
+fixture .alert-caution .alert-title | text-transform: uppercase
+fixture .alert-caution .codeblock @1440 dark | border-bottom: 1px solid color(srgb 0.301092 0.272176 0.335633)
+fixture .alert-caution .codeblock @1440 dark | border-left: 1px solid color(srgb 0.301092 0.272176 0.335633)
+fixture .alert-caution .codeblock @1440 dark | border-right: 1px solid color(srgb 0.301092 0.272176 0.335633)
+fixture .alert-caution .codeblock @1440 dark | border-top: 1px solid color(srgb 0.301092 0.272176 0.335633)
+fixture .alert-caution .codeblock @390 dark | border-bottom: 1px solid color(srgb 0.301092 0.272176 0.335633)
+fixture .alert-caution .codeblock @390 dark | border-left: 1px solid color(srgb 0.301092 0.272176 0.335633)
+fixture .alert-caution .codeblock @390 dark | border-right: 1px solid color(srgb 0.301092 0.272176 0.335633)
+fixture .alert-caution .codeblock @390 dark | border-top: 1px solid color(srgb 0.301092 0.272176 0.335633)
+fixture .alert-caution .codeblock @390 light | font-size: 16.75px
+fixture .alert-caution .codeblock @390 light | line-height: 26.0556px
+fixture .alert-caution .codeblock @390 light | margin: 22px 0px 0px
+fixture .alert-caution .codeblock @834 dark | border-bottom: 1px solid color(srgb 0.301092 0.272176 0.335633)
+fixture .alert-caution .codeblock @834 dark | border-left: 1px solid color(srgb 0.301092 0.272176 0.335633)
+fixture .alert-caution .codeblock @834 dark | border-right: 1px solid color(srgb 0.301092 0.272176 0.335633)
+fixture .alert-caution .codeblock @834 dark | border-top: 1px solid color(srgb 0.301092 0.272176 0.335633)
+fixture .alert-caution .codeblock | border-bottom: 1px solid color(srgb 0.814714 0.765496 0.801462)
+fixture .alert-caution .codeblock | border-left: 1px solid color(srgb 0.814714 0.765496 0.801462)
+fixture .alert-caution .codeblock | border-radius: 6px
+fixture .alert-caution .codeblock | border-right: 1px solid color(srgb 0.814714 0.765496 0.801462)
+fixture .alert-caution .codeblock | border-top: 1px solid color(srgb 0.814714 0.765496 0.801462)
+fixture .alert-caution .codeblock | display: block
+fixture .alert-caution .codeblock | font-size: 17px
+fixture .alert-caution .codeblock | line-height: 26.4444px
+fixture .alert-caution .codeblock | margin: 24px 0px 0px
+fixture .alert-caution .codeblock | overflow-x: hidden
+fixture .alert-caution .codeblock | position: relative
+fixture .alert-caution @1440 dark | background-color: color(srgb 0.137882 0.143216 0.196706)
+fixture .alert-caution @1440 dark | border-bottom: 1px solid color(srgb 0.354588 0.251922 0.305176)
+fixture .alert-caution @1440 dark | border-left: 1px solid color(srgb 0.354588 0.251922 0.305176)
+fixture .alert-caution @1440 dark | border-right: 1px solid color(srgb 0.354588 0.251922 0.305176)
+fixture .alert-caution @1440 dark | border-top: 1px solid color(srgb 0.354588 0.251922 0.305176)
+fixture .alert-caution @390 dark | background-color: color(srgb 0.137882 0.143216 0.196706)
+fixture .alert-caution @390 dark | border-bottom: 1px solid color(srgb 0.354588 0.251922 0.305176)
+fixture .alert-caution @390 dark | border-left: 1px solid color(srgb 0.354588 0.251922 0.305176)
+fixture .alert-caution @390 dark | border-right: 1px solid color(srgb 0.354588 0.251922 0.305176)
+fixture .alert-caution @390 dark | border-top: 1px solid color(srgb 0.354588 0.251922 0.305176)
+fixture .alert-caution @390 light | font-size: 16.75px
+fixture .alert-caution @390 light | line-height: 26.0556px
+fixture .alert-caution @390 light | margin: 22px 0px
+fixture .alert-caution @390 light | padding: 14.6667px 18.3333px
+fixture .alert-caution @834 dark | background-color: color(srgb 0.137882 0.143216 0.196706)
+fixture .alert-caution @834 dark | border-bottom: 1px solid color(srgb 0.354588 0.251922 0.305176)
+fixture .alert-caution @834 dark | border-left: 1px solid color(srgb 0.354588 0.251922 0.305176)
+fixture .alert-caution @834 dark | border-right: 1px solid color(srgb 0.354588 0.251922 0.305176)
+fixture .alert-caution @834 dark | border-top: 1px solid color(srgb 0.354588 0.251922 0.305176)
+fixture .alert-caution ul @390 light | font-size: 16.75px
+fixture .alert-caution ul @390 light | line-height: 26.0556px
+fixture .alert-caution ul @390 light | margin: 3.66667px 0px 22px
+fixture .alert-caution ul | display: block
+fixture .alert-caution ul | font-size: 17px
+fixture .alert-caution ul | line-height: 26.4444px
+fixture .alert-caution ul | margin: 4px 0px 24px
+fixture .alert-caution ul | padding: 0px 0px 0px 20px
+fixture .alert-caution | background-color: color(srgb 0.96549 0.944 0.952314)
+fixture .alert-caution | border-bottom: 1px solid color(srgb 0.857255 0.733647 0.759373)
+fixture .alert-caution | border-left: 1px solid color(srgb 0.857255 0.733647 0.759373)
+fixture .alert-caution | border-radius: 6px
+fixture .alert-caution | border-right: 1px solid color(srgb 0.857255 0.733647 0.759373)
+fixture .alert-caution | border-top: 1px solid color(srgb 0.857255 0.733647 0.759373)
+fixture .alert-caution | display: block
+fixture .alert-caution | font-size: 17px
+fixture .alert-caution | line-height: 26.4444px
+fixture .alert-caution | margin: 24px 0px
+fixture .alert-caution | padding: 16px 20px
+fixture .alert-caution | transition-duration: 0.2s, 0.2s
+fixture .alert-caution | transition-property: background-color, border-color
+fixture .alert-important .alert-title @1440 dark | color: rgb(191, 122, 240)
+fixture .alert-important .alert-title @390 dark | color: rgb(191, 122, 240)
+fixture .alert-important .alert-title @390 light | gap: 7.33333px
+fixture .alert-important .alert-title @390 light | margin: 0px 0px 7.33333px
+fixture .alert-important .alert-title @834 dark | color: rgb(191, 122, 240)
+fixture .alert-important .alert-title | color: rgb(120, 32, 188)
+fixture .alert-important .alert-title | display: flex
+fixture .alert-important .alert-title | font-family: "Geist Mono", ui-monospace, monospace
+fixture .alert-important .alert-title | font-size: 13px
+fixture .alert-important .alert-title | font-weight: 500
+fixture .alert-important .alert-title | gap: 8px
+fixture .alert-important .alert-title | letter-spacing: 1.04px
+fixture .alert-important .alert-title | line-height: 18.2px
+fixture .alert-important .alert-title | margin: 0px 0px 8px
+fixture .alert-important .alert-title | text-transform: uppercase
+fixture .alert-important @1440 dark | background-color: color(srgb 0.127843 0.147137 0.218353)
+fixture .alert-important @1440 dark | border-bottom: 1px solid color(srgb 0.299373 0.27349 0.424235)
+fixture .alert-important @1440 dark | border-left: 1px solid color(srgb 0.299373 0.27349 0.424235)
+fixture .alert-important @1440 dark | border-right: 1px solid color(srgb 0.299373 0.27349 0.424235)
+fixture .alert-important @1440 dark | border-top: 1px solid color(srgb 0.299373 0.27349 0.424235)
+fixture .alert-important @390 dark | background-color: color(srgb 0.127843 0.147137 0.218353)
+fixture .alert-important @390 dark | border-bottom: 1px solid color(srgb 0.299373 0.27349 0.424235)
+fixture .alert-important @390 dark | border-left: 1px solid color(srgb 0.299373 0.27349 0.424235)
+fixture .alert-important @390 dark | border-right: 1px solid color(srgb 0.299373 0.27349 0.424235)
+fixture .alert-important @390 dark | border-top: 1px solid color(srgb 0.299373 0.27349 0.424235)
+fixture .alert-important @390 light | font-size: 16.75px
+fixture .alert-important @390 light | line-height: 26.0556px
+fixture .alert-important @390 light | margin: 22px 0px
+fixture .alert-important @390 light | padding: 14.6667px 18.3333px
+fixture .alert-important @834 dark | background-color: color(srgb 0.127843 0.147137 0.218353)
+fixture .alert-important @834 dark | border-bottom: 1px solid color(srgb 0.299373 0.27349 0.424235)
+fixture .alert-important @834 dark | border-left: 1px solid color(srgb 0.299373 0.27349 0.424235)
+fixture .alert-important @834 dark | border-right: 1px solid color(srgb 0.299373 0.27349 0.424235)
+fixture .alert-important @834 dark | border-top: 1px solid color(srgb 0.299373 0.27349 0.424235)
+fixture .alert-important | background-color: color(srgb 0.952471 0.942431 0.974431)
+fixture .alert-important | border-bottom: 1px solid color(srgb 0.785647 0.72502 0.88102)
+fixture .alert-important | border-left: 1px solid color(srgb 0.785647 0.72502 0.88102)
+fixture .alert-important | border-radius: 6px
+fixture .alert-important | border-right: 1px solid color(srgb 0.785647 0.72502 0.88102)
+fixture .alert-important | border-top: 1px solid color(srgb 0.785647 0.72502 0.88102)
+fixture .alert-important | display: block
+fixture .alert-important | font-size: 17px
+fixture .alert-important | line-height: 26.4444px
+fixture .alert-important | margin: 24px 0px
+fixture .alert-important | padding: 16px 20px
+fixture .alert-important | transition-duration: 0.2s, 0.2s
+fixture .alert-important | transition-property: background-color, border-color
+fixture .alert-note .alert-title @1440 dark | color: rgb(82, 168, 255)
+fixture .alert-note .alert-title @390 dark | color: rgb(82, 168, 255)
+fixture .alert-note .alert-title @390 light | gap: 7.33333px
+fixture .alert-note .alert-title @390 light | margin: 0px 0px 7.33333px
+fixture .alert-note .alert-title @834 dark | color: rgb(82, 168, 255)
+fixture .alert-note .alert-title | color: rgb(0, 104, 214)
+fixture .alert-note .alert-title | display: flex
+fixture .alert-note .alert-title | font-family: "Geist Mono", ui-monospace, monospace
+fixture .alert-note .alert-title | font-size: 13px
+fixture .alert-note .alert-title | font-weight: 500
+fixture .alert-note .alert-title | gap: 8px
+fixture .alert-note .alert-title | letter-spacing: 1.04px
+fixture .alert-note .alert-title | line-height: 18.2px
+fixture .alert-note .alert-title | margin: 0px 0px 8px
+fixture .alert-note .alert-title | text-transform: uppercase
+fixture .alert-note @1440 dark | background-color: color(srgb 0.110745 0.154353 0.220706)
+fixture .alert-note @1440 dark | border-bottom: 1px solid color(srgb 0.205333 0.313176 0.437177)
+fixture .alert-note @1440 dark | border-left: 1px solid color(srgb 0.205333 0.313176 0.437177)
+fixture .alert-note @1440 dark | border-right: 1px solid color(srgb 0.205333 0.313176 0.437177)
+fixture .alert-note @1440 dark | border-top: 1px solid color(srgb 0.205333 0.313176 0.437177)
+fixture .alert-note @390 dark | background-color: color(srgb 0.110745 0.154353 0.220706)
+fixture .alert-note @390 dark | border-bottom: 1px solid color(srgb 0.205333 0.313176 0.437177)
+fixture .alert-note @390 dark | border-left: 1px solid color(srgb 0.205333 0.313176 0.437177)
+fixture .alert-note @390 dark | border-right: 1px solid color(srgb 0.205333 0.313176 0.437177)
+fixture .alert-note @390 dark | border-top: 1px solid color(srgb 0.205333 0.313176 0.437177)
+fixture .alert-note @390 light | font-size: 16.75px
+fixture .alert-note @390 light | line-height: 26.0556px
+fixture .alert-note @390 light | margin: 22px 0px
+fixture .alert-note @390 light | padding: 14.6667px 18.3333px
+fixture .alert-note @834 dark | background-color: color(srgb 0.110745 0.154353 0.220706)
+fixture .alert-note @834 dark | border-bottom: 1px solid color(srgb 0.205333 0.313176 0.437177)
+fixture .alert-note @834 dark | border-left: 1px solid color(srgb 0.205333 0.313176 0.437177)
+fixture .alert-note @834 dark | border-right: 1px solid color(srgb 0.205333 0.313176 0.437177)
+fixture .alert-note @834 dark | border-top: 1px solid color(srgb 0.205333 0.313176 0.437177)
+fixture .alert-note | background-color: color(srgb 0.933647 0.953726 0.97851)
+fixture .alert-note | border-bottom: 1px solid color(srgb 0.682118 0.787137 0.903451)
+fixture .alert-note | border-left: 1px solid color(srgb 0.682118 0.787137 0.903451)
+fixture .alert-note | border-radius: 6px
+fixture .alert-note | border-right: 1px solid color(srgb 0.682118 0.787137 0.903451)
+fixture .alert-note | border-top: 1px solid color(srgb 0.682118 0.787137 0.903451)
+fixture .alert-note | display: block
+fixture .alert-note | font-size: 17px
+fixture .alert-note | line-height: 26.4444px
+fixture .alert-note | margin: 24px 0px
+fixture .alert-note | padding: 16px 20px
+fixture .alert-note | transition-duration: 0.2s, 0.2s
+fixture .alert-note | transition-property: background-color, border-color
+fixture .alert-tip .alert-title @1440 dark | color: rgb(98, 192, 115)
+fixture .alert-tip .alert-title @390 dark | color: rgb(98, 192, 115)
+fixture .alert-tip .alert-title @390 light | gap: 7.33333px
+fixture .alert-tip .alert-title @390 light | margin: 0px 0px 7.33333px
+fixture .alert-tip .alert-title @834 dark | color: rgb(98, 192, 115)
+fixture .alert-tip .alert-title | color: rgb(41, 122, 58)
+fixture .alert-tip .alert-title | display: flex
+fixture .alert-tip .alert-title | font-family: "Geist Mono", ui-monospace, monospace
+fixture .alert-tip .alert-title | font-size: 13px
+fixture .alert-tip .alert-title | font-weight: 500
+fixture .alert-tip .alert-title | gap: 8px
+fixture .alert-tip .alert-title | letter-spacing: 1.04px
+fixture .alert-tip .alert-title | line-height: 18.2px
+fixture .alert-tip .alert-title | margin: 0px 0px 8px
+fixture .alert-tip .alert-title | text-transform: uppercase
+fixture .alert-tip @1440 dark | background-color: color(srgb 0.113255 0.158118 0.198745)
+fixture .alert-tip @1440 dark | border-bottom: 1px solid color(srgb 0.219137 0.333882 0.316392)
+fixture .alert-tip @1440 dark | border-left: 1px solid color(srgb 0.219137 0.333882 0.316392)
+fixture .alert-tip @1440 dark | border-right: 1px solid color(srgb 0.219137 0.333882 0.316392)
+fixture .alert-tip @1440 dark | border-top: 1px solid color(srgb 0.219137 0.333882 0.316392)
+fixture .alert-tip @390 dark | background-color: color(srgb 0.113255 0.158118 0.198745)
+fixture .alert-tip @390 dark | border-bottom: 1px solid color(srgb 0.219137 0.333882 0.316392)
+fixture .alert-tip @390 dark | border-left: 1px solid color(srgb 0.219137 0.333882 0.316392)
+fixture .alert-tip @390 dark | border-right: 1px solid color(srgb 0.219137 0.333882 0.316392)
+fixture .alert-tip @390 dark | border-top: 1px solid color(srgb 0.219137 0.333882 0.316392)
+fixture .alert-tip @390 light | font-size: 16.75px
+fixture .alert-tip @390 light | line-height: 26.0556px
+fixture .alert-tip @390 light | margin: 22px 0px
+fixture .alert-tip @390 light | padding: 14.6667px 18.3333px
+fixture .alert-tip @834 dark | background-color: color(srgb 0.113255 0.158118 0.198745)
+fixture .alert-tip @834 dark | border-bottom: 1px solid color(srgb 0.219137 0.333882 0.316392)
+fixture .alert-tip @834 dark | border-left: 1px solid color(srgb 0.219137 0.333882 0.316392)
+fixture .alert-tip @834 dark | border-right: 1px solid color(srgb 0.219137 0.333882 0.316392)
+fixture .alert-tip @834 dark | border-top: 1px solid color(srgb 0.219137 0.333882 0.316392)
+fixture .alert-tip | background-color: color(srgb 0.940078 0.956549 0.954039)
+fixture .alert-tip | border-bottom: 1px solid color(srgb 0.71749 0.802667 0.768863)
+fixture .alert-tip | border-left: 1px solid color(srgb 0.71749 0.802667 0.768863)
+fixture .alert-tip | border-radius: 6px
+fixture .alert-tip | border-right: 1px solid color(srgb 0.71749 0.802667 0.768863)
+fixture .alert-tip | border-top: 1px solid color(srgb 0.71749 0.802667 0.768863)
+fixture .alert-tip | display: block
+fixture .alert-tip | font-size: 17px
+fixture .alert-tip | line-height: 26.4444px
+fixture .alert-tip | margin: 24px 0px
+fixture .alert-tip | padding: 16px 20px
+fixture .alert-tip | transition-duration: 0.2s, 0.2s
+fixture .alert-tip | transition-property: background-color, border-color
+fixture .alert-warning .alert-title @1440 dark | color: rgb(242, 162, 13)
+fixture .alert-warning .alert-title @390 dark | color: rgb(242, 162, 13)
+fixture .alert-warning .alert-title @390 light | gap: 7.33333px
+fixture .alert-warning .alert-title @390 light | margin: 0px 0px 7.33333px
+fixture .alert-warning .alert-title @834 dark | color: rgb(242, 162, 13)
+fixture .alert-warning .alert-title | color: rgb(152, 87, 0)
+fixture .alert-warning .alert-title | display: flex
+fixture .alert-warning .alert-title | font-family: "Geist Mono", ui-monospace, monospace
+fixture .alert-warning .alert-title | font-size: 13px
+fixture .alert-warning .alert-title | font-weight: 500
+fixture .alert-warning .alert-title | gap: 8px
+fixture .alert-warning .alert-title | letter-spacing: 1.04px
+fixture .alert-warning .alert-title | line-height: 18.2px
+fixture .alert-warning .alert-title | margin: 0px 0px 8px
+fixture .alert-warning .alert-title | text-transform: uppercase
+fixture .alert-warning @1440 dark | background-color: color(srgb 0.135843 0.153412 0.182745)
+fixture .alert-warning @1440 dark | border-bottom: 1px solid color(srgb 0.343373 0.308 0.228392)
+fixture .alert-warning @1440 dark | border-left: 1px solid color(srgb 0.343373 0.308 0.228392)
+fixture .alert-warning @1440 dark | border-right: 1px solid color(srgb 0.343373 0.308 0.228392)
+fixture .alert-warning @1440 dark | border-top: 1px solid color(srgb 0.343373 0.308 0.228392)
+fixture .alert-warning @390 dark | background-color: color(srgb 0.135843 0.153412 0.182745)
+fixture .alert-warning @390 dark | border-bottom: 1px solid color(srgb 0.343373 0.308 0.228392)
+fixture .alert-warning @390 dark | border-left: 1px solid color(srgb 0.343373 0.308 0.228392)
+fixture .alert-warning @390 dark | border-right: 1px solid color(srgb 0.343373 0.308 0.228392)
+fixture .alert-warning @390 dark | border-top: 1px solid color(srgb 0.343373 0.308 0.228392)
+fixture .alert-warning @390 light | font-size: 16.75px
+fixture .alert-warning @390 light | line-height: 26.0556px
+fixture .alert-warning @390 light | margin: 22px 0px
+fixture .alert-warning @390 light | padding: 14.6667px 18.3333px
+fixture .alert-warning @834 dark | background-color: color(srgb 0.135843 0.153412 0.182745)
+fixture .alert-warning @834 dark | border-bottom: 1px solid color(srgb 0.343373 0.308 0.228392)
+fixture .alert-warning @834 dark | border-left: 1px solid color(srgb 0.343373 0.308 0.228392)
+fixture .alert-warning @834 dark | border-right: 1px solid color(srgb 0.343373 0.308 0.228392)
+fixture .alert-warning @834 dark | border-top: 1px solid color(srgb 0.343373 0.308 0.228392)
+fixture .alert-warning | background-color: color(srgb 0.95749 0.951059 0.944941)
+fixture .alert-warning | border-bottom: 1px solid color(srgb 0.813255 0.772471 0.718823)
+fixture .alert-warning | border-left: 1px solid color(srgb 0.813255 0.772471 0.718823)
+fixture .alert-warning | border-radius: 6px
+fixture .alert-warning | border-right: 1px solid color(srgb 0.813255 0.772471 0.718823)
+fixture .alert-warning | border-top: 1px solid color(srgb 0.813255 0.772471 0.718823)
+fixture .alert-warning | display: block
+fixture .alert-warning | font-size: 17px
+fixture .alert-warning | line-height: 26.4444px
+fixture .alert-warning | margin: 24px 0px
+fixture .alert-warning | padding: 16px 20px
+fixture .alert-warning | transition-duration: 0.2s, 0.2s
+fixture .alert-warning | transition-property: background-color, border-color
+fixture .article-content :not(pre) > code @1440 dark | background-color: color(srgb 0.894118 0.909804 0.937255 / 0.07)
+fixture .article-content :not(pre) > code @390 dark | background-color: color(srgb 0.894118 0.909804 0.937255 / 0.07)
+fixture .article-content :not(pre) > code @390 light | font-size: 13px
+fixture .article-content :not(pre) > code @390 light | line-height: 20.2222px
+fixture .article-content :not(pre) > code @390 light | padding: 1.56px 4.42px
+fixture .article-content :not(pre) > code @834 dark | background-color: color(srgb 0.894118 0.909804 0.937255 / 0.07)
+fixture .article-content :not(pre) > code | background-color: color(srgb 0.101961 0.133333 0.188235 / 0.07)
+fixture .article-content :not(pre) > code | border-radius: 4px
+fixture .article-content :not(pre) > code | font-family: "Geist Mono", ui-monospace, monospace
+fixture .article-content :not(pre) > code | font-size: 14px
+fixture .article-content :not(pre) > code | line-height: 21.7778px
+fixture .article-content :not(pre) > code | padding: 1.68px 4.76px
+fixture .article-content :not(pre) > code | transition-duration: 0.2s, 0.2s
+fixture .article-content :not(pre) > code | transition-property: background-color, border-color
+fixture .article-content :not(pre) > code | white-space: nowrap
+fixture .article-content > .codeblock .copy-code @1440 dark | color: rgb(154, 166, 182)
+fixture .article-content > .codeblock .copy-code @390 dark | color: rgb(154, 166, 182)
+fixture .article-content > .codeblock .copy-code @834 dark | color: rgb(154, 166, 182)
+fixture .article-content > .codeblock .copy-code | border-bottom: 1px solid rgba(0, 0, 0, 0)
+fixture .article-content > .codeblock .copy-code | border-left: 1px solid rgba(0, 0, 0, 0)
+fixture .article-content > .codeblock .copy-code | border-radius: 6px
+fixture .article-content > .codeblock .copy-code | border-right: 1px solid rgba(0, 0, 0, 0)
+fixture .article-content > .codeblock .copy-code | border-top: 1px solid rgba(0, 0, 0, 0)
+fixture .article-content > .codeblock .copy-code | color: rgb(95, 106, 123)
+fixture .article-content > .codeblock .copy-code | cursor: pointer
+fixture .article-content > .codeblock .copy-code | display: flex
+fixture .article-content > .codeblock .copy-code | font-family: Arial
+fixture .article-content > .codeblock .copy-code | font-size: 13.3333px
+fixture .article-content > .codeblock .copy-code | opacity: 0
+fixture .article-content > .codeblock .copy-code | position: absolute
+fixture .article-content > .codeblock .copy-code | text-align: center
+fixture .article-content > .codeblock .copy-code | transition-duration: 0.15s, 0.15s, 0.15s, 0.15s
+fixture .article-content > .codeblock .copy-code | transition-property: color, border-color, background-color, opacity
+fixture .article-content > .codeblock .highlight @390 light | font-size: 16.75px
+fixture .article-content > .codeblock .highlight @390 light | line-height: 26.0556px
+fixture .article-content > .codeblock .highlight | display: block
+fixture .article-content > .codeblock .highlight | font-size: 17px
+fixture .article-content > .codeblock .highlight | line-height: 26.4444px
+fixture .article-content > .codeblock .line @390 light | font-size: 13px
+fixture .article-content > .codeblock .line @390 light | line-height: 20.1667px
+fixture .article-content > .codeblock .line | display: block
+fixture .article-content > .codeblock .line | font-family: "Geist Mono", ui-monospace, monospace
+fixture .article-content > .codeblock .line | font-size: 14px
+fixture .article-content > .codeblock .line | line-height: 22px
+fixture .article-content > .codeblock .line | padding: 0px 20px
+fixture .article-content > .codeblock .line | white-space: pre
+fixture .article-content > .codeblock @1440 dark | border-bottom: 1px solid rgb(44, 55, 71)
+fixture .article-content > .codeblock @1440 dark | border-left: 1px solid rgb(44, 55, 71)
+fixture .article-content > .codeblock @1440 dark | border-right: 1px solid rgb(44, 55, 71)
+fixture .article-content > .codeblock @1440 dark | border-top: 1px solid rgb(44, 55, 71)
+fixture .article-content > .codeblock @390 dark | border-bottom: 1px solid rgb(44, 55, 71)
+fixture .article-content > .codeblock @390 dark | border-left: 1px solid rgb(44, 55, 71)
+fixture .article-content > .codeblock @390 dark | border-right: 1px solid rgb(44, 55, 71)
+fixture .article-content > .codeblock @390 dark | border-top: 1px solid rgb(44, 55, 71)
+fixture .article-content > .codeblock @390 light | font-size: 16.75px
+fixture .article-content > .codeblock @390 light | line-height: 26.0556px
+fixture .article-content > .codeblock @390 light | margin: 22px 0px
+fixture .article-content > .codeblock @834 dark | border-bottom: 1px solid rgb(44, 55, 71)
+fixture .article-content > .codeblock @834 dark | border-left: 1px solid rgb(44, 55, 71)
+fixture .article-content > .codeblock @834 dark | border-right: 1px solid rgb(44, 55, 71)
+fixture .article-content > .codeblock @834 dark | border-top: 1px solid rgb(44, 55, 71)
+fixture .article-content > .codeblock code @390 light | font-size: 13px
+fixture .article-content > .codeblock code @390 light | line-height: 20.1667px
+fixture .article-content > .codeblock code | border-radius: 4px
+fixture .article-content > .codeblock code | display: inline-block
+fixture .article-content > .codeblock code | font-family: "Geist Mono", ui-monospace, monospace
+fixture .article-content > .codeblock code | font-size: 14px
+fixture .article-content > .codeblock code | line-height: 22px
+fixture .article-content > .codeblock code | transition-duration: 0.2s, 0.2s
+fixture .article-content > .codeblock code | transition-property: background-color, border-color
+fixture .article-content > .codeblock code | white-space: pre
+fixture .article-content > .codeblock pre @1440 dark | background-color: rgb(33, 43, 58)
+fixture .article-content > .codeblock pre @390 dark | background-color: rgb(33, 43, 58)
+fixture .article-content > .codeblock pre @834 dark | background-color: rgb(33, 43, 58)
+fixture .article-content > .codeblock pre | background-color: rgb(236, 240, 245)
+fixture .article-content > .codeblock pre | display: block
+fixture .article-content > .codeblock pre | font-family: "Geist Mono", ui-monospace, monospace
+fixture .article-content > .codeblock pre | margin: 0px 1px
+fixture .article-content > .codeblock pre | max-width: 100%
+fixture .article-content > .codeblock pre | overflow-x: auto
+fixture .article-content > .codeblock pre | padding: 20px 0px
+fixture .article-content > .codeblock pre | transition-duration: 0.2s, 0.2s
+fixture .article-content > .codeblock pre | transition-property: background-color, border-color
+fixture .article-content > .codeblock pre | white-space: pre
+fixture .article-content > .codeblock | border-bottom: 1px solid rgb(223, 228, 235)
+fixture .article-content > .codeblock | border-left: 1px solid rgb(223, 228, 235)
+fixture .article-content > .codeblock | border-radius: 6px
+fixture .article-content > .codeblock | border-right: 1px solid rgb(223, 228, 235)
+fixture .article-content > .codeblock | border-top: 1px solid rgb(223, 228, 235)
+fixture .article-content > .codeblock | display: block
+fixture .article-content > .codeblock | font-size: 17px
+fixture .article-content > .codeblock | line-height: 26.4444px
+fixture .article-content > .codeblock | margin: 24px 0px
+fixture .article-content > .codeblock | overflow-x: hidden
+fixture .article-content > .codeblock | position: relative
+fixture .article-content > p @390 light | font-size: 16.75px
+fixture .article-content > p @390 light | line-height: 26.0556px
+fixture .article-content > p @390 light | margin: 0px 0px 22px
+fixture .article-content > p | display: block
+fixture .article-content > p | font-size: 17px
+fixture .article-content > p | line-height: 26.4444px
+fixture .article-content > p | margin: 0px 0px 24px
+fixture .article-content a @1440 dark | background-image: linear-gradient(rgb(108, 182, 255), rgb(108, 182, 255)), linear-gradient(color(srgb 0.423529 0.713726 1 / 0.44), color(srgb 0.423529 0.713726 1 / 0.44))
+fixture .article-content a @1440 dark | color: rgb(108, 182, 255)
+fixture .article-content a @390 dark | background-image: linear-gradient(rgb(108, 182, 255), rgb(108, 182, 255)), linear-gradient(color(srgb 0.423529 0.713726 1 / 0.44), color(srgb 0.423529 0.713726 1 / 0.44))
+fixture .article-content a @390 dark | color: rgb(108, 182, 255)
+fixture .article-content a @390 light | font-size: 16.75px
+fixture .article-content a @390 light | line-height: 26.0556px
+fixture .article-content a @834 dark | background-image: linear-gradient(rgb(108, 182, 255), rgb(108, 182, 255)), linear-gradient(color(srgb 0.423529 0.713726 1 / 0.44), color(srgb 0.423529 0.713726 1 / 0.44))
+fixture .article-content a @834 dark | color: rgb(108, 182, 255)
+fixture .article-content a code @1440 dark | background-color: color(srgb 0.894118 0.909804 0.937255 / 0.07)
+fixture .article-content a code @1440 dark | color: rgb(108, 182, 255)
+fixture .article-content a code @390 dark | background-color: color(srgb 0.894118 0.909804 0.937255 / 0.07)
+fixture .article-content a code @390 dark | color: rgb(108, 182, 255)
+fixture .article-content a code @390 light | font-size: 13px
+fixture .article-content a code @390 light | line-height: 20.2222px
+fixture .article-content a code @390 light | padding: 1.56px 4.42px
+fixture .article-content a code @834 dark | background-color: color(srgb 0.894118 0.909804 0.937255 / 0.07)
+fixture .article-content a code @834 dark | color: rgb(108, 182, 255)
+fixture .article-content a code | background-color: color(srgb 0.101961 0.133333 0.188235 / 0.07)
+fixture .article-content a code | border-radius: 4px
+fixture .article-content a code | color: rgb(0, 101, 192)
+fixture .article-content a code | cursor: pointer
+fixture .article-content a code | font-family: "Geist Mono", ui-monospace, monospace
+fixture .article-content a code | font-size: 14px
+fixture .article-content a code | line-height: 21.7778px
+fixture .article-content a code | padding: 1.68px 4.76px
+fixture .article-content a code | transition-duration: 0.2s, 0.2s
+fixture .article-content a code | transition-property: background-color, border-color
+fixture .article-content a code | white-space: nowrap
+fixture .article-content a | background-image: linear-gradient(rgb(0, 101, 192), rgb(0, 101, 192)), linear-gradient(color(srgb 0 0.396078 0.752941 / 0.44), color(srgb 0 0.396078 0.752941 / 0.44))
+fixture .article-content a | color: rgb(0, 101, 192)
+fixture .article-content a | cursor: pointer
+fixture .article-content a | font-size: 17px
+fixture .article-content a | line-height: 26.4444px
+fixture .article-content a | transition-duration: 0.25s, 0.15s
+fixture .article-content a | transition-property: background-size, color
+fixture .article-content blockquote @1440 dark | border-left: 2px solid rgb(228, 232, 239)
+fixture .article-content blockquote @390 dark | border-left: 2px solid rgb(228, 232, 239)
+fixture .article-content blockquote @390 light | font-size: 16.75px
+fixture .article-content blockquote @390 light | line-height: 26.0556px
+fixture .article-content blockquote @390 light | margin: 33px 0px
+fixture .article-content blockquote @390 light | padding: 1.675px 0px 1.675px 18.3333px
+fixture .article-content blockquote @834 dark | border-left: 2px solid rgb(228, 232, 239)
+fixture .article-content blockquote p @390 light | font-size: 16.75px
+fixture .article-content blockquote p @390 light | line-height: 26.0556px
+fixture .article-content blockquote p | display: block
+fixture .article-content blockquote p | font-size: 17px
+fixture .article-content blockquote p | font-style: italic
+fixture .article-content blockquote p | line-height: 26.4444px
+fixture .article-content blockquote | border-left: 2px solid rgb(26, 34, 48)
+fixture .article-content blockquote | display: block
+fixture .article-content blockquote | font-size: 17px
+fixture .article-content blockquote | font-style: italic
+fixture .article-content blockquote | line-height: 26.4444px
+fixture .article-content blockquote | margin: 36px 0px
+fixture .article-content blockquote | padding: 1.7px 0px 1.7px 20px
+fixture .article-content blockquote | transition-duration: 0.2s, 0.2s
+fixture .article-content blockquote | transition-property: background-color, border-color
+fixture .article-content details > summary @1440 dark | background-color: rgb(33, 43, 58)
+fixture .article-content details > summary @1440 dark | border-bottom: 1px solid rgb(44, 55, 71)
+fixture .article-content details > summary @1440 dark | border-left: 1px solid rgb(44, 55, 71)
+fixture .article-content details > summary @1440 dark | border-right: 1px solid rgb(44, 55, 71)
+fixture .article-content details > summary @1440 dark | border-top: 1px solid rgb(44, 55, 71)
+fixture .article-content details > summary @1440 dark | color: rgb(178, 188, 203)
+fixture .article-content details > summary @390 dark | background-color: rgb(33, 43, 58)
+fixture .article-content details > summary @390 dark | border-bottom: 1px solid rgb(44, 55, 71)
+fixture .article-content details > summary @390 dark | border-left: 1px solid rgb(44, 55, 71)
+fixture .article-content details > summary @390 dark | border-right: 1px solid rgb(44, 55, 71)
+fixture .article-content details > summary @390 dark | border-top: 1px solid rgb(44, 55, 71)
+fixture .article-content details > summary @390 dark | color: rgb(178, 188, 203)
+fixture .article-content details > summary @390 light | gap: 11px
+fixture .article-content details > summary @390 light | line-height: 22.8148px
+fixture .article-content details > summary @390 light | padding: 7.33333px 11px
+fixture .article-content details > summary @834 dark | background-color: rgb(33, 43, 58)
+fixture .article-content details > summary @834 dark | border-bottom: 1px solid rgb(44, 55, 71)
+fixture .article-content details > summary @834 dark | border-left: 1px solid rgb(44, 55, 71)
+fixture .article-content details > summary @834 dark | border-right: 1px solid rgb(44, 55, 71)
+fixture .article-content details > summary @834 dark | border-top: 1px solid rgb(44, 55, 71)
+fixture .article-content details > summary @834 dark | color: rgb(178, 188, 203)
+fixture .article-content details > summary | background-color: rgb(236, 240, 245)
+fixture .article-content details > summary | border-bottom: 1px solid rgb(223, 228, 235)
+fixture .article-content details > summary | border-left: 1px solid rgb(223, 228, 235)
+fixture .article-content details > summary | border-radius: 6px
+fixture .article-content details > summary | border-right: 1px solid rgb(223, 228, 235)
+fixture .article-content details > summary | border-top: 1px solid rgb(223, 228, 235)
+fixture .article-content details > summary | color: rgb(71, 81, 99)
+fixture .article-content details > summary | cursor: pointer
+fixture .article-content details > summary | display: flex
+fixture .article-content details > summary | gap: 12px
+fixture .article-content details > summary | line-height: 24.8889px
+fixture .article-content details > summary | padding: 8px 12px
+fixture .article-content details > summary | transition-duration: 0.15s, 0.15s, 0.15s
+fixture .article-content details > summary | transition-property: color, border-color, background-color
+fixture .article-content details @390 light | font-size: 16.75px
+fixture .article-content details @390 light | line-height: 26.0556px
+fixture .article-content details | display: block
+fixture .article-content details | font-size: 17px
+fixture .article-content details | line-height: 26.4444px
+fixture .article-content em @390 light | font-size: 16.75px
+fixture .article-content em @390 light | line-height: 26.0556px
+fixture .article-content em | font-size: 17px
+fixture .article-content em | font-style: italic
+fixture .article-content em | line-height: 26.4444px
+fixture .article-content h2 @390 light | font-size: 23px
+fixture .article-content h2 @390 light | letter-spacing: -0.92px
+fixture .article-content h2 @390 light | line-height: 25.3px
+fixture .article-content h2 @390 light | margin: 0px 0px 22px
+fixture .article-content h2 @390 light | padding: 44px 0px 0px
+fixture .article-content h2 | display: block
+fixture .article-content h2 | font-size: 26px
+fixture .article-content h2 | letter-spacing: -1.04px
+fixture .article-content h2 | line-height: 28.6px
+fixture .article-content h2 | margin: 0px 0px 24px
+fixture .article-content h2 | padding: 48px 0px 0px
+fixture .article-content h3 @390 light | font-size: 19px
+fixture .article-content h3 @390 light | letter-spacing: -0.8683px
+fixture .article-content h3 @390 light | line-height: 20.9px
+fixture .article-content h3 @390 light | margin: 0px 0px 22px
+fixture .article-content h3 @390 light | padding: 36.6667px 0px 0px
+fixture .article-content h3 | display: block
+fixture .article-content h3 | font-size: 21px
+fixture .article-content h3 | letter-spacing: -0.9597px
+fixture .article-content h3 | line-height: 23.1px
+fixture .article-content h3 | margin: 0px 0px 24px
+fixture .article-content h3 | padding: 40px 0px 0px
+fixture .article-content h4 @390 light | font-size: 17px
+fixture .article-content h4 @390 light | letter-spacing: 1.7px
+fixture .article-content h4 @390 light | line-height: 18.7px
+fixture .article-content h4 @390 light | margin: 0px 0px 22px
+fixture .article-content h4 @390 light | padding: 36.6667px 0px 0px
+fixture .article-content h4 | display: block
+fixture .article-content h4 | font-family: "Geist Mono", ui-monospace, monospace
+fixture .article-content h4 | font-size: 18px
+fixture .article-content h4 | font-weight: 450
+fixture .article-content h4 | letter-spacing: 1.8px
+fixture .article-content h4 | line-height: 19.8px
+fixture .article-content h4 | margin: 0px 0px 24px
+fixture .article-content h4 | padding: 40px 0px 0px
+fixture .article-content h5 @390 light | margin: 0px 0px 22px
+fixture .article-content h5 @390 light | padding: 36.6667px 0px 0px
+fixture .article-content h5 | display: block
+fixture .article-content h5 | font-weight: 600
+fixture .article-content h5 | margin: 0px 0px 24px
+fixture .article-content h5 | padding: 40px 0px 0px
+fixture .article-content hr @1440 dark | background-color: rgb(44, 55, 71)
+fixture .article-content hr @390 dark | background-color: rgb(44, 55, 71)
+fixture .article-content hr @390 light | font-size: 16.75px
+fixture .article-content hr @390 light | line-height: 26.0556px
+fixture .article-content hr @390 light | margin: 36.6667px 147.672px
+fixture .article-content hr @834 dark | background-color: rgb(44, 55, 71)
+fixture .article-content hr @834 light | margin: 40px 321px
+fixture .article-content hr | background-color: rgb(223, 228, 235)
+fixture .article-content hr | color: rgb(128, 128, 128)
+fixture .article-content hr | display: block
+fixture .article-content hr | font-size: 17px
+fixture .article-content hr | line-height: 26.4444px
+fixture .article-content hr | margin: 40px 348px
+fixture .article-content hr | overflow-x: hidden
+fixture .article-content img @390 light | font-size: 16.75px
+fixture .article-content img @390 light | line-height: 26.0556px
+fixture .article-content img @390 light | margin: 0px 145px
+fixture .article-content img @834 light | margin: 0px 321px
+fixture .article-content img | border-radius: 6px
+fixture .article-content img | display: block
+fixture .article-content img | font-size: 17px
+fixture .article-content img | line-height: 26.4444px
+fixture .article-content img | margin: 0px 348px
+fixture .article-content img | max-width: 100%
+fixture .article-content img | overflow-x: clip
+fixture .article-content kbd @1440 dark | background-color: rgb(26, 34, 48)
+fixture .article-content kbd @1440 dark | border-bottom: 1px solid rgb(62, 75, 94)
+fixture .article-content kbd @1440 dark | border-left: 1px solid rgb(62, 75, 94)
+fixture .article-content kbd @1440 dark | border-right: 1px solid rgb(62, 75, 94)
+fixture .article-content kbd @1440 dark | border-top: 1px solid rgb(62, 75, 94)
+fixture .article-content kbd @1440 dark | box-shadow: rgb(62, 75, 94) 0px 1px 0px 0px
+fixture .article-content kbd @390 dark | background-color: rgb(26, 34, 48)
+fixture .article-content kbd @390 dark | border-bottom: 1px solid rgb(62, 75, 94)
+fixture .article-content kbd @390 dark | border-left: 1px solid rgb(62, 75, 94)
+fixture .article-content kbd @390 dark | border-right: 1px solid rgb(62, 75, 94)
+fixture .article-content kbd @390 dark | border-top: 1px solid rgb(62, 75, 94)
+fixture .article-content kbd @390 dark | box-shadow: rgb(62, 75, 94) 0px 1px 0px 0px
+fixture .article-content kbd @390 light | font-size: 13.065px
+fixture .article-content kbd @390 light | line-height: 18.291px
+fixture .article-content kbd @390 light | padding: 1.46667px 5.86667px
+fixture .article-content kbd @834 dark | background-color: rgb(26, 34, 48)
+fixture .article-content kbd @834 dark | border-bottom: 1px solid rgb(62, 75, 94)
+fixture .article-content kbd @834 dark | border-left: 1px solid rgb(62, 75, 94)
+fixture .article-content kbd @834 dark | border-right: 1px solid rgb(62, 75, 94)
+fixture .article-content kbd @834 dark | border-top: 1px solid rgb(62, 75, 94)
+fixture .article-content kbd @834 dark | box-shadow: rgb(62, 75, 94) 0px 1px 0px 0px
+fixture .article-content kbd | background-color: rgb(248, 249, 251)
+fixture .article-content kbd | border-bottom: 1px solid rgb(196, 204, 216)
+fixture .article-content kbd | border-left: 1px solid rgb(196, 204, 216)
+fixture .article-content kbd | border-radius: 4px
+fixture .article-content kbd | border-right: 1px solid rgb(196, 204, 216)
+fixture .article-content kbd | border-top: 1px solid rgb(196, 204, 216)
+fixture .article-content kbd | box-shadow: rgb(196, 204, 216) 0px 1px 0px 0px
+fixture .article-content kbd | display: inline-block
+fixture .article-content kbd | font-family: "Geist Mono", ui-monospace, monospace
+fixture .article-content kbd | font-size: 13.26px
+fixture .article-content kbd | line-height: 18.564px
+fixture .article-content kbd | padding: 1.6px 6.4px
+fixture .article-content kbd | text-align: center
+fixture .article-content kbd | white-space: nowrap
+fixture .article-content ol li @390 light | font-size: 16.75px
+fixture .article-content ol li @390 light | line-height: 26.0556px
+fixture .article-content ol li @390 light | margin: 0px 0px 7.33333px
+fixture .article-content ol li | display: list-item
+fixture .article-content ol li | font-size: 17px
+fixture .article-content ol li | line-height: 26.4444px
+fixture .article-content ol li | margin: 0px 0px 8px
+fixture .article-content ol li | padding: 0px 0px 0px 8px
+fixture .article-content strong @390 light | font-size: 16.75px
+fixture .article-content strong @390 light | line-height: 26.0556px
+fixture .article-content strong | font-size: 17px
+fixture .article-content strong | font-weight: 700
+fixture .article-content strong | line-height: 26.4444px
+fixture .article-content table @1440 dark | border-bottom: 1px solid rgb(44, 55, 71)
+fixture .article-content table @1440 dark | border-left: 1px solid rgb(44, 55, 71)
+fixture .article-content table @1440 dark | border-right: 1px solid rgb(44, 55, 71)
+fixture .article-content table @1440 dark | border-top: 1px solid rgb(44, 55, 71)
+fixture .article-content table @390 dark | border-bottom: 1px solid rgb(44, 55, 71)
+fixture .article-content table @390 dark | border-left: 1px solid rgb(44, 55, 71)
+fixture .article-content table @390 dark | border-right: 1px solid rgb(44, 55, 71)
+fixture .article-content table @390 dark | border-top: 1px solid rgb(44, 55, 71)
+fixture .article-content table @390 light | font-size: 13px
+fixture .article-content table @390 light | line-height: 20.2222px
+fixture .article-content table @834 dark | border-bottom: 1px solid rgb(44, 55, 71)
+fixture .article-content table @834 dark | border-left: 1px solid rgb(44, 55, 71)
+fixture .article-content table @834 dark | border-right: 1px solid rgb(44, 55, 71)
+fixture .article-content table @834 dark | border-top: 1px solid rgb(44, 55, 71)
+fixture .article-content table | border-bottom: 1px solid rgb(223, 228, 235)
+fixture .article-content table | border-left: 1px solid rgb(223, 228, 235)
+fixture .article-content table | border-radius: 6px
+fixture .article-content table | border-right: 1px solid rgb(223, 228, 235)
+fixture .article-content table | border-top: 1px solid rgb(223, 228, 235)
+fixture .article-content table | display: table
+fixture .article-content table | font-size: 14px
+fixture .article-content table | line-height: 21.7778px
+fixture .article-content table | transition-duration: 0.2s, 0.2s
+fixture .article-content table | transition-property: background-color, border-color
+fixture .article-content td @1440 dark | border-bottom: 1px solid rgb(44, 55, 71)
+fixture .article-content td @390 dark | border-bottom: 1px solid rgb(44, 55, 71)
+fixture .article-content td @390 light | font-size: 13px
+fixture .article-content td @390 light | line-height: 20.2222px
+fixture .article-content td @390 light | padding: 7.33333px 11px
+fixture .article-content td @834 dark | border-bottom: 1px solid rgb(44, 55, 71)
+fixture .article-content td | border-bottom: 1px solid rgb(223, 228, 235)
+fixture .article-content td | display: table-cell
+fixture .article-content td | font-size: 14px
+fixture .article-content td | line-height: 21.7778px
+fixture .article-content td | padding: 8px 12px
+fixture .article-content td | transition-duration: 0.2s, 0.2s
+fixture .article-content td | transition-property: background-color, border-color
+fixture .article-content th @1440 dark | background-color: rgb(33, 43, 58)
+fixture .article-content th @1440 dark | border-bottom: 1px solid rgb(62, 75, 94)
+fixture .article-content th @390 dark | background-color: rgb(33, 43, 58)
+fixture .article-content th @390 dark | border-bottom: 1px solid rgb(62, 75, 94)
+fixture .article-content th @390 light | font-size: 13px
+fixture .article-content th @390 light | line-height: 20.2222px
+fixture .article-content th @390 light | padding: 7.33333px 11px
+fixture .article-content th @834 dark | background-color: rgb(33, 43, 58)
+fixture .article-content th @834 dark | border-bottom: 1px solid rgb(62, 75, 94)
+fixture .article-content th | background-color: rgb(236, 240, 245)
+fixture .article-content th | border-bottom: 1px solid rgb(196, 204, 216)
+fixture .article-content th | display: table-cell
+fixture .article-content th | font-size: 14px
+fixture .article-content th | font-weight: 600
+fixture .article-content th | line-height: 21.7778px
+fixture .article-content th | padding: 8px 12px
+fixture .article-content th | transition-duration: 0.2s, 0.2s
+fixture .article-content th | transition-property: background-color, border-color
+fixture .article-content ul @390 light | font-size: 16.75px
+fixture .article-content ul @390 light | line-height: 26.0556px
+fixture .article-content ul @390 light | margin: 0px 0px 22px
+fixture .article-content ul li @390 light | font-size: 16.75px
+fixture .article-content ul li @390 light | line-height: 26.0556px
+fixture .article-content ul li @390 light | margin: 0px 0px 7.33333px
+fixture .article-content ul li | display: list-item
+fixture .article-content ul li | font-size: 17px
+fixture .article-content ul li | line-height: 26.4444px
+fixture .article-content ul li | margin: 0px 0px 8px
+fixture .article-content ul li | padding: 0px 0px 0px 8px
+fixture .article-content ul ul @390 light | font-size: 16.75px
+fixture .article-content ul ul @390 light | line-height: 26.0556px
+fixture .article-content ul ul @390 light | margin: 0px 0px 22px
+fixture .article-content ul ul | display: block
+fixture .article-content ul ul | font-size: 17px
+fixture .article-content ul ul | line-height: 26.4444px
+fixture .article-content ul ul | margin: 0px 0px 24px
+fixture .article-content ul ul | padding: 0px 0px 0px 20px
+fixture .article-content ul | display: block
+fixture .article-content ul | font-size: 17px
+fixture .article-content ul | line-height: 26.4444px
+fixture .article-content ul | margin: 0px 0px 24px
+fixture .article-content ul | padding: 0px 0px 0px 20px
+fixture .chroma .gd @1440 dark | background-color: rgb(74, 50, 61)
+fixture .chroma .gd @1440 dark | color: rgb(255, 215, 211)
+fixture .chroma .gd @390 dark | background-color: rgb(74, 50, 61)
+fixture .chroma .gd @390 dark | color: rgb(255, 215, 211)
+fixture .chroma .gd @390 light | font-size: 13px
+fixture .chroma .gd @390 light | line-height: 20.1667px
+fixture .chroma .gd @834 dark | background-color: rgb(74, 50, 61)
+fixture .chroma .gd @834 dark | color: rgb(255, 215, 211)
+fixture .chroma .gd | background-color: rgb(255, 235, 233)
+fixture .chroma .gd | color: rgb(130, 7, 30)
+fixture .chroma .gd | font-family: "Geist Mono", ui-monospace, monospace
+fixture .chroma .gd | font-size: 14px
+fixture .chroma .gd | line-height: 22px
+fixture .chroma .gd | white-space: pre
+fixture .chroma .gi @1440 dark | background-color: rgb(35, 65, 60)
+fixture .chroma .gi @1440 dark | color: rgb(200, 240, 205)
+fixture .chroma .gi @390 dark | background-color: rgb(35, 65, 60)
+fixture .chroma .gi @390 dark | color: rgb(200, 240, 205)
+fixture .chroma .gi @390 light | font-size: 13px
+fixture .chroma .gi @390 light | line-height: 20.1667px
+fixture .chroma .gi @834 dark | background-color: rgb(35, 65, 60)
+fixture .chroma .gi @834 dark | color: rgb(200, 240, 205)
+fixture .chroma .gi | background-color: rgb(218, 251, 225)
+fixture .chroma .gi | color: rgb(17, 99, 41)
+fixture .chroma .gi | font-family: "Geist Mono", ui-monospace, monospace
+fixture .chroma .gi | font-size: 14px
+fixture .chroma .gi | line-height: 22px
+fixture .chroma .gi | white-space: pre
+fixture .chroma .hl @1440 dark | background-color: color(srgb 0.423529 0.713726 1 / 0.11)
+fixture .chroma .hl @390 dark | background-color: color(srgb 0.423529 0.713726 1 / 0.11)
+fixture .chroma .hl @390 light | font-size: 13px
+fixture .chroma .hl @390 light | line-height: 20.1667px
+fixture .chroma .hl @834 dark | background-color: color(srgb 0.423529 0.713726 1 / 0.11)
+fixture .chroma .hl | background-color: color(srgb 0 0.396078 0.752941 / 0.11)
+fixture .chroma .hl | display: block
+fixture .chroma .hl | font-family: "Geist Mono", ui-monospace, monospace
+fixture .chroma .hl | font-size: 14px
+fixture .chroma .hl | line-height: 22px
+fixture .chroma .hl | padding: 0px 20px
+fixture .chroma .hl | white-space: pre
+fixture .chroma .kd @1440 dark | color: rgb(255, 147, 140)
+fixture .chroma .kd @390 dark | color: rgb(255, 147, 140)
+fixture .chroma .kd @390 light | font-size: 13px
+fixture .chroma .kd @390 light | line-height: 20.1667px
+fixture .chroma .kd @834 dark | color: rgb(255, 147, 140)
+fixture .chroma .kd | color: rgb(179, 29, 40)
+fixture .chroma .kd | font-family: "Geist Mono", ui-monospace, monospace
+fixture .chroma .kd | font-size: 14px
+fixture .chroma .kd | line-height: 22px
+fixture .chroma .kd | white-space: pre
+fixture .chroma .nf @1440 dark | color: rgb(210, 168, 255)
+fixture .chroma .nf @390 dark | color: rgb(210, 168, 255)
+fixture .chroma .nf @390 light | font-size: 13px
+fixture .chroma .nf @390 light | line-height: 20.1667px
+fixture .chroma .nf @834 dark | color: rgb(210, 168, 255)
+fixture .chroma .nf | color: rgb(108, 50, 217)
+fixture .chroma .nf | font-family: "Geist Mono", ui-monospace, monospace
+fixture .chroma .nf | font-size: 14px
+fixture .chroma .nf | line-height: 22px
+fixture .chroma .nf | white-space: pre
+fixture .chroma .s @1440 dark | color: rgb(165, 214, 255)
+fixture .chroma .s @390 dark | color: rgb(165, 214, 255)
+fixture .chroma .s @390 light | font-size: 13px
+fixture .chroma .s @390 light | line-height: 20.1667px
+fixture .chroma .s @834 dark | color: rgb(165, 214, 255)
+fixture .chroma .s | color: rgb(10, 48, 105)
+fixture .chroma .s | font-family: "Geist Mono", ui-monospace, monospace
+fixture .chroma .s | font-size: 14px
+fixture .chroma .s | line-height: 22px
+fixture .chroma .s | white-space: pre
+fixture .footnote-backref @1440 dark | color: rgb(154, 166, 182)
+fixture .footnote-backref @390 dark | color: rgb(154, 166, 182)
+fixture .footnote-backref @390 light | font-size: 13px
+fixture .footnote-backref @390 light | line-height: 20.8px
+fixture .footnote-backref @390 light | margin: 0px 0px 0px 7.33333px
+fixture .footnote-backref @834 dark | color: rgb(154, 166, 182)
+fixture .footnote-backref | color: rgb(95, 106, 123)
+fixture .footnote-backref | cursor: pointer
+fixture .footnote-backref | font-size: 14px
+fixture .footnote-backref | line-height: 22.4px
+fixture .footnote-backref | margin: 0px 0px 0px 8px
+fixture .footnote-backref | transition-duration: 0.25s, 0.15s
+fixture .footnote-backref | transition-property: background-size, color
+fixture .footnote-ref @1440 dark | color: rgb(108, 182, 255)
+fixture .footnote-ref @390 dark | color: rgb(108, 182, 255)
+fixture .footnote-ref @390 light | font-size: 13.9583px
+fixture .footnote-ref @390 light | line-height: 13.9583px
+fixture .footnote-ref @834 dark | color: rgb(108, 182, 255)
+fixture .footnote-ref | color: rgb(0, 101, 192)
+fixture .footnote-ref | cursor: pointer
+fixture .footnote-ref | font-size: 14.1667px
+fixture .footnote-ref | font-weight: 500
+fixture .footnote-ref | line-height: 14.1667px
+fixture .footnote-ref | transition-duration: 0.25s, 0.15s
+fixture .footnote-ref | transition-property: background-size, color
+fixture .footnotes @1440 dark | border-top: 1px solid rgb(44, 55, 71)
+fixture .footnotes @1440 dark | color: rgb(178, 188, 203)
+fixture .footnotes @390 dark | border-top: 1px solid rgb(44, 55, 71)
+fixture .footnotes @390 dark | color: rgb(178, 188, 203)
+fixture .footnotes @390 light | font-size: 13px
+fixture .footnotes @390 light | line-height: 20.8px
+fixture .footnotes @390 light | margin: 36.6667px 0px 0px
+fixture .footnotes @390 light | padding: 18.3333px 0px 0px
+fixture .footnotes @834 dark | border-top: 1px solid rgb(44, 55, 71)
+fixture .footnotes @834 dark | color: rgb(178, 188, 203)
+fixture .footnotes | border-top: 1px solid rgb(223, 228, 235)
+fixture .footnotes | color: rgb(71, 81, 99)
+fixture .footnotes | display: block
+fixture .footnotes | font-size: 14px
+fixture .footnotes | line-height: 22.4px
+fixture .footnotes | margin: 40px 0px 0px
+fixture .footnotes | padding: 20px 0px 0px
+fixture .table-scroll @390 light | font-size: 16.75px
+fixture .table-scroll @390 light | line-height: 26.0556px
+fixture .table-scroll @390 light | margin: 22px 0px
+fixture .table-scroll | border-radius: 6px
+fixture .table-scroll | display: block
+fixture .table-scroll | font-size: 17px
+fixture .table-scroll | line-height: 26.4444px
+fixture .table-scroll | margin: 24px 0px
+fixture .table-scroll | overflow-x: auto
+home .command-trigger--desktop @1440 dark | color: rgb(178, 188, 203)
+home .command-trigger--desktop @390 dark | color: rgb(228, 232, 239)
+home .command-trigger--desktop @390 light | color: rgb(26, 34, 48)
+home .command-trigger--desktop @390 light | display: none
+home .command-trigger--desktop @390 light | margin: -6px 0px
+home .command-trigger--desktop @834 dark | color: rgb(228, 232, 239)
+home .command-trigger--desktop @834 light | color: rgb(26, 34, 48)
+home .command-trigger--desktop @834 light | display: none
+home .command-trigger--desktop @834 light | margin: -6px 0px
+home .command-trigger--desktop | border-radius: 6px
+home .command-trigger--desktop | color: rgb(71, 81, 99)
+home .command-trigger--desktop | cursor: pointer
+home .command-trigger--desktop | display: flex
+home .command-trigger--desktop | font-family: Arial
+home .command-trigger--desktop | font-size: 13.3333px
+home .command-trigger--desktop | text-align: center
+home .command-trigger--desktop | transition-duration: 0.15s, 0.15s, 0.15s
+home .command-trigger--desktop | transition-property: color, border-color, background-color
+home .command-trigger--touch @1440 dark | color: rgb(178, 188, 203)
+home .command-trigger--touch @390 dark | color: rgb(228, 232, 239)
+home .command-trigger--touch @390 light | color: rgb(26, 34, 48)
+home .command-trigger--touch @390 light | display: flex
+home .command-trigger--touch @390 light | margin: -6px 0px
+home .command-trigger--touch @834 dark | color: rgb(228, 232, 239)
+home .command-trigger--touch @834 light | color: rgb(26, 34, 48)
+home .command-trigger--touch @834 light | display: flex
+home .command-trigger--touch @834 light | margin: -6px 0px
+home .command-trigger--touch | border-radius: 6px
+home .command-trigger--touch | color: rgb(71, 81, 99)
+home .command-trigger--touch | cursor: pointer
+home .command-trigger--touch | display: none
+home .command-trigger--touch | font-family: Arial
+home .command-trigger--touch | font-size: 13.3333px
+home .command-trigger--touch | text-align: center
+home .command-trigger--touch | transition-duration: 0.15s, 0.15s, 0.15s
+home .command-trigger--touch | transition-property: color, border-color, background-color
+home .connect-icons a @1440 dark | color: rgb(154, 166, 182)
+home .connect-icons a @390 dark | color: rgb(154, 166, 182)
+home .connect-icons a @834 dark | color: rgb(154, 166, 182)
+home .connect-icons a | color: rgb(95, 106, 123)
+home .connect-icons a | cursor: pointer
+home .connect-icons a | display: flex
+home .connect-icons a | text-decoration-line: underline
+home .connect-icons a | transition-duration: 0.15s
+home .connect-icons a | transition-property: color
+home .content-column @390 light | margin: 0px
+home .content-column @834 light | margin: 25.02px 0px 0px
+home .content-column | display: block
+home .content-column | margin: 32px 142.203px 0px
+home .content-column | max-width: 760px
+home .footer-byline @1440 dark | color: rgb(154, 166, 182)
+home .footer-byline @390 dark | color: rgb(154, 166, 182)
+home .footer-byline @390 light | gap: 7.33333px 14.6667px
+home .footer-byline @834 dark | color: rgb(154, 166, 182)
+home .footer-byline | color: rgb(95, 106, 123)
+home .footer-byline | display: flex
+home .footer-byline | font-family: "Geist Mono", ui-monospace, monospace
+home .footer-byline | font-size: 12px
+home .footer-byline | gap: 4px 8px
+home .footer-byline | letter-spacing: 0.48px
+home .footer-byline | line-height: 18px
+home .footer-byline | text-align: center
+home .footer-sep @1440 dark | color: rgb(62, 75, 94)
+home .footer-sep @390 dark | color: rgb(62, 75, 94)
+home .footer-sep @390 light | display: none
+home .footer-sep @834 dark | color: rgb(62, 75, 94)
+home .footer-sep | color: rgb(196, 204, 216)
+home .footer-sep | display: block
+home .footer-sep | font-family: "Geist Mono", ui-monospace, monospace
+home .footer-sep | font-size: 12px
+home .footer-sep | letter-spacing: 0.48px
+home .footer-sep | line-height: 18px
+home .footer-sep | text-align: center
+home .footer-top @1440 dark | color: rgb(178, 188, 203)
+home .footer-top @390 dark | color: rgb(178, 188, 203)
+home .footer-top @834 dark | color: rgb(178, 188, 203)
+home .footer-top | color: rgb(71, 81, 99)
+home .footer-top | cursor: pointer
+home .footer-top | display: block
+home .footer-top | font-family: "Geist Mono", ui-monospace, monospace
+home .footer-top | font-size: 12px
+home .footer-top | letter-spacing: 0.48px
+home .footer-top | line-height: 18px
+home .footer-top | text-align: center
+home .footer-top | transition-duration: 0.15s
+home .footer-top | transition-property: color
+home .header-actions @390 light | margin: 0px 0px 0px 71.4531px
+home .header-actions @834 light | margin: 0px 0px 0px 407.766px
+home .header-actions | display: flex
+home .hero @1440 dark | border-bottom: 1px solid rgb(44, 55, 71)
+home .hero @390 dark | border-bottom: 1px solid rgb(44, 55, 71)
+home .hero @390 light | padding: 0px
+home .hero @834 dark | border-bottom: 1px solid rgb(44, 55, 71)
+home .hero @834 light | padding: 0px
+home .hero | border-bottom: 1px solid rgb(223, 228, 235)
+home .hero | display: block
+home .hero | padding: 0px 41.7762px
+home .hero__actions @390 light | display: grid
+home .hero__actions @390 light | gap: 7.33333px
+home .hero__actions @390 light | margin: 29.3333px 0px 36.6667px
+home .hero__actions @834 light | margin: 33.36px 0px 40px
+home .hero__actions | display: flex
+home .hero__actions | gap: 12px
+home .hero__actions | margin: 48px 0px 0px
+home .hero__art-stage @1440 dark | background-color: rgb(33, 43, 58)
+home .hero__art-stage @1440 dark | box-shadow: rgb(44, 55, 71) 0px 0px 0px 1px inset
+home .hero__art-stage @390 dark | background-color: rgb(33, 43, 58)
+home .hero__art-stage @390 dark | box-shadow: rgb(44, 55, 71) 0px 0px 0px 1px inset
+home .hero__art-stage @834 dark | background-color: rgb(33, 43, 58)
+home .hero__art-stage @834 dark | box-shadow: rgb(44, 55, 71) 0px 0px 0px 1px inset
+home .hero__art-stage | background-color: rgb(236, 240, 245)
+home .hero__art-stage | box-shadow: rgb(223, 228, 235) 0px 0px 0px 1px inset
+home .hero__art-stage | display: block
+home .hero__art-stage | overflow-x: hidden
+home .hero__art-stage | position: relative
+home .hero__body @390 light | max-width: 680px
+home .hero__body @834 light | max-width: 680px
+home .hero__body | display: flex
+home .hero__body | position: relative
+home .hero__cta @1440 dark | background-color: rgb(228, 232, 239)
+home .hero__cta @1440 dark | border-bottom: 1px solid rgb(228, 232, 239)
+home .hero__cta @1440 dark | border-left: 1px solid rgb(228, 232, 239)
+home .hero__cta @1440 dark | border-right: 1px solid rgb(228, 232, 239)
+home .hero__cta @1440 dark | border-top: 1px solid rgb(228, 232, 239)
+home .hero__cta @1440 dark | color: rgb(26, 34, 48)
+home .hero__cta @390 dark | background-color: rgb(228, 232, 239)
+home .hero__cta @390 dark | border-bottom: 1px solid rgb(228, 232, 239)
+home .hero__cta @390 dark | border-left: 1px solid rgb(228, 232, 239)
+home .hero__cta @390 dark | border-right: 1px solid rgb(228, 232, 239)
+home .hero__cta @390 dark | border-top: 1px solid rgb(228, 232, 239)
+home .hero__cta @390 dark | color: rgb(26, 34, 48)
+home .hero__cta @390 light | font-size: 13px
+home .hero__cta @390 light | gap: 7.33333px
+home .hero__cta @390 light | line-height: 19.5px
+home .hero__cta @390 light | padding: 11px
+home .hero__cta @390 light | white-space: nowrap
+home .hero__cta @834 dark | background-color: rgb(228, 232, 239)
+home .hero__cta @834 dark | border-bottom: 1px solid rgb(228, 232, 239)
+home .hero__cta @834 dark | border-left: 1px solid rgb(228, 232, 239)
+home .hero__cta @834 dark | border-right: 1px solid rgb(228, 232, 239)
+home .hero__cta @834 dark | border-top: 1px solid rgb(228, 232, 239)
+home .hero__cta @834 dark | color: rgb(26, 34, 48)
+home .hero__cta | background-color: rgb(26, 34, 48)
+home .hero__cta | border-bottom: 1px solid rgb(26, 34, 48)
+home .hero__cta | border-left: 1px solid rgb(26, 34, 48)
+home .hero__cta | border-radius: 9999px
+home .hero__cta | border-right: 1px solid rgb(26, 34, 48)
+home .hero__cta | border-top: 1px solid rgb(26, 34, 48)
+home .hero__cta | color: rgb(248, 249, 251)
+home .hero__cta | cursor: pointer
+home .hero__cta | display: flex
+home .hero__cta | font-size: 14px
+home .hero__cta | font-weight: 500
+home .hero__cta | gap: 32px
+home .hero__cta | line-height: 21px
+home .hero__cta | padding: 12px 16px
+home .hero__cta | transition-duration: 0.15s, 0.15s, 0.15s
+home .hero__cta | transition-property: color, border-color, background-color
+home .hero__footer @1440 dark | border-top: 1px solid rgb(44, 55, 71)
+home .hero__footer @1440 dark | color: rgb(154, 166, 182)
+home .hero__footer @390 dark | border-top: 1px solid rgb(44, 55, 71)
+home .hero__footer @390 dark | color: rgb(154, 166, 182)
+home .hero__footer @390 light | margin: 0px
+home .hero__footer @390 light | padding: 7.33333px 0px
+home .hero__footer @834 dark | border-top: 1px solid rgb(44, 55, 71)
+home .hero__footer @834 dark | color: rgb(154, 166, 182)
+home .hero__footer @834 light | margin: 0px
+home .hero__footer @834 light | padding: 8px 0px
+home .hero__footer | border-top: 1px solid rgb(223, 228, 235)
+home .hero__footer | color: rgb(95, 106, 123)
+home .hero__footer | display: flex
+home .hero__footer | margin: 0px 0px 0px -41.7762px
+home .hero__footer | padding: 8px 41.7762px
+home .hero__grid @390 light | gap: 0px
+home .hero__grid @390 light | padding: 36.6667px 0px
+home .hero__grid @834 light | gap: 0px
+home .hero__grid @834 light | padding: 40px 0px
+home .hero__grid | display: grid
+home .hero__grid | gap: 7.83305px 53.7762px
+home .hero__grid | padding: 24px 0px
+home .hero__lead @390 light | font-size: 42.48px
+home .hero__lead @390 light | letter-spacing: -3.48336px
+home .hero__lead @390 light | line-height: 40.7808px
+home .hero__lead @834 light | font-size: 63.54px
+home .hero__lead @834 light | letter-spacing: -5.21028px
+home .hero__lead @834 light | line-height: 57.8214px
+home .hero__lead | display: block
+home .hero__lead | font-size: 69.9752px
+home .hero__lead | font-weight: 460
+home .hero__lead | letter-spacing: -5.73797px
+home .hero__lead | line-height: 63.6775px
+home .hero__tagline @1440 dark | border-left: 1px solid rgb(62, 75, 94)
+home .hero__tagline @1440 dark | color: rgb(178, 188, 203)
+home .hero__tagline @390 dark | border-left: 1px solid rgb(62, 75, 94)
+home .hero__tagline @390 dark | color: rgb(178, 188, 203)
+home .hero__tagline @390 light | font-size: 16.75px
+home .hero__tagline @390 light | letter-spacing: -0.41875px
+home .hero__tagline @390 light | line-height: 25.125px
+home .hero__tagline @390 light | padding: 0px 0px 0px 18.3333px
+home .hero__tagline @834 dark | border-left: 1px solid rgb(62, 75, 94)
+home .hero__tagline @834 dark | color: rgb(178, 188, 203)
+home .hero__tagline | border-left: 1px solid rgb(196, 204, 216)
+home .hero__tagline | color: rgb(71, 81, 99)
+home .hero__tagline | display: block
+home .hero__tagline | font-size: 17px
+home .hero__tagline | letter-spacing: -0.425px
+home .hero__tagline | line-height: 25.5px
+home .hero__tagline | max-width: 506px
+home .hero__tagline | padding: 0px 0px 0px 20px
+home .nav-toggle @1440 dark | color: rgb(178, 188, 203)
+home .nav-toggle @390 dark | color: rgb(228, 232, 239)
+home .nav-toggle @390 light | color: rgb(26, 34, 48)
+home .nav-toggle @390 light | font-family: Arial
+home .nav-toggle @390 light | font-size: 13.3333px
+home .nav-toggle @390 light | gap: normal
+home .nav-toggle @390 light | line-height: normal
+home .nav-toggle @390 light | margin: -6px 0px
+home .nav-toggle @390 light | transition-duration: 0s
+home .nav-toggle @390 light | transition-property: all
+home .nav-toggle @834 dark | color: rgb(228, 232, 239)
+home .nav-toggle @834 light | color: rgb(26, 34, 48)
+home .nav-toggle @834 light | font-family: Arial
+home .nav-toggle @834 light | font-size: 13.3333px
+home .nav-toggle @834 light | gap: normal
+home .nav-toggle @834 light | line-height: normal
+home .nav-toggle @834 light | margin: -6px 0px
+home .nav-toggle @834 light | transition-duration: 0s
+home .nav-toggle @834 light | transition-property: all
+home .nav-toggle | border-radius: 6px
+home .nav-toggle | color: rgb(71, 81, 99)
+home .nav-toggle | cursor: pointer
+home .nav-toggle | display: flex
+home .nav-toggle | font-family: Geist, sans-serif
+home .nav-toggle | font-size: 16px
+home .nav-toggle | gap: 4px
+home .nav-toggle | line-height: 24px
+home .nav-toggle | text-align: center
+home .nav-toggle | transition-duration: 0.15s
+home .nav-toggle | transition-property: color
+home .page | display: flex
+home .pagination @390 light | gap: 11px
+home .pagination @390 light | margin: 29.3333px 0px 0px
+home .pagination a @1440 dark | border-bottom: 1px solid rgb(44, 55, 71)
+home .pagination a @1440 dark | border-left: 1px solid rgb(44, 55, 71)
+home .pagination a @1440 dark | border-right: 1px solid rgb(44, 55, 71)
+home .pagination a @1440 dark | border-top: 1px solid rgb(44, 55, 71)
+home .pagination a @390 dark | border-bottom: 1px solid rgb(44, 55, 71)
+home .pagination a @390 dark | border-left: 1px solid rgb(44, 55, 71)
+home .pagination a @390 dark | border-right: 1px solid rgb(44, 55, 71)
+home .pagination a @390 dark | border-top: 1px solid rgb(44, 55, 71)
+home .pagination a @390 light | font-size: 13px
+home .pagination a @390 light | line-height: 13px
+home .pagination a @390 light | padding: 7.33333px 14.6667px
+home .pagination a @834 dark | border-bottom: 1px solid rgb(44, 55, 71)
+home .pagination a @834 dark | border-left: 1px solid rgb(44, 55, 71)
+home .pagination a @834 dark | border-right: 1px solid rgb(44, 55, 71)
+home .pagination a @834 dark | border-top: 1px solid rgb(44, 55, 71)
+home .pagination a | border-bottom: 1px solid rgb(223, 228, 235)
+home .pagination a | border-left: 1px solid rgb(223, 228, 235)
+home .pagination a | border-radius: 6px
+home .pagination a | border-right: 1px solid rgb(223, 228, 235)
+home .pagination a | border-top: 1px solid rgb(223, 228, 235)
+home .pagination a | cursor: pointer
+home .pagination a | display: flex
+home .pagination a | font-size: 14px
+home .pagination a | font-weight: 500
+home .pagination a | line-height: 14px
+home .pagination a | padding: 8px 16px
+home .pagination a | transition-duration: 0.15s, 0.15s, 0.15s
+home .pagination a | transition-property: color, border-color, background-color
+home .pagination a | white-space: nowrap
+home .pagination | display: flex
+home .pagination | gap: 12px
+home .pagination | margin: 32px 0px 0px
+home .post .date @1440 dark | color: color(srgb 0.101961 0.133333 0.188235 / 0.68)
+home .post .date @390 dark | color: color(srgb 0.101961 0.133333 0.188235 / 0.68)
+home .post .date @390 light | font-size: 13px
+home .post .date @390 light | line-height: 18.3333px
+home .post .date @834 dark | color: color(srgb 0.101961 0.133333 0.188235 / 0.68)
+home .post .date | color: color(srgb 0.972549 0.976471 0.984314 / 0.68)
+home .post .date | display: block
+home .post .date | font-size: 14px
+home .post .date | line-height: 20px
+home .post .date | white-space: nowrap
+home .post-cat @1440 dark | color: color(srgb 0.101961 0.133333 0.188235 / 0.68)
+home .post-cat @390 dark | color: color(srgb 0.101961 0.133333 0.188235 / 0.68)
+home .post-cat @390 light | font-size: 13px
+home .post-cat @390 light | gap: 7.33333px
+home .post-cat @390 light | line-height: 18.3333px
+home .post-cat @834 dark | color: color(srgb 0.101961 0.133333 0.188235 / 0.68)
+home .post-cat | color: color(srgb 0.972549 0.976471 0.984314 / 0.68)
+home .post-cat | cursor: pointer
+home .post-cat | display: flex
+home .post-cat | font-size: 14px
+home .post-cat | gap: 8px
+home .post-cat | line-height: 20px
+home .post-cat | transition-duration: 0.15s
+home .post-cat | transition-property: color
+home .post-list .post @1440 dark | background-color: rgb(228, 232, 239)
+home .post-list .post @1440 dark | color: rgb(26, 34, 48)
+home .post-list .post @390 dark | background-color: rgb(228, 232, 239)
+home .post-list .post @390 dark | color: rgb(26, 34, 48)
+home .post-list .post @390 light | margin: 0px 0px 14.6667px
+home .post-list .post @390 light | padding: 22px
+home .post-list .post @834 dark | background-color: rgb(228, 232, 239)
+home .post-list .post @834 dark | color: rgb(26, 34, 48)
+home .post-list .post | background-color: rgb(26, 34, 48)
+home .post-list .post | border-radius: 12px
+home .post-list .post | color: rgb(248, 249, 251)
+home .post-list .post | display: flex
+home .post-list .post | margin: 0px 0px 16px
+home .post-list .post | padding: 32px
+home .post-list .post:nth-child(2) .date @1440 dark | color: rgb(178, 188, 203)
+home .post-list .post:nth-child(2) .date @390 dark | color: rgb(178, 188, 203)
+home .post-list .post:nth-child(2) .date @390 light | font-size: 13px
+home .post-list .post:nth-child(2) .date @390 light | line-height: 18.3333px
+home .post-list .post:nth-child(2) .date @834 dark | color: rgb(178, 188, 203)
+home .post-list .post:nth-child(2) .date | color: rgb(71, 81, 99)
+home .post-list .post:nth-child(2) .date | display: block
+home .post-list .post:nth-child(2) .date | font-size: 14px
+home .post-list .post:nth-child(2) .date | line-height: 20px
+home .post-list .post:nth-child(2) .date | white-space: nowrap
+home .post-list .post:nth-child(2) .post-cat @1440 dark | color: rgb(178, 188, 203)
+home .post-list .post:nth-child(2) .post-cat @390 dark | color: rgb(178, 188, 203)
+home .post-list .post:nth-child(2) .post-cat @390 light | font-size: 13px
+home .post-list .post:nth-child(2) .post-cat @390 light | gap: 7.33333px
+home .post-list .post:nth-child(2) .post-cat @390 light | line-height: 18.3333px
+home .post-list .post:nth-child(2) .post-cat @834 dark | color: rgb(178, 188, 203)
+home .post-list .post:nth-child(2) .post-cat | color: rgb(71, 81, 99)
+home .post-list .post:nth-child(2) .post-cat | cursor: pointer
+home .post-list .post:nth-child(2) .post-cat | display: flex
+home .post-list .post:nth-child(2) .post-cat | font-size: 14px
+home .post-list .post:nth-child(2) .post-cat | gap: 8px
+home .post-list .post:nth-child(2) .post-cat | line-height: 20px
+home .post-list .post:nth-child(2) .post-cat | transition-duration: 0.15s
+home .post-list .post:nth-child(2) .post-cat | transition-property: color
+home .post-list .post:nth-child(2) > a @390 light | font-size: 22px
+home .post-list .post:nth-child(2) > a @390 light | letter-spacing: -0.88px
+home .post-list .post:nth-child(2) > a @390 light | line-height: 29.3333px
+home .post-list .post:nth-child(2) > a | cursor: pointer
+home .post-list .post:nth-child(2) > a | display: block
+home .post-list .post:nth-child(2) > a | font-size: 24px
+home .post-list .post:nth-child(2) > a | font-weight: 450
+home .post-list .post:nth-child(2) > a | letter-spacing: -0.96px
+home .post-list .post:nth-child(2) > a | line-height: 32px
+home .post-list .post:nth-child(2) > a | transition-duration: 0.15s
+home .post-list .post:nth-child(2) > a | transition-property: color
+home .post-list .post:nth-child(2) @390 light | padding: 18.3333px 0px
+home .post-list .post:nth-child(2) | display: flex
+home .post-list .post:nth-child(2) | padding: 24px 0px
+home .post-list .post:nth-child(3) @1440 dark | border-top: 1px solid rgb(44, 55, 71)
+home .post-list .post:nth-child(3) @390 dark | border-top: 1px solid rgb(44, 55, 71)
+home .post-list .post:nth-child(3) @390 light | padding: 18.3333px 0px
+home .post-list .post:nth-child(3) @834 dark | border-top: 1px solid rgb(44, 55, 71)
+home .post-list .post:nth-child(3) | border-top: 1px solid rgb(223, 228, 235)
+home .post-list .post:nth-child(3) | display: flex
+home .post-list .post:nth-child(3) | padding: 24px 0px
+home .post-meta-line @1440 dark | color: rgb(26, 34, 48)
+home .post-meta-line @390 dark | color: rgb(26, 34, 48)
+home .post-meta-line @390 light | gap: 7.33333px
+home .post-meta-line @834 dark | color: rgb(26, 34, 48)
+home .post-meta-line | color: rgb(248, 249, 251)
+home .post-meta-line | display: flex
+home .post-meta-line | gap: 8px
+home .post-meta-line | margin: 0px 0px 14px
+home .recent-writing | display: block
+home .recent-writing-title @390 light | font-size: 28px
+home .recent-writing-title @390 light | letter-spacing: -1.68px
+home .recent-writing-title @390 light | line-height: 28px
+home .recent-writing-title @834 light | font-size: 30px
+home .recent-writing-title @834 light | letter-spacing: -1.8px
+home .recent-writing-title @834 light | line-height: 30px
+home .recent-writing-title | display: block
+home .recent-writing-title | font-size: 36px
+home .recent-writing-title | letter-spacing: -2.16px
+home .recent-writing-title | line-height: 36px
+home .recent-writing__head @1440 dark | border-bottom: 1px solid rgb(44, 55, 71)
+home .recent-writing__head @390 dark | border-bottom: 1px solid rgb(44, 55, 71)
+home .recent-writing__head @390 light | margin: 0px 0px 22px
+home .recent-writing__head @390 light | padding: 0px 0px 22px
+home .recent-writing__head @834 dark | border-bottom: 1px solid rgb(44, 55, 71)
+home .recent-writing__head | border-bottom: 1px solid rgb(223, 228, 235)
+home .recent-writing__head | display: block
+home .recent-writing__head | margin: 0px 0px 32px
+home .recent-writing__head | padding: 0px 0px 24px
+home .site-footer @1440 dark | border-bottom: 1px solid rgb(44, 55, 71)
+home .site-footer @1440 dark | border-left: 1px solid rgb(44, 55, 71)
+home .site-footer @1440 dark | border-right: 1px solid rgb(44, 55, 71)
+home .site-footer @1440 dark | color: rgb(154, 166, 182)
+home .site-footer @390 dark | border-bottom: 1px solid rgb(44, 55, 71)
+home .site-footer @390 dark | color: rgb(154, 166, 182)
+home .site-footer @390 light | border-left: none
+home .site-footer @390 light | border-right: none
+home .site-footer @390 light | gap: 11px
+home .site-footer @390 light | padding: 29.3333px 18px 22px
+home .site-footer @834 dark | border-bottom: 1px solid rgb(44, 55, 71)
+home .site-footer @834 dark | color: rgb(154, 166, 182)
+home .site-footer @834 light | border-left: none
+home .site-footer @834 light | border-right: none
+home .site-footer @834 light | padding: 40px 64px 32px
+home .site-footer a @1440 dark | color: rgb(178, 188, 203)
+home .site-footer a @390 dark | color: rgb(178, 188, 203)
+home .site-footer a @834 dark | color: rgb(178, 188, 203)
+home .site-footer a | color: rgb(71, 81, 99)
+home .site-footer a | cursor: pointer
+home .site-footer a | font-family: "Geist Mono", ui-monospace, monospace
+home .site-footer a | font-size: 12px
+home .site-footer a | letter-spacing: 0.48px
+home .site-footer a | line-height: 18px
+home .site-footer a | text-align: center
+home .site-footer a | transition-duration: 0.15s
+home .site-footer a | transition-property: color
+home .site-footer | border-bottom: 1px solid rgb(223, 228, 235)
+home .site-footer | border-left: 1px solid rgb(223, 228, 235)
+home .site-footer | border-right: 1px solid rgb(223, 228, 235)
+home .site-footer | color: rgb(95, 106, 123)
+home .site-footer | display: flex
+home .site-footer | font-family: "Geist Mono", ui-monospace, monospace
+home .site-footer | font-size: 12px
+home .site-footer | gap: 12px
+home .site-footer | letter-spacing: 0.48px
+home .site-footer | line-height: 18px
+home .site-footer | padding: 40px 28.8px 32px
+home .site-footer | text-align: center
+home .site-footer | transition-duration: 0.2s
+home .site-footer | transition-property: border-color
+home .site-header @1440 dark | border-bottom: 1px solid rgb(44, 55, 71)
+home .site-header @390 dark | border-bottom: 1px solid rgb(44, 55, 71)
+home .site-header @390 light | gap: 7.33333px 11px
+home .site-header @390 light | padding: 18.3333px 18px
+home .site-header @834 dark | border-bottom: 1px solid rgb(44, 55, 71)
+home .site-header @834 light | padding: 20px 64px
+home .site-header | border-bottom: 1px solid rgb(223, 228, 235)
+home .site-header | display: flex
+home .site-header | gap: 8px 12px
+home .site-header | padding: 20px 0px
+home .site-header | position: relative
+home .site-header | transition-duration: 0.2s
+home .site-header | transition-property: border-color
+home .site-nav a @1440 dark | color: rgb(178, 188, 203)
+home .site-nav a @390 dark | color: rgb(108, 182, 255)
+home .site-nav a @390 light | color: rgb(0, 101, 192)
+home .site-nav a @834 dark | color: rgb(108, 182, 255)
+home .site-nav a @834 light | color: rgb(0, 101, 192)
+home .site-nav a | color: rgb(71, 81, 99)
+home .site-nav a | cursor: pointer
+home .site-nav a | display: inline-flex
+home .site-nav a | transition-duration: 0.15s
+home .site-nav a | transition-property: color
+home .site-title @390 light | font-size: 16.5px
+home .site-title @390 light | letter-spacing: -0.165px
+home .site-title @390 light | line-height: 29.3333px
+home .site-title | cursor: pointer
+home .site-title | display: block
+home .site-title | font-size: 18px
+home .site-title | font-weight: 600
+home .site-title | letter-spacing: -0.18px
+home .site-title | line-height: 32px
+home .site-title | overflow-x: hidden
+home .site-title | transition-duration: 0.15s
+home .site-title | transition-property: color
+home .site-title | white-space: nowrap
+home .skip-link @1440 dark | background-color: rgb(33, 43, 58)
+home .skip-link @1440 dark | border-bottom: 1px solid rgb(62, 75, 94)
+home .skip-link @1440 dark | border-left: 1px solid rgb(62, 75, 94)
+home .skip-link @1440 dark | border-right: 1px solid rgb(62, 75, 94)
+home .skip-link @1440 dark | border-top: 1px solid rgb(62, 75, 94)
+home .skip-link @1440 dark | box-shadow: rgba(8, 12, 20, 0.3) 0px 1px 2px 0px, rgba(8, 12, 20, 0.4) 0px 1px 3px 0px
+home .skip-link @1440 dark | color: rgb(108, 182, 255)
+home .skip-link @390 dark | background-color: rgb(33, 43, 58)
+home .skip-link @390 dark | border-bottom: 1px solid rgb(62, 75, 94)
+home .skip-link @390 dark | border-left: 1px solid rgb(62, 75, 94)
+home .skip-link @390 dark | border-right: 1px solid rgb(62, 75, 94)
+home .skip-link @390 dark | border-top: 1px solid rgb(62, 75, 94)
+home .skip-link @390 dark | box-shadow: rgba(8, 12, 20, 0.3) 0px 1px 2px 0px, rgba(8, 12, 20, 0.4) 0px 1px 3px 0px
+home .skip-link @390 dark | color: rgb(108, 182, 255)
+home .skip-link @390 light | padding: 7.33333px 14.6667px
+home .skip-link @834 dark | background-color: rgb(33, 43, 58)
+home .skip-link @834 dark | border-bottom: 1px solid rgb(62, 75, 94)
+home .skip-link @834 dark | border-left: 1px solid rgb(62, 75, 94)
+home .skip-link @834 dark | border-right: 1px solid rgb(62, 75, 94)
+home .skip-link @834 dark | border-top: 1px solid rgb(62, 75, 94)
+home .skip-link @834 dark | box-shadow: rgba(8, 12, 20, 0.3) 0px 1px 2px 0px, rgba(8, 12, 20, 0.4) 0px 1px 3px 0px
+home .skip-link @834 dark | color: rgb(108, 182, 255)
+home .skip-link | background-color: rgb(248, 249, 251)
+home .skip-link | border-bottom: 1px solid rgb(196, 204, 216)
+home .skip-link | border-left: 1px solid rgb(196, 204, 216)
+home .skip-link | border-radius: 6px
+home .skip-link | border-right: 1px solid rgb(196, 204, 216)
+home .skip-link | border-top: 1px solid rgb(196, 204, 216)
+home .skip-link | box-shadow: rgba(26, 34, 48, 0.05) 0px 1px 2px 0px, rgba(26, 34, 48, 0.07) 0px 1px 3px 0px
+home .skip-link | color: rgb(0, 101, 192)
+home .skip-link | cursor: pointer
+home .skip-link | display: block
+home .skip-link | padding: 8px 16px
+home .skip-link | position: absolute
+home .skip-link | transition-duration: 0.15s
+home .skip-link | transition-property: color
+home .theme-flip @1440 dark | color: rgb(178, 188, 203)
+home .theme-flip @390 dark | color: rgb(178, 188, 203)
+home .theme-flip @390 light | display: none
+home .theme-flip @834 dark | color: rgb(178, 188, 203)
+home .theme-flip @834 light | display: none
+home .theme-flip | border-radius: 6px
+home .theme-flip | color: rgb(71, 81, 99)
+home .theme-flip | cursor: pointer
+home .theme-flip | display: flex
+home .theme-flip | font-family: Arial
+home .theme-flip | font-size: 13.3333px
+home .theme-flip | text-align: center
+home .theme-flip | transition-duration: 0.15s, 0.15s, 0.15s
+home .theme-flip | transition-property: color, border-color, background-color
+home body @1440 dark | color: rgb(228, 232, 239)
+home body @390 dark | color: rgb(228, 232, 239)
+home body @390 light | font-size: 14.6667px
+home body @390 light | line-height: 22px
+home body @390 light | margin: 0px
+home body @390 light | padding: 0px 0px 11px
+home body @834 dark | color: rgb(228, 232, 239)
+home body @834 light | margin: 0px
+home body @834 light | padding: 0px 0px 24px
+home body | color: rgb(26, 34, 48)
+home body | display: block
+home body | font-family: Geist, sans-serif
+home body | font-size: 16px
+home body | line-height: 24px
+home body | margin: 0px 145px
+home body | max-width: 1150px
+home body | overflow-x: clip
+home body | padding: 0px 24px 24px
+home html @1440 dark | background-color: rgb(26, 34, 48)
+home html @390 dark | background-color: rgb(26, 34, 48)
+home html @834 dark | background-color: rgb(26, 34, 48)
+home html | background-color: rgb(248, 249, 251)
+home html | display: block
+home html | overflow-x: clip
+home html | transition-duration: 0.2s, 0.2s
+home html | transition-property: background-color, color
+home main @1440 dark | background-image: linear-gradient(rgb(44, 55, 71), rgb(44, 55, 71)), linear-gradient(rgb(44, 55, 71), rgb(44, 55, 71)), linear-gradient(rgb(44, 55, 71), rgb(44, 55, 71))
+home main @390 light | background-image: none
+home main @390 light | padding: 0px 18px 36.6667px
+home main @834 dark | background-image: linear-gradient(rgb(44, 55, 71), rgb(44, 55, 71))
+home main @834 light | background-image: linear-gradient(rgb(223, 228, 235), rgb(223, 228, 235))
+home main @834 light | padding: 0px 64px 50.04px
+home main | background-image: linear-gradient(rgb(223, 228, 235), rgb(223, 228, 235)), linear-gradient(rgb(223, 228, 235), rgb(223, 228, 235)), linear-gradient(rgb(223, 228, 235), rgb(223, 228, 235))
+home main | display: block
+home main | padding: 0px 28.8px 64px
+home main | position: relative
+home+menu .site-menu @1440 dark | background-color: color(srgb 0.129412 0.168627 0.227451 / 0.88)
+home+menu .site-menu @1440 dark | border-bottom: 1px solid color(srgb 0.211373 0.258824 0.328039)
+home+menu .site-menu @1440 dark | border-left: 1px solid color(srgb 0.211373 0.258824 0.328039)
+home+menu .site-menu @1440 dark | border-right: 1px solid color(srgb 0.211373 0.258824 0.328039)
+home+menu .site-menu @1440 dark | border-top: 1px solid color(srgb 0.211373 0.258824 0.328039)
+home+menu .site-menu @1440 dark | box-shadow: rgba(255, 255, 255, 0.04) 0px 1px 0px 0px inset, rgba(8, 12, 20, 0.7) 0px 14px 32px -12px, rgba(8, 12, 20, 0.3) 0px 2px 6px 0px
+home+menu .site-menu @390 dark | background-color: color(srgb 0.129412 0.168627 0.227451 / 0.88)
+home+menu .site-menu @390 dark | border-bottom: 1px solid rgb(62, 75, 94)
+home+menu .site-menu @390 dark | border-left: 1px solid rgb(62, 75, 94)
+home+menu .site-menu @390 dark | border-right: 1px solid rgb(62, 75, 94)
+home+menu .site-menu @390 dark | border-top: 1px solid rgb(62, 75, 94)
+home+menu .site-menu @390 dark | box-shadow: rgba(255, 255, 255, 0.04) 0px 1px 0px 0px inset, rgba(8, 12, 20, 0.7) 0px 14px 32px -12px, rgba(8, 12, 20, 0.3) 0px 2px 6px 0px
+home+menu .site-menu @390 light | border-bottom: 1px solid rgb(196, 204, 216)
+home+menu .site-menu @390 light | border-left: 1px solid rgb(196, 204, 216)
+home+menu .site-menu @390 light | border-right: 1px solid rgb(196, 204, 216)
+home+menu .site-menu @390 light | border-top: 1px solid rgb(196, 204, 216)
+home+menu .site-menu @390 light | padding: 7.33333px
+home+menu .site-menu @834 dark | background-color: color(srgb 0.129412 0.168627 0.227451 / 0.88)
+home+menu .site-menu @834 dark | border-bottom: 1px solid rgb(62, 75, 94)
+home+menu .site-menu @834 dark | border-left: 1px solid rgb(62, 75, 94)
+home+menu .site-menu @834 dark | border-right: 1px solid rgb(62, 75, 94)
+home+menu .site-menu @834 dark | border-top: 1px solid rgb(62, 75, 94)
+home+menu .site-menu @834 dark | box-shadow: rgba(255, 255, 255, 0.04) 0px 1px 0px 0px inset, rgba(8, 12, 20, 0.7) 0px 14px 32px -12px, rgba(8, 12, 20, 0.3) 0px 2px 6px 0px
+home+menu .site-menu @834 light | border-bottom: 1px solid rgb(196, 204, 216)
+home+menu .site-menu @834 light | border-left: 1px solid rgb(196, 204, 216)
+home+menu .site-menu @834 light | border-right: 1px solid rgb(196, 204, 216)
+home+menu .site-menu @834 light | border-top: 1px solid rgb(196, 204, 216)
+home+menu .site-menu | backdrop-filter: blur(16px) saturate(1.4)
+home+menu .site-menu | background-color: color(srgb 0.972549 0.976471 0.984314 / 0.88)
+home+menu .site-menu | border-bottom: 1px solid color(srgb 0.816275 0.842353 0.880588)
+home+menu .site-menu | border-left: 1px solid color(srgb 0.816275 0.842353 0.880588)
+home+menu .site-menu | border-radius: 12px
+home+menu .site-menu | border-right: 1px solid color(srgb 0.816275 0.842353 0.880588)
+home+menu .site-menu | border-top: 1px solid color(srgb 0.816275 0.842353 0.880588)
+home+menu .site-menu | box-shadow: rgba(0, 0, 0, 0) 0px 0px 0px 0px inset, rgba(26, 34, 48, 0.2) 0px 12px 28px -12px, rgba(26, 34, 48, 0.05) 0px 2px 6px 0px
+home+menu .site-menu | display: block
+home+menu .site-menu | overflow-x: auto
+home+menu .site-menu | padding: 8px
+home+menu .site-menu | position: absolute
+home+menu .site-menu | transition-duration: 0.15s, 0.15s, 0.2s, 0.2s
+home+menu .site-menu | transition-property: opacity, transform, background-color, border-color
+home+menu .site-menu__label @1440 dark | color: rgb(178, 188, 203)
+home+menu .site-menu__label @390 dark | color: rgb(178, 188, 203)
+home+menu .site-menu__label @834 dark | color: rgb(178, 188, 203)
+home+menu .site-menu__label | color: rgb(71, 81, 99)
+home+menu .site-menu__label | display: block
+home+menu .site-menu__label | font-family: "Geist Mono", ui-monospace, monospace
+home+menu .site-menu__label | font-size: 12px
+home+menu .site-menu__label | letter-spacing: 0.48px
+home+menu .site-menu__label | line-height: 14.4px
+home+menu .site-menu__links a @390 light | font-size: 14.6667px
+home+menu .site-menu__links a @390 light | letter-spacing: -0.366667px
+home+menu .site-menu__links a @390 light | line-height: 20.5333px
+home+menu .site-menu__links a @390 light | padding: 7.33333px 11px
+home+menu .site-menu__links a | border-radius: 6px
+home+menu .site-menu__links a | cursor: pointer
+home+menu .site-menu__links a | display: flex
+home+menu .site-menu__links a | font-size: 14px
+home+menu .site-menu__links a | letter-spacing: -0.35px
+home+menu .site-menu__links a | line-height: 19.6px
+home+menu .site-menu__links a | overflow-x: hidden
+home+menu .site-menu__links a | padding: 8px 12px
+home+menu .site-menu__links a | transition-duration: 0.15s
+home+menu .site-menu__links a | transition-property: background-color
+home+menu .site-menu__links a | white-space: nowrap
+home+menu .site-menu__theme @1440 dark | border-top: 1px solid rgb(44, 55, 71)
+home+menu .site-menu__theme @390 dark | border-top: 1px solid rgb(44, 55, 71)
+home+menu .site-menu__theme @390 light | gap: 14.6667px
+home+menu .site-menu__theme @390 light | margin: 7.33333px 0px 0px
+home+menu .site-menu__theme @390 light | padding: 11px 11px 3.66667px
+home+menu .site-menu__theme @834 dark | border-top: 1px solid rgb(44, 55, 71)
+home+menu .site-menu__theme button @1440 dark | color: rgb(178, 188, 203)
+home+menu .site-menu__theme button @390 dark | color: rgb(178, 188, 203)
+home+menu .site-menu__theme button @834 dark | color: rgb(178, 188, 203)
+home+menu .site-menu__theme button | border-radius: 4px
+home+menu .site-menu__theme button | color: rgb(71, 81, 99)
+home+menu .site-menu__theme button | cursor: pointer
+home+menu .site-menu__theme button | display: flex
+home+menu .site-menu__theme button | font-family: Arial
+home+menu .site-menu__theme button | font-size: 13.3333px
+home+menu .site-menu__theme button | text-align: center
+home+menu .site-menu__theme button | transition-duration: 0.15s, 0.15s, 0.15s
+home+menu .site-menu__theme button | transition-property: color, border-color, background-color
+home+menu .site-menu__theme | border-top: 1px solid rgb(223, 228, 235)
+home+menu .site-menu__theme | display: flex
+home+menu .site-menu__theme | gap: 16px
+home+menu .site-menu__theme | margin: 8px 0px 0px
+home+menu .site-menu__theme | padding: 12px 12px 4px
+home+palette .command-palette @390 light | margin: 0px 11px
+home+palette .command-palette @834 light | margin: 0px 97px
+home+palette .command-palette | display: block
+home+palette .command-palette | margin: 0px 400px
+home+palette .command-palette | position: fixed
+home+palette .command-palette__close | border-radius: 4px
+home+palette .command-palette__close | cursor: pointer
+home+palette .command-palette__close | display: flex
+home+palette .command-palette__close | font-family: Arial
+home+palette .command-palette__close | font-size: 13.3333px
+home+palette .command-palette__close | text-align: center
+home+palette .command-palette__dialog @1440 dark | background-color: color(srgb 0.129412 0.168627 0.227451 / 0.88)
+home+palette .command-palette__dialog @1440 dark | border-bottom: 1px solid rgb(62, 75, 94)
+home+palette .command-palette__dialog @1440 dark | border-left: 1px solid rgb(62, 75, 94)
+home+palette .command-palette__dialog @1440 dark | border-right: 1px solid rgb(62, 75, 94)
+home+palette .command-palette__dialog @1440 dark | border-top: 1px solid rgb(62, 75, 94)
+home+palette .command-palette__dialog @1440 dark | box-shadow: rgba(255, 255, 255, 0.04) 0px 1px 0px 0px inset, rgba(8, 12, 20, 0.5) 0px 24px 80px 0px, rgba(8, 12, 20, 0.38) 0px 8px 24px 0px
+home+palette .command-palette__dialog @390 dark | background-color: color(srgb 0.129412 0.168627 0.227451 / 0.88)
+home+palette .command-palette__dialog @390 dark | border-bottom: 1px solid rgb(62, 75, 94)
+home+palette .command-palette__dialog @390 dark | border-left: 1px solid rgb(62, 75, 94)
+home+palette .command-palette__dialog @390 dark | border-right: 1px solid rgb(62, 75, 94)
+home+palette .command-palette__dialog @390 dark | border-top: 1px solid rgb(62, 75, 94)
+home+palette .command-palette__dialog @390 dark | box-shadow: rgba(255, 255, 255, 0.04) 0px 1px 0px 0px inset, rgba(8, 12, 20, 0.5) 0px 24px 80px 0px, rgba(8, 12, 20, 0.38) 0px 8px 24px 0px
+home+palette .command-palette__dialog @834 dark | background-color: color(srgb 0.129412 0.168627 0.227451 / 0.88)
+home+palette .command-palette__dialog @834 dark | border-bottom: 1px solid rgb(62, 75, 94)
+home+palette .command-palette__dialog @834 dark | border-left: 1px solid rgb(62, 75, 94)
+home+palette .command-palette__dialog @834 dark | border-right: 1px solid rgb(62, 75, 94)
+home+palette .command-palette__dialog @834 dark | border-top: 1px solid rgb(62, 75, 94)
+home+palette .command-palette__dialog @834 dark | box-shadow: rgba(255, 255, 255, 0.04) 0px 1px 0px 0px inset, rgba(8, 12, 20, 0.5) 0px 24px 80px 0px, rgba(8, 12, 20, 0.38) 0px 8px 24px 0px
+home+palette .command-palette__dialog | backdrop-filter: blur(16px) saturate(1.4)
+home+palette .command-palette__dialog | background-color: color(srgb 0.972549 0.976471 0.984314 / 0.88)
+home+palette .command-palette__dialog | border-bottom: 1px solid rgb(196, 204, 216)
+home+palette .command-palette__dialog | border-left: 1px solid rgb(196, 204, 216)
+home+palette .command-palette__dialog | border-radius: 12px
+home+palette .command-palette__dialog | border-right: 1px solid rgb(196, 204, 216)
+home+palette .command-palette__dialog | border-top: 1px solid rgb(196, 204, 216)
+home+palette .command-palette__dialog | box-shadow: rgba(0, 0, 0, 0) 0px 0px 0px 0px inset, rgba(26, 34, 48, 0.18) 0px 24px 80px 0px, rgba(26, 34, 48, 0.12) 0px 8px 24px 0px
+home+palette .command-palette__dialog | display: flex
+home+palette .command-palette__dialog | overflow-x: hidden
+home+palette .command-palette__footer @1440 dark | border-top: 1px solid rgb(44, 55, 71)
+home+palette .command-palette__footer @1440 dark | color: rgb(154, 166, 182)
+home+palette .command-palette__footer @390 dark | border-top: 1px solid rgb(44, 55, 71)
+home+palette .command-palette__footer @390 dark | color: rgb(154, 166, 182)
+home+palette .command-palette__footer @390 light | gap: 7.33333px
+home+palette .command-palette__footer @390 light | padding: 0px 11px
+home+palette .command-palette__footer @834 dark | border-top: 1px solid rgb(44, 55, 71)
+home+palette .command-palette__footer @834 dark | color: rgb(154, 166, 182)
+home+palette .command-palette__footer | border-top: 1px solid rgb(223, 228, 235)
+home+palette .command-palette__footer | color: rgb(95, 106, 123)
+home+palette .command-palette__footer | display: flex
+home+palette .command-palette__footer | font-family: "Geist Mono", ui-monospace, monospace
+home+palette .command-palette__footer | font-size: 12px
+home+palette .command-palette__footer | gap: 16px
+home+palette .command-palette__footer | letter-spacing: 0.48px
+home+palette .command-palette__footer | line-height: 18px
+home+palette .command-palette__footer | padding: 0px 16px
+home+palette .command-palette__footer | text-transform: uppercase
+home+palette .command-palette__group-label @1440 dark | color: rgb(154, 166, 182)
+home+palette .command-palette__group-label @390 dark | color: rgb(154, 166, 182)
+home+palette .command-palette__group-label @390 light | padding: 7.33333px
+home+palette .command-palette__group-label @834 dark | color: rgb(154, 166, 182)
+home+palette .command-palette__group-label | color: rgb(95, 106, 123)
+home+palette .command-palette__group-label | display: block
+home+palette .command-palette__group-label | font-family: "Geist Mono", ui-monospace, monospace
+home+palette .command-palette__group-label | font-size: 12px
+home+palette .command-palette__group-label | letter-spacing: 0.48px
+home+palette .command-palette__group-label | line-height: 16.8px
+home+palette .command-palette__group-label | padding: 8px
+home+palette .command-palette__group-label | text-transform: uppercase
+home+palette .command-palette__input | border-radius: 4px
+home+palette .command-palette__input | cursor: text
+home+palette .command-palette__input | display: block
+home+palette .command-palette__input | font-size: 16px
+home+palette .command-palette__input | line-height: 24px
+home+palette .command-palette__input | overflow-x: clip
+home+palette .command-palette__results | display: flex
+home+palette .command-palette__results | gap: 2px
+home+palette .command-palette__search @1440 dark | border-bottom: 1px solid rgb(44, 55, 71)
+home+palette .command-palette__search @1440 dark | box-shadow: rgb(228, 232, 239) 0px -1px 0px 0px inset
+home+palette .command-palette__search @390 dark | border-bottom: 1px solid rgb(44, 55, 71)
+home+palette .command-palette__search @390 dark | box-shadow: rgb(228, 232, 239) 0px -1px 0px 0px inset
+home+palette .command-palette__search @390 light | gap: 11px
+home+palette .command-palette__search @390 light | padding: 0px 11px
+home+palette .command-palette__search @834 dark | border-bottom: 1px solid rgb(44, 55, 71)
+home+palette .command-palette__search @834 dark | box-shadow: rgb(228, 232, 239) 0px -1px 0px 0px inset
+home+palette .command-palette__search | border-bottom: 1px solid rgb(223, 228, 235)
+home+palette .command-palette__search | box-shadow: rgb(26, 34, 48) 0px -1px 0px 0px inset
+home+palette .command-palette__search | display: flex
+home+palette .command-palette__search | gap: 12px
+home+palette .command-palette__search | padding: 0px 16px
+home+palette [data-command-result] @1440 dark | background-color: rgb(39, 51, 68)
+home+palette [data-command-result] @1440 dark | border-bottom: 1px solid rgb(44, 55, 71)
+home+palette [data-command-result] @1440 dark | border-left: 1px solid rgb(44, 55, 71)
+home+palette [data-command-result] @1440 dark | border-right: 1px solid rgb(44, 55, 71)
+home+palette [data-command-result] @1440 dark | border-top: 1px solid rgb(44, 55, 71)
+home+palette [data-command-result] @390 dark | background-color: rgb(39, 51, 68)
+home+palette [data-command-result] @390 dark | border-bottom: 1px solid rgb(44, 55, 71)
+home+palette [data-command-result] @390 dark | border-left: 1px solid rgb(44, 55, 71)
+home+palette [data-command-result] @390 dark | border-right: 1px solid rgb(44, 55, 71)
+home+palette [data-command-result] @390 dark | border-top: 1px solid rgb(44, 55, 71)
+home+palette [data-command-result] @390 light | gap: 11px
+home+palette [data-command-result] @390 light | padding: 7.33333px
+home+palette [data-command-result] @834 dark | background-color: rgb(39, 51, 68)
+home+palette [data-command-result] @834 dark | border-bottom: 1px solid rgb(44, 55, 71)
+home+palette [data-command-result] @834 dark | border-left: 1px solid rgb(44, 55, 71)
+home+palette [data-command-result] @834 dark | border-right: 1px solid rgb(44, 55, 71)
+home+palette [data-command-result] @834 dark | border-top: 1px solid rgb(44, 55, 71)
+home+palette [data-command-result] | background-color: rgb(227, 231, 238)
+home+palette [data-command-result] | border-bottom: 1px solid rgb(223, 228, 235)
+home+palette [data-command-result] | border-left: 1px solid rgb(223, 228, 235)
+home+palette [data-command-result] | border-radius: 6px
+home+palette [data-command-result] | border-right: 1px solid rgb(223, 228, 235)
+home+palette [data-command-result] | border-top: 1px solid rgb(223, 228, 235)
+home+palette [data-command-result] | cursor: pointer
+home+palette [data-command-result] | display: grid
+home+palette [data-command-result] | gap: 12px
+home+palette [data-command-result] | padding: 8px
+home+palette [data-command-result] | transition-duration: 0.15s
+home+palette [data-command-result] | transition-property: color
+post .anchor @1440 dark | color: rgb(154, 166, 182)
+post .anchor @390 dark | color: rgb(154, 166, 182)
+post .anchor @390 light | font-size: 23px
+post .anchor @390 light | letter-spacing: -0.92px
+post .anchor @390 light | line-height: 25.3px
+post .anchor @390 light | margin: 0px 0px 0px 3.66667px
+post .anchor @834 dark | color: rgb(154, 166, 182)
+post .anchor | color: rgb(95, 106, 123)
+post .anchor | cursor: pointer
+post .anchor | font-size: 26px
+post .anchor | letter-spacing: -1.04px
+post .anchor | line-height: 28.6px
+post .anchor | margin: 0px 0px 0px 4px
+post .anchor | opacity: 0
+post .anchor | transition-duration: 0.25s, 0.15s
+post .anchor | transition-property: background-size, color
+post .article-body h1 @390 light | font-size: 32px
+post .article-body h1 @390 light | letter-spacing: -1.92px
+post .article-body h1 @390 light | line-height: 37.3333px
+post .article-body h1 @390 light | margin: 0px 0px 18.3333px
+post .article-body h1 | display: block
+post .article-body h1 | font-size: 40px
+post .article-body h1 | font-weight: 450
+post .article-body h1 | letter-spacing: -2.4px
+post .article-body h1 | line-height: 46.6667px
+post .article-body h1 | margin: 0px 0px 20px
+post .article-body | display: block
+post .article-body | max-width: 760px
+post .article-content @390 light | font-size: 16.75px
+post .article-content @390 light | line-height: 26.0556px
+post .article-content @390 light | margin: 22px 0px 0px
+post .article-content @834 light | margin: 24px 0px 0px
+post .article-content | display: block
+post .article-content | font-size: 17px
+post .article-content | line-height: 26.4444px
+post .article-content | margin: 64px 0px 0px
+post .article-footer @1440 dark | border-top: 1px solid rgb(44, 55, 71)
+post .article-footer @390 dark | border-top: 1px solid rgb(44, 55, 71)
+post .article-footer @390 light | padding: 22px 0px 0px
+post .article-footer @834 dark | border-top: 1px solid rgb(44, 55, 71)
+post .article-footer | border-top: 1px solid rgb(223, 228, 235)
+post .article-footer | display: block
+post .article-footer | padding: 24px 0px 0px
+post .breadcrumbs @1440 dark | color: rgb(154, 166, 182)
+post .breadcrumbs @390 dark | color: rgb(154, 166, 182)
+post .breadcrumbs @390 light | font-size: 13px
+post .breadcrumbs @390 light | line-height: 18.3333px
+post .breadcrumbs @390 light | margin: 0px 0px 18.3333px
+post .breadcrumbs @834 dark | color: rgb(154, 166, 182)
+post .breadcrumbs a @1440 dark | color: rgb(154, 166, 182)
+post .breadcrumbs a @390 dark | color: rgb(154, 166, 182)
+post .breadcrumbs a @390 light | font-size: 13px
+post .breadcrumbs a @390 light | line-height: 18.3333px
+post .breadcrumbs a @834 dark | color: rgb(154, 166, 182)
+post .breadcrumbs a | color: rgb(95, 106, 123)
+post .breadcrumbs a | cursor: pointer
+post .breadcrumbs a | font-size: 14px
+post .breadcrumbs a | line-height: 20px
+post .breadcrumbs a | transition-duration: 0.15s
+post .breadcrumbs a | transition-property: color
+post .breadcrumbs | color: rgb(95, 106, 123)
+post .breadcrumbs | display: block
+post .breadcrumbs | font-size: 14px
+post .breadcrumbs | line-height: 20px
+post .breadcrumbs | margin: 0px 0px 20px
+post .post-meta @1440 dark | color: rgb(154, 166, 182)
+post .post-meta @390 dark | color: rgb(154, 166, 182)
+post .post-meta @390 light | font-size: 13px
+post .post-meta @390 light | gap: 3.66667px 17.2667px
+post .post-meta @390 light | line-height: 18.3333px
+post .post-meta @834 dark | color: rgb(154, 166, 182)
+post .post-meta | color: rgb(95, 106, 123)
+post .post-meta | display: flex
+post .post-meta | font-size: 14px
+post .post-meta | gap: 4px 18.8px
+post .post-meta | line-height: 20px
+post .post-meta-author @1440 dark | color: rgb(154, 166, 182)
+post .post-meta-author @390 dark | color: rgb(154, 166, 182)
+post .post-meta-author @390 light | font-size: 13px
+post .post-meta-author @390 light | line-height: 18.3333px
+post .post-meta-author @834 dark | color: rgb(154, 166, 182)
+post .post-meta-author | color: rgb(95, 106, 123)
+post .post-meta-author | cursor: pointer
+post .post-meta-author | display: block
+post .post-meta-author | font-size: 14px
+post .post-meta-author | line-height: 20px
+post .post-meta-author | transition-duration: 0.15s
+post .post-meta-author | transition-property: color
+post .post-meta-item @1440 dark | color: rgb(154, 166, 182)
+post .post-meta-item @390 dark | color: rgb(154, 166, 182)
+post .post-meta-item @390 light | font-size: 13px
+post .post-meta-item @390 light | line-height: 18.3333px
+post .post-meta-item @834 dark | color: rgb(154, 166, 182)
+post .post-meta-item | color: rgb(95, 106, 123)
+post .post-meta-item | display: block
+post .post-meta-item | font-size: 14px
+post .post-meta-item | line-height: 20px
+post .post-meta-item | position: relative
+post .post-meta-item | white-space: nowrap
+post .post-ornament @1440 dark | color: rgb(154, 166, 182)
+post .post-ornament @390 dark | color: rgb(154, 166, 182)
+post .post-ornament @390 light | font-size: 23px
+post .post-ornament @390 light | gap: 14.6667px
+post .post-ornament @390 light | line-height: 34.5px
+post .post-ornament @390 light | margin: 29.3333px 0px
+post .post-ornament @834 dark | color: rgb(154, 166, 182)
+post .post-ornament | color: rgb(95, 106, 123)
+post .post-ornament | display: flex
+post .post-ornament | font-size: 26px
+post .post-ornament | gap: 16px
+post .post-ornament | line-height: 39px
+post .post-ornament | margin: 32px 0px
+post .post-tags @1440 dark | color: rgb(178, 188, 203)
+post .post-tags @390 dark | color: rgb(178, 188, 203)
+post .post-tags @390 light | font-size: 13px
+post .post-tags @390 light | gap: 11px 7.33333px
+post .post-tags @390 light | line-height: 19.5px
+post .post-tags @390 light | margin: 22px 0px 0px
+post .post-tags @834 dark | color: rgb(178, 188, 203)
+post .post-tags a @1440 dark | background-color: color(srgb 0.152941 0.2 0.266667 / 0.65)
+post .post-tags a @1440 dark | color: rgb(178, 188, 203)
+post .post-tags a @390 dark | background-color: color(srgb 0.152941 0.2 0.266667 / 0.65)
+post .post-tags a @390 dark | color: rgb(178, 188, 203)
+post .post-tags a @834 dark | background-color: color(srgb 0.152941 0.2 0.266667 / 0.65)
+post .post-tags a @834 dark | color: rgb(178, 188, 203)
+post .post-tags a | background-color: color(srgb 0.890196 0.905882 0.933333 / 0.65)
+post .post-tags a | border-radius: 6px
+post .post-tags a | color: rgb(71, 81, 99)
+post .post-tags a | cursor: pointer
+post .post-tags a | display: inline-flex
+post .post-tags a | font-family: "Geist Mono", ui-monospace, monospace
+post .post-tags a | font-size: 12px
+post .post-tags a | font-weight: 500
+post .post-tags a | letter-spacing: 0.42px
+post .post-tags a | line-height: 12px
+post .post-tags a | padding: 0px 10px
+post .post-tags a | position: relative
+post .post-tags a | transition-duration: 0.15s, 0.15s, 0.15s
+post .post-tags a | transition-property: color, border-color, background-color
+post .post-tags | color: rgb(71, 81, 99)
+post .post-tags | display: flex
+post .post-tags | font-size: 14px
+post .post-tags | gap: 8px
+post .post-tags | line-height: 21px
+post .post-tags | margin: 24px 0px 0px
+post .related-posts @390 light | margin: 22px 0px 0px
+post .related-posts a @390 light | font-size: 13.9333px
+post .related-posts a @390 light | line-height: 18.1133px
+post .related-posts a @390 light | padding: 11px 0px
+post .related-posts a | cursor: pointer
+post .related-posts a | display: block
+post .related-posts a | font-size: 15.2px
+post .related-posts a | line-height: 19.76px
+post .related-posts a | padding: 12px 0px
+post .related-posts a | transition-duration: 0.15s
+post .related-posts a | transition-property: color
+post .related-posts h2 @1440 dark | color: rgb(178, 188, 203)
+post .related-posts h2 @390 dark | color: rgb(178, 188, 203)
+post .related-posts h2 @390 light | margin: 0px 0px 11px
+post .related-posts h2 @834 dark | color: rgb(178, 188, 203)
+post .related-posts h2 | color: rgb(71, 81, 99)
+post .related-posts h2 | display: block
+post .related-posts h2 | font-size: 12px
+post .related-posts h2 | font-weight: 600
+post .related-posts h2 | letter-spacing: 0.48px
+post .related-posts h2 | line-height: 14.4px
+post .related-posts h2 | margin: 0px 0px 12px
+post .related-posts | display: block
+post .related-posts | margin: 24px 0px 0px
+post .toc @390 light | font-size: 13px
+post .toc @390 light | line-height: 18.3333px
+post .toc @390 light | margin: 18.3333px 0px 0px
+post .toc a @1440 dark | color: rgb(178, 188, 203)
+post .toc a @390 dark | color: rgb(178, 188, 203)
+post .toc a @390 light | font-size: 13px
+post .toc a @390 light | line-height: 18.3333px
+post .toc a @834 dark | color: rgb(178, 188, 203)
+post .toc a | color: rgb(71, 81, 99)
+post .toc a | cursor: pointer
+post .toc a | font-size: 14px
+post .toc a | line-height: 20px
+post .toc a | transition-duration: 0.15s
+post .toc a | transition-property: color
+post .toc summary @1440 dark | border-bottom: 1px solid rgb(44, 55, 71)
+post .toc summary @1440 dark | border-left: 1px solid rgb(44, 55, 71)
+post .toc summary @1440 dark | border-right: 1px solid rgb(44, 55, 71)
+post .toc summary @1440 dark | border-top: 1px solid rgb(44, 55, 71)
+post .toc summary @1440 dark | color: rgb(178, 188, 203)
+post .toc summary @390 dark | border-bottom: 1px solid rgb(44, 55, 71)
+post .toc summary @390 dark | border-left: 1px solid rgb(44, 55, 71)
+post .toc summary @390 dark | border-right: 1px solid rgb(44, 55, 71)
+post .toc summary @390 dark | border-top: 1px solid rgb(44, 55, 71)
+post .toc summary @390 dark | color: rgb(178, 188, 203)
+post .toc summary @390 light | font-size: 13px
+post .toc summary @390 light | gap: 11px
+post .toc summary @390 light | line-height: 18.3333px
+post .toc summary @390 light | padding: 7.33333px 11px
+post .toc summary @834 dark | border-bottom: 1px solid rgb(44, 55, 71)
+post .toc summary @834 dark | border-left: 1px solid rgb(44, 55, 71)
+post .toc summary @834 dark | border-right: 1px solid rgb(44, 55, 71)
+post .toc summary @834 dark | border-top: 1px solid rgb(44, 55, 71)
+post .toc summary @834 dark | color: rgb(178, 188, 203)
+post .toc summary | border-bottom: 1px solid rgb(223, 228, 235)
+post .toc summary | border-left: 1px solid rgb(223, 228, 235)
+post .toc summary | border-radius: 6px
+post .toc summary | border-right: 1px solid rgb(223, 228, 235)
+post .toc summary | border-top: 1px solid rgb(223, 228, 235)
+post .toc summary | color: rgb(71, 81, 99)
+post .toc summary | cursor: pointer
+post .toc summary | display: flex
+post .toc summary | font-size: 14px
+post .toc summary | gap: 12px
+post .toc summary | line-height: 20px
+post .toc summary | padding: 8px 12px
+post .toc summary | transition-duration: 0.15s, 0.15s, 0.15s
+post .toc summary | transition-property: color, border-color, background-color
+post .toc | display: block
+post .toc | font-size: 14px
+post .toc | line-height: 20px
+post .toc | margin: 20px 0px 0px
+tags .tag-count @1440 dark | color: rgb(154, 166, 182)
+tags .tag-count @390 dark | color: rgb(154, 166, 182)
+tags .tag-count @834 dark | color: rgb(154, 166, 182)
+tags .tag-count | color: rgb(95, 106, 123)
+tags .tag-count | cursor: pointer
+tags .tag-count | display: block
+tags .tag-count | font-family: "Geist Mono", ui-monospace, monospace
+tags .tag-count | font-size: 9.84px
+tags .tag-count | font-weight: 500
+tags .tag-count | letter-spacing: 0.42px
+tags .tag-count | line-height: 9.84px
+tags .tag-index @390 light | gap: normal 14.6667px
+tags .tag-index @390 light | margin: 14.6667px 0px 0px
+tags .tag-index a @1440 dark | border-bottom: 1px solid rgb(44, 55, 71)
+tags .tag-index a @390 dark | border-bottom: 1px solid rgb(44, 55, 71)
+tags .tag-index a @390 light | gap: 7.33333px
+tags .tag-index a @834 dark | border-bottom: 1px solid rgb(44, 55, 71)
+tags .tag-index a | border-bottom: 1px solid rgb(223, 228, 235)
+tags .tag-index a | cursor: pointer
+tags .tag-index a | display: flex
+tags .tag-index a | font-family: "Geist Mono", ui-monospace, monospace
+tags .tag-index a | font-size: 12px
+tags .tag-index a | font-weight: 500
+tags .tag-index a | gap: 8px
+tags .tag-index a | letter-spacing: 0.42px
+tags .tag-index a | line-height: 12px
+tags .tag-index a | transition-duration: 0.15s, 0.15s, 0.15s
+tags .tag-index a | transition-property: color, border-color, background-color
+tags .tag-index | display: grid
+tags .tag-index | gap: normal 32px
+tags .tag-index | margin: 16px 0px 0px
+tags .tag-name | cursor: pointer
+tags .tag-name | display: block
+tags .tag-name | font-family: "Geist Mono", ui-monospace, monospace
+tags .tag-name | font-size: 12px
+tags .tag-name | font-weight: 500
+tags .tag-name | letter-spacing: 0.42px
+tags .tag-name | line-height: 12px
+tags .tag-name | overflow-x: hidden
+tags .tag-name | white-space: nowrap
