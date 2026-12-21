@@ -7,8 +7,7 @@ description: >-
     class behavior, and understand type as the default metaclass.
 tags:
     - Python
-aliases:
-    - /python/metaclasses/
+aliases: []
 discussions: []
 mermaid: false
 type_label: ""

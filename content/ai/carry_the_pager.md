@@ -206,7 +206,7 @@ Oh look, the good ol' [Goodhart's law] is laughing at us again!
     https://www.cityam.com/delighted-to-be-wrong-sam-altman-changes-tune-on-ai-job-apocalypse-fears/
 
 [amdahl's law]:
-    /maxims/#amdahl
+    /maxims/#amdahls-law
 
 [on a podcast]:
     https://www.youtube.com/watch?v=u3GjIXP9N0s
@@ -224,6 +224,6 @@ Oh look, the good ol' [Goodhart's law] is laughing at us again!
     https://queue.acm.org/detail.cfm?id=1142065
 
 [goodhart's law]:
-    /maxims/#goodhart
+    /maxims/#goodharts-law
 
 <!-- prettier-ignore-end -->

@@ -124,7 +124,7 @@ subjectively look less distracting compared to underlined or highlighted URLs. A
     https://rednafi.com
 
 [multiple footnotes]:
-    https://rednafi.com/index
+    https://rednafi.com/archive/
 
 [github flavored markdown]:
     https://github.github.com/gfm/

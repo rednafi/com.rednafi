@@ -1,84 +1,64 @@
-;(function () {
-  var controller = document.currentScript
-  var runtimeSource = controller && controller.getAttribute("data-mermaid-runtime")
-  var diagrams = document.querySelectorAll(".mermaid")
-  if (!runtimeSource || !diagrams.length) return
+// Renders Mermaid diagrams. The runtime loads from the CDN only once a diagram
+// scrolls into view, and diagrams re-render in the new palette on theme change.
 
-  diagrams.forEach(function (element) {
-    element.setAttribute("data-source", element.textContent)
-  })
+const runtime = document.querySelector("script[data-mermaid-runtime]")?.dataset
+  .mermaidRuntime
+const diagrams = document.querySelectorAll(".mermaid")
 
-  var renderChain = Promise.resolve()
-  function renderMermaid() {
+if (runtime && diagrams.length) {
+  for (const element of diagrams) element.dataset.source = element.textContent
+
+  // Renders run one at a time, so a quick theme flip can't interleave two.
+  let renderChain = Promise.resolve()
+  const render = () => {
     renderChain = renderChain
-      .catch(function () {})
-      .then(function () {
+      .catch(() => {})
+      .then(() => {
         mermaid.initialize({
           startOnLoad: false,
-          theme:
-            document.documentElement.getAttribute("data-theme") === "dark"
-              ? "dark"
-              : "default",
+          theme: document.documentElement.dataset.theme === "dark" ? "dark" : "default",
           flowchart: { useMaxWidth: false },
           sequence: { useMaxWidth: false },
           state: { useMaxWidth: false },
           class: { useMaxWidth: false },
           er: { useMaxWidth: false }
         })
-
-        diagrams.forEach(function (element) {
-          var source = element.getAttribute("data-source")
-          if (!source) return
-          element.removeAttribute("data-processed")
-          element.innerHTML = source
-        })
+        for (const element of diagrams) {
+          if (!element.dataset.source) continue
+          delete element.dataset.processed
+          element.innerHTML = element.dataset.source
+        }
         return mermaid.run()
       })
     return renderChain
   }
 
-  var loading = false
-  var observer
-  function loadRuntime() {
+  let loading = false
+  const observer = new IntersectionObserver((entries) => {
+    if (entries.some((entry) => entry.isIntersecting)) load()
+  })
+  for (const element of diagrams) observer.observe(element)
+
+  function load() {
     if (loading) return
     loading = true
-    var script = document.createElement("script")
-    script.src = runtimeSource
+    const script = document.createElement("script")
+    script.src = runtime
     script.async = true
-    script.addEventListener("load", function () {
+    script.addEventListener("load", () => {
       if (typeof mermaid === "undefined") {
         loading = false
         script.remove()
         return
       }
-      if (observer) observer.disconnect()
-      window.__mermaidRerender = renderMermaid
-      renderMermaid().catch(function () {})
+      observer.disconnect()
+      document.addEventListener("site:theme-change", render)
+      render().catch(() => {})
     })
-    script.addEventListener("error", function () {
+    script.addEventListener("error", () => {
       loading = false
       script.remove()
     })
-    document.head.appendChild(script)
+    document.head.append(script)
   }
-
-  if ("IntersectionObserver" in window) {
-    observer = new IntersectionObserver(
-      function (entries) {
-        if (
-          !entries.some(function (entry) {
-            return entry.isIntersecting
-          })
-        )
-          return
-        loadRuntime()
-      },
-      { rootMargin: "0px" }
-    )
-    diagrams.forEach(function (element) {
-      observer.observe(element)
-    })
-  } else {
-    loadRuntime()
-  }
-})()
+}

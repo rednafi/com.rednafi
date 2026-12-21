@@ -1,0 +1,28 @@
+{{- /* Production only. Respects Do Not Track, and loads gtag five seconds
+       after the page loads, once the browser is idle. */ -}}
+{{- if hugo.IsProduction }}
+{{- with site.Config.Services.GoogleAnalytics.ID }}
+<script>
+  {
+    const id = {{ . }}
+    const start = () => {
+      const script = document.createElement("script")
+      script.async = true
+      script.src = `https://www.googletagmanager.com/gtag/js?id=${id}`
+      document.head.append(script)
+      window.dataLayer ??= []
+      window.gtag = function () {
+        dataLayer.push(arguments)
+      }
+      gtag("js", new Date())
+      gtag("config", id)
+    }
+    const schedule = () =>
+      window.requestIdleCallback ? requestIdleCallback(start, { timeout: 2000 }) : setTimeout(start, 0)
+    if (navigator.doNotTrack !== "1" && window.doNotTrack !== "1") {
+      addEventListener("load", () => setTimeout(schedule, 5000), { once: true })
+    }
+  }
+</script>
+{{- end }}
+{{- end }}

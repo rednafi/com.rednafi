@@ -167,7 +167,7 @@ workflow].
     https://rednafi.com/.well-known/site.standard.publication
 
 [link-rel tag]:
-    https://github.com/rednafi/com.rednafi/blob/main/layouts/partials/head.html
+    https://github.com/rednafi/com.rednafi/blob/main/layouts/_partials/head.html
 
 [shows richer previews]:
     https://atproto.com/blog/standard-site-bluesky-timeline

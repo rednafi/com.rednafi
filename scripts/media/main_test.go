@@ -92,7 +92,7 @@ func TestCanonicalDir(t *testing.T) {
 		{"content/go/my_post.md", "go/my-post"},
 		{"content/python/sluggy.md", "python/custom-slug"},
 		{"content/shards/2026/06/note_one.md", "shards/2026/06/note-one"},
-		{"config.yml", "about"},
+		{"hugo.yaml", "about"},
 	}
 	for _, c := range cases {
 		got, err := canonicalDir(c.post)

@@ -1,79 +1,52 @@
-;(function () {
-  var status = document.querySelector("[data-copy-status]")
-  var template = document.querySelector("[data-copy-code-template]")
-  if (!template) return
+// Copy buttons for code blocks. The page carries the button in a template, so
+// pages without copyable code load neither the markup nor this script.
 
-  Array.prototype.forEach.call(
-    document.querySelectorAll(".codeblock[data-copyable]"),
-    function (block) {
-      if (block.querySelector(".copy-code")) return
+const status = document.querySelector("[data-copy-status]")
+const template = document.querySelector("[data-copy-code-template]")
+const labels = new WeakMap()
+const timers = new WeakMap()
 
-      var code = block.querySelector("code")
-      if (!code) return
+if (template) {
+  for (const block of document.querySelectorAll(".codeblock[data-copyable]")) {
+    if (block.querySelector(".copy-code") || !block.querySelector("code")) continue
+    const language = (block.dataset.lang || "").trim().toLowerCase()
+    const button = template.content.firstElementChild.cloneNode(true)
+    button.setAttribute(
+      "aria-label",
+      `Copy ${language ? `${language} ` : ""}code to clipboard`
+    )
+    block.prepend(button)
+  }
 
-      var language = (block.getAttribute("data-lang") || "").trim().toLowerCase()
-      var button = template.content.firstElementChild.cloneNode(true)
-      button.setAttribute(
-        "aria-label",
-        "Copy " + (language ? language + " " : "") + "code to clipboard"
-      )
-      block.insertBefore(button, block.firstChild)
+  document.addEventListener("click", async (event) => {
+    const button = event.target.closest?.(".copy-code")
+    const code = button?.closest(".codeblock")?.querySelector("code")
+    if (!code) return
+    // innerText adds a break after each block-level .line span, doubling
+    // every newline; textContent holds the code exactly.
+    const text = code.textContent.replace(/\n$/, "")
+    try {
+      await navigator.clipboard.writeText(text)
+    } catch {
+      return
     }
-  )
+    flash(button)
+  })
+}
 
-  function flash(button) {
-    if (button._label == null) button._label = button.getAttribute("aria-label")
-    button.classList.add("copied")
-    button.setAttribute("aria-label", "Copied to clipboard")
-    if (status) status.textContent = "Copied to clipboard"
+function flash(button) {
+  if (!labels.has(button)) labels.set(button, button.getAttribute("aria-label"))
+  button.classList.add("copied")
+  button.setAttribute("aria-label", "Copied to clipboard")
+  if (status) status.textContent = "Copied to clipboard"
 
-    window.clearTimeout(button._copyTimer)
-    button._copyTimer = window.setTimeout(function () {
+  clearTimeout(timers.get(button))
+  timers.set(
+    button,
+    setTimeout(() => {
       button.classList.remove("copied")
-      button.setAttribute("aria-label", button._label)
+      button.setAttribute("aria-label", labels.get(button))
       if (status) status.textContent = ""
     }, 2000)
-  }
-
-  function fallbackCopy(text, button) {
-    var textarea = document.createElement("textarea")
-    textarea.value = text
-    textarea.setAttribute("readonly", "")
-    textarea.style.position = "absolute"
-    textarea.style.left = "-9999px"
-    document.body.appendChild(textarea)
-    textarea.select()
-
-    var copied = false
-    try {
-      copied = document.execCommand("copy")
-    } catch (e) {}
-    document.body.removeChild(textarea)
-    button.focus()
-    if (copied) flash(button)
-  }
-
-  function copy(text, button) {
-    if (navigator.clipboard && navigator.clipboard.writeText) {
-      navigator.clipboard.writeText(text).then(
-        function () {
-          flash(button)
-        },
-        function () {
-          fallbackCopy(text, button)
-        }
-      )
-    } else {
-      fallbackCopy(text, button)
-    }
-  }
-
-  document.addEventListener("click", function (event) {
-    var button = event.target.closest && event.target.closest(".copy-code")
-    if (!button) return
-
-    var block = button.closest(".codeblock")
-    var code = block && block.querySelector("code")
-    if (code) copy(code.innerText, button)
-  })
-})()
+  )
+}

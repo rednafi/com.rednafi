@@ -10,8 +10,7 @@ tags:
     - Unix
     - TIL
     - CLI
-aliases:
-    - /misc/install/
+aliases: []
 discussions: []
 mermaid: false
 type_label: ""

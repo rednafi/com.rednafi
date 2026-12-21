@@ -1,0 +1,40 @@
+<!doctype html>
+<html lang="{{ site.Language.Locale }}">
+<head>
+  {{- partial "head.html" . }}
+  {{- block "head-extra" . }}{{ end }}
+  {{- partial "theme-bootstrap.html" . }}
+</head>
+<body id="top">
+  <a href="#main" class="skip-link">Skip to content</a>
+  <div class="page">
+    <div class="page-content">
+      {{- partial "site-header.html" . }}
+      <main id="main" tabindex="-1">
+        {{- block "main" . }}{{ end }}
+      </main>
+    </div>
+    <footer class="site-footer">
+      <nav aria-label="Footer">
+        <ul>
+          {{- range (partial "navigation-data.html" .).items }}
+          <li>{{ partial "nav-link.html" (dict "page" $ "item" .) }}</li>
+          {{- end }}
+          <li><a href="/index.xml">RSS</a></li>
+        </ul>
+      </nav>
+      <div class="footer-byline">
+        <span>&copy; 2020&ndash;{{ now.Year }} <a href="/" rel="author">{{ site.Params.author }}</a></span>
+        <span class="footer-sep" aria-hidden="true">&middot;</span>
+        <a href="#top" class="footer-top">Back to top <span aria-hidden="true">&uarr;</span></a>
+      </div>
+    </footer>
+    {{- if .Store.Get "hasCopyableCode" }}
+    <div class="sr-only" role="status" aria-live="polite" data-copy-status></div>
+    {{- partial "copy-code-template.html" . }}
+    {{- end }}
+  </div>
+  {{- partial "command-palette.html" . }}
+  {{- partial "site-scripts.html" . }}
+</body>
+</html>

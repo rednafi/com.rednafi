@@ -8,8 +8,7 @@ description: >-
 tags:
     - Python
     - "Data Structures"
-aliases:
-    - /python/mixins/
+aliases: []
 discussions: []
 mermaid: false
 type_label: ""

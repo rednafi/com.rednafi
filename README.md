@@ -4,25 +4,23 @@ Musings & rants on software. Find them at [rednafi.com].
 
 ## Local development
 
-- Install [Hugo]. I'm on macOS and Hugo can be installed with `brew`:
-
-    ```sh
-    brew install hugo
-    ```
-
-- Bootstrap:
+- Bootstrap. On macOS, this installs [Hugo] and the other tools with `brew`:
 
     ```sh
     make init
     ```
 
-- Run the local server:
+- Run the local server, then open [http://localhost:1313]:
 
     ```sh
     make dev
     ```
 
-- Go to [http://localhost:1313] to access the site locally.
+- Build the site and run the tests:
+
+    ```sh
+    make test
+    ```
 
 [rednafi.com]: https://rednafi.com
 [hugo]: https://gohugo.io/

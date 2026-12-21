@@ -63,7 +63,7 @@ func main() {
 	check := flag.Bool("check", false, "fail if post frontmatter is not canonical")
 	flag.Parse()
 
-	publishing, err := loadPublishConfig("config.yml")
+	publishing, err := loadPublishConfig("hugo.yaml")
 	if err != nil {
 		fatal(err)
 	}

@@ -10,8 +10,7 @@ tags:
     - Shell
     - Unix
     - CLI
-aliases:
-    - /misc/direnv/
+aliases: []
 discussions: []
 mermaid: false
 type_label: ""

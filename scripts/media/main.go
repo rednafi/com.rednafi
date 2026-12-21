@@ -108,7 +108,7 @@ func uploadPostImage(publicBase, bucket, wrangler, postPath, sourcePath, imageNa
 
 func canonicalDir(filePath string) (string, error) {
 	rel := filepath.ToSlash(filePath)
-	if rel == "config.yml" {
+	if rel == "hugo.yaml" {
 		return "about", nil
 	}
 	if !strings.HasPrefix(rel, "content/") {
@@ -178,7 +178,7 @@ func checkCanonicalMedia() error {
 	var problems []string
 
 	var violations []string
-	for _, root := range []string{"content", "config.yml"} {
+	for _, root := range []string{"content", "hugo.yaml"} {
 		found, err := nonCanonicalURLs(root)
 		if err != nil {
 			return err
