@@ -205,9 +205,9 @@
       "slug": "test-state-not-interactions"
     },
     "content/go/early_return_and_goroutine_leak.md": {
-      "contentHash": "aed584100c75b52be103c93975ce454e8db72597cc5ca5a853a6a06a02a48c31",
+      "contentHash": "3bef95cd5dfb9e031219d9a845dcca25b76563e3de299762640c49979ddb70d6",
       "atUri": "at://did:plc:fgtm2c26vfcj74rfmeggbyqj/site.standard.document/3mnl6ietlpt2e",
-      "lastPublished": "2026-12-20T22:34:45.646Z",
+      "lastPublished": "2026-12-21T12:42:08.903Z",
       "slug": "early-return-and-goroutine-leak"
     },
     "content/go/lifecycle_management_in_tests.md": {
@@ -367,9 +367,9 @@
       "slug": "circuit-breaker"
     },
     "content/misc/direnv.md": {
-      "contentHash": "b81f6cafb61f2c6df340c5eae60fffb1b1170741c6afa041511a1c897cedba8d",
+      "contentHash": "365c818ff497ae5d8f1576ce0a378d668d01968081047f4e2cbac003b9d85499",
       "atUri": "at://did:plc:fgtm2c26vfcj74rfmeggbyqj/site.standard.document/3mnl6ihbc232j",
-      "lastPublished": "2026-12-20T22:34:52.270Z",
+      "lastPublished": "2026-12-21T12:42:09.125Z",
       "slug": "direnv"
     },
     "content/misc/notes_on_event_driven_systems.md": {
@@ -427,9 +427,9 @@
       "slug": "no-hijack-root-logger"
     },
     "content/misc/install.md": {
-      "contentHash": "66cb45b8d03c4acbc8fbd561f24054380b15ba0d686c677fa5c12c8584841faa",
+      "contentHash": "07f9a5e9e34d4011a7f8a12fea02ec6a1eb6464655179b16d8bb5b64873b3c74",
       "atUri": "at://did:plc:fgtm2c26vfcj74rfmeggbyqj/site.standard.document/3mnl6iioggq26",
-      "lastPublished": "2026-12-20T22:34:54.704Z",
+      "lastPublished": "2026-12-21T12:42:09.366Z",
       "slug": "install"
     },
     "content/misc/heredoc_headache.md": {
@@ -595,9 +595,9 @@
       "slug": "pesky-little-scripts"
     },
     "content/zephyr/footnotes_for_the_win.md": {
-      "contentHash": "81c1965c5f6f0daa0d5470edf0ac0a242accf5fe065a6ddbe72d99d151b795fe",
+      "contentHash": "0c9997be9c71c422f2569f6fecf78cbbaa325a91719c488ca2ec1671521c5197",
       "atUri": "at://did:plc:fgtm2c26vfcj74rfmeggbyqj/site.standard.document/3mnl6iofazi26",
-      "lastPublished": "2026-12-20T22:35:01.463Z",
+      "lastPublished": "2026-12-21T12:42:09.602Z",
       "slug": "footnotes-for-the-win"
     },
     "content/misc/dotfile_stewardship_for_the_indolent.md": {
@@ -919,9 +919,9 @@
       "slug": "random-choice-in-sqlite"
     },
     "content/python/exitstack.md": {
-      "contentHash": "be7b9f459e3a517da6d7aaec6dfb3c52147369994de3c9b1b2cbe9d1d35705b8",
+      "contentHash": "3d9f249151b142f9cec69402c42c0f89b68d8c51dc09dc2d5b939995d1292e9d",
       "atUri": "at://did:plc:fgtm2c26vfcj74rfmeggbyqj/site.standard.document/3mnl6jcqhtf2o",
-      "lastPublished": "2026-12-20T22:35:16.098Z",
+      "lastPublished": "2026-12-21T12:42:09.976Z",
       "slug": "exitstack"
     },
     "content/python/compose_multiple_levels_of_pytest_fixtures.md": {
@@ -1285,15 +1285,15 @@
       "slug": "config-management-with-pydantic"
     },
     "content/python/mixins.md": {
-      "contentHash": "acd0da4bd5af6370145045ea3c297f9738833f8ecad78a6f75334d653291bdb8",
+      "contentHash": "c305eaf04d303bef48dbf1f9675d56c5309b194477e27d10208c0f57768e1f9b",
       "atUri": "at://did:plc:fgtm2c26vfcj74rfmeggbyqj/site.standard.document/3mnl6jo65yu2p",
-      "lastPublished": "2026-12-20T22:35:31.534Z",
+      "lastPublished": "2026-12-21T12:42:10.267Z",
       "slug": "mixins"
     },
     "content/python/metaclasses.md": {
-      "contentHash": "3352a914144727c165ef68e79d9ca5902860bb80bd909e9070ac45d48a42d995",
+      "contentHash": "12924f0dbd0ef66b4bf7d82b16d89067a01f586839c5f92690f291db0e0f3a9c",
       "atUri": "at://did:plc:fgtm2c26vfcj74rfmeggbyqj/site.standard.document/3mnl6jooz3f2u",
-      "lastPublished": "2026-12-20T22:35:31.786Z",
+      "lastPublished": "2026-12-21T12:42:10.535Z",
       "slug": "metaclasses"
     },
     "content/python/proxy_pattern.md": {
@@ -1309,9 +1309,9 @@
       "slug": "redis-cache"
     },
     "content/python/decorators.md": {
-      "contentHash": "a70504c39b4f7bf71f81d9d07f4d0aaf9f3ab1550f2f0e80f4e210cd90aa9862",
+      "contentHash": "7575bf496975300c0458196164ccf853f18420b9a3b9d164461f5dd66c744e1c",
       "atUri": "at://did:plc:fgtm2c26vfcj74rfmeggbyqj/site.standard.document/3mnl6jpvep22e",
-      "lastPublished": "2026-12-20T22:35:32.580Z",
+      "lastPublished": "2026-12-21T12:42:10.823Z",
       "slug": "decorators"
     },
     "content/python/concurrent_futures.md": {
@@ -1321,9 +1321,9 @@
       "slug": "concurrent-futures"
     },
     "content/python/pathlib.md": {
-      "contentHash": "84dfbc8255bdcf7547d84458226d9197ddd544cdee6d2d7e1fea39d9dca15ec3",
+      "contentHash": "47636e18550cce1280258db031132f830d42ec8a7156d60b8c6f7e2ae51f164c",
       "atUri": "at://did:plc:fgtm2c26vfcj74rfmeggbyqj/site.standard.document/3mnl6jq3kuf2u",
-      "lastPublished": "2026-12-20T22:35:33.129Z",
+      "lastPublished": "2026-12-21T12:42:11.097Z",
       "slug": "pathlib"
     },
     "content/python/pre_commit.md": {
@@ -1333,27 +1333,27 @@
       "slug": "pre-commit"
     },
     "content/python/singledispatch.md": {
-      "contentHash": "9d27773db38dbd448ca013a3652deedd9404afb7c7dd9f5c78591582dc4e1dcf",
+      "contentHash": "554eb3eb4c53b9b4f79865d0eaa22445f8a3ea27f36faa48a36b4e904cc10948",
       "atUri": "at://did:plc:fgtm2c26vfcj74rfmeggbyqj/site.standard.document/3mnl6jqeiza26",
-      "lastPublished": "2026-12-20T22:35:33.656Z",
+      "lastPublished": "2026-12-21T12:42:11.305Z",
       "slug": "singledispatch"
     },
     "content/python/contextmanager.md": {
-      "contentHash": "5a7aa98390c27c75900e92d648a00112bdb4a1d3b575a3c75fb762eb605cfe9a",
+      "contentHash": "182cf52e95463654cd439270ad81b10935fb8289c837ad0daaff85919a75a53c",
       "atUri": "at://did:plc:fgtm2c26vfcj74rfmeggbyqj/site.standard.document/3mnl6jqezom2a",
-      "lastPublished": "2026-12-20T22:35:33.876Z",
+      "lastPublished": "2026-12-21T12:42:11.580Z",
       "slug": "contextmanager"
     },
     "content/python/dataclasses.md": {
-      "contentHash": "b9af78799a8c6ea780b757c6f7be969ef40d8055715e7e99ba8ded1c2b49dc3b",
+      "contentHash": "2b4674ffbc80570e3f2de009d2df10247eac9112dc7df14ef7cf94e9bfed4ae2",
       "atUri": "at://did:plc:fgtm2c26vfcj74rfmeggbyqj/site.standard.document/3mnl6jqfibt2s",
-      "lastPublished": "2026-12-20T22:35:34.159Z",
+      "lastPublished": "2026-12-21T12:42:11.806Z",
       "slug": "dataclasses"
     },
     "content/misc/standard_site.md": {
-      "contentHash": "f60dc78e69bade1a126e0f06c046a0e7b82b14f46e557028ce2131bc86267b63",
+      "contentHash": "558ab31135d0037e9d3202a674210202dbd56daca4e5279c484d7ad6a3b1f2cf",
       "atUri": "at://did:plc:fgtm2c26vfcj74rfmeggbyqj/site.standard.document/3mnpdinpxqp2r",
-      "lastPublished": "2026-12-20T22:34:36.424Z",
+      "lastPublished": "2026-12-21T12:42:08.414Z",
       "slug": "standard-site"
     },
     "content/misc/chezmoi.md": {
@@ -1459,9 +1459,9 @@
       "slug": "pi-harness"
     },
     "content/ai/carry_the_pager.md": {
-      "contentHash": "b78296800f06b4b70e8f1fec777a46c372de20df980e9f378ed033ec29a63f54",
+      "contentHash": "4e3be814f081a584662e83752d73a14cfe5e14f47652a666f8c76881e8b8ad96",
       "atUri": "at://did:plc:fgtm2c26vfcj74rfmeggbyqj/site.standard.document/3mnl6iapia32u",
-      "lastPublished": "2026-12-20T22:34:36.680Z",
+      "lastPublished": "2026-12-21T12:42:08.673Z",
       "slug": "carry-the-pager"
     },
     "content/ai/no_skin_in_the_game.md": {
