@@ -8,12 +8,10 @@
   border-radius: var(--radius);
   overflow: hidden;
   background: var(--bg-2);
-  box-shadow: none;
-  transition: border-color var(--motion);
+  transition: border-color var(--motion-fast);
 
   &:hover {
     border-color: var(--border-strong);
-    box-shadow: none;
   }
 
   .bskycard__media {
@@ -52,7 +50,6 @@
 
   &:hover a.bskycard__title {
     color: var(--link);
-    text-decoration: none;
   }
 
   /* The title link covers the whole card. */
@@ -82,6 +79,7 @@
 
   .bskycard__meta .dot {
     margin: 0 0.45em;
+    color: var(--border-strong);
   }
 
   .bskycard__foot {
@@ -109,7 +107,7 @@
     display: flex;
     flex-direction: column;
     min-width: 0;
-    line-height: 1.3;
+    line-height: var(--lh-snug);
   }
 
   .bskycard__pubname {
@@ -154,9 +152,10 @@
     font-size: var(--fs-sm);
     font-weight: var(--fw-semibold);
     text-decoration: none;
+    transition: var(--transition-control);
   }
 
   a.bskycard__cta:hover {
-    opacity: 0.85;
+    background: var(--muted);
   }
 }

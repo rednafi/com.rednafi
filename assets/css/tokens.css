@@ -9,32 +9,18 @@
   --text: #1a2230;
   --muted: #475163;
   --faint: #5f6a7b;
-  --code-bg: #ecf0f5;
+  --surface: #ecf0f5;
+  --surface-2: #e3e7ee;
   --border: #dfe4eb;
   --border-strong: #c4ccd8;
   --grid-cross: #a3adbb;
   --link: #0065c0;
-  --visited: #0065c0; /* = --link; pinned by tests */
 
-  --surface: var(--code-bg);
-  --surface-2: #e3e7ee;
-  --accent: var(--link);
-
-  /* Geist semantic alert scale: 200 fill / 400 border / 900 text */
-  --blue-200: #edf4ff;
-  --blue-400: #cce6ff;
+  /* Alert hues, from the 900 step of the Geist scale */
   --blue-900: #0068d6;
-  --green-200: #ebfaeb;
-  --green-400: #c6f1c7;
   --green-900: #297a3a;
-  --purple-200: #f9f1fe;
-  --purple-400: #eddcf9;
   --purple-900: #7820bc;
-  --amber-200: #fff4d6;
-  --amber-400: #ffdd8f;
   --amber-900: #985700;
-  --red-200: #ffebeb;
-  --red-400: #fdd8d8;
   --red-900: #cb2a2f;
 
   /* Type scale factor for UI and headings: 1 on desktop/tablet, 16.5/18 at <=640px. */
@@ -58,10 +44,8 @@
   --fs-xs: 13px;
   --fs-sm: max(13px, calc(14px * var(--k)));
   --lh-compact: calc(20px * var(--k));
-  --fs-code: max(13px, calc(14px * var(--k)));
   --lh-code: calc(22px * var(--k));
   --fs-md: calc(16px * var(--k));
-  --fs-base: calc(16px * var(--k));
   --fs-lg: calc(20px * var(--k));
   --fs-list-title: calc(24px * var(--k));
   /* Headings pinned outside --k on a ~1.25 step over the 17px body; phones override below. */
@@ -94,6 +78,11 @@
   --lh-normal: 1.5;
   --lh-relaxed: 1.6;
 
+  /* Page-wide layers; inside a component, 1 and 2 are enough. The palette is a
+     modal dialog, above them all. */
+  --z-header: 10;
+  --z-skip-link: 20;
+
   /* Opacity, radii, widths, motion, elevation */
   --op-faint: 0.4;
   --op-dim: 0.72;
@@ -105,11 +94,9 @@
   --page-width: 1150px;
   --motion: 0.2s ease;
   --motion-fast: 0.15s ease;
-  --ease-out: cubic-bezier(0.4, 0, 0.2, 1);
   --transition-control:
     color var(--motion-fast), border-color var(--motion-fast),
     background-color var(--motion-fast);
-  --ring: 0 0 0 2px var(--bg), 0 0 0 4px var(--accent);
   --shadow-sm: 0 1px 2px rgba(26, 34, 48, 0.05), 0 1px 3px rgba(26, 34, 48, 0.07);
   --shadow-dialog: 0 24px 80px rgba(26, 34, 48, 0.18), 0 8px 24px rgba(26, 34, 48, 0.12);
   --shadow-key: 0 1px 0 var(--border-strong);
@@ -122,56 +109,46 @@
   --glass-edge: inset 0 0 0 transparent; /* no-op; dark sets a top highlight */
 
   /* Without blur, glass would show the page through it: fall back to solid. */
-  @supports not ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) {
+  @supports not (backdrop-filter: blur(1px)) {
     --glass: var(--bg-2);
   }
 
-  --chevron-right: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%231a2230' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M9 6l6 6-6 6'/%3E%3C/svg%3E");
+  --chevron-right: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M9 6l6 6-6 6'/%3E%3C/svg%3E");
 
-  &[data-theme="dark"] {
-    color-scheme: dark;
-    /* Slate blue, not black, cuts glare; text stays strong: 13:1, APCA Lc 90 for body. */
-    --bg: #1a2230;
-    --bg-2: #212b3a;
-    --text: #e4e8ef;
-    --muted: #b2bccb;
-    --faint: #9aa6b6;
-    --code-bg: #212b3a;
-    --border: #2c3747;
-    --border-strong: #3e4b5e;
-    --grid-cross: #6b7a90;
-    --link: #6cb6ff;
-    --visited: #6cb6ff;
+  /* Print always uses the light palette. */
+  @media screen {
+    &[data-theme="dark"] {
+      color-scheme: dark;
+      /* Slate blue, not black, cuts glare; text stays strong: 13:1, APCA Lc 90 for body. */
+      --bg: #1a2230;
+      --bg-2: #212b3a;
+      --text: #e4e8ef;
+      --muted: #b2bccb;
+      --faint: #9aa6b6;
+      --surface: #212b3a;
+      --surface-2: #273344;
+      --border: #2c3747;
+      --border-strong: #3e4b5e;
+      --grid-cross: #6b7a90;
+      --link: #6cb6ff;
 
-    --surface: var(--code-bg);
-    --surface-2: #273344;
-    --accent: var(--link);
-
-    --blue-200: #10233d;
-    --blue-400: #0d3868;
-    --blue-900: #52a8ff;
-    --green-200: #0f2e18;
-    --green-400: #0c451b;
-    --green-900: #62c073;
-    --purple-200: #2e1938;
-    --purple-400: #4f2768;
-    --purple-900: #bf7af0;
-    --amber-200: #331b00;
-    --amber-400: #573300;
-    --amber-900: #f2a20d;
-    --red-200: #3c1618;
-    --red-400: #671e21;
-    --red-900: #ff6166;
-    --shadow-sm: 0 1px 2px rgba(8, 12, 20, 0.3), 0 1px 3px rgba(8, 12, 20, 0.4);
-    --shadow-dialog: 0 24px 80px rgba(8, 12, 20, 0.5), 0 8px 24px rgba(8, 12, 20, 0.38);
-    --backdrop: rgba(8, 12, 20, 0.68);
-    --shadow-popover:
-      0 14px 32px -12px rgba(8, 12, 20, 0.7), 0 2px 6px rgba(8, 12, 20, 0.3);
-    --glass-edge: inset 0 1px 0 rgb(255 255 255 / 0.04);
+      --blue-900: #52a8ff;
+      --green-900: #62c073;
+      --purple-900: #bf7af0;
+      --amber-900: #f2a20d;
+      --red-900: #ff6166;
+      --shadow-sm: 0 1px 2px rgba(8, 12, 20, 0.3), 0 1px 3px rgba(8, 12, 20, 0.4);
+      --shadow-dialog: 0 24px 80px rgba(8, 12, 20, 0.5), 0 8px 24px rgba(8, 12, 20, 0.38);
+      --backdrop: rgba(8, 12, 20, 0.68);
+      --shadow-popover:
+        0 14px 32px -12px rgba(8, 12, 20, 0.7), 0 2px 6px rgba(8, 12, 20, 0.3);
+      --glass-edge: inset 0 1px 0 rgb(255 255 255 / 0.04);
+    }
   }
 
   @media (width <= 640px) {
     --k: calc(16.5 / 18);
+    --pre-pad: 16px; /* a few more columns of code on phones */
     --fs-article: 16.75px;
     --fs-h1: 32px;
     --fs-h2: 23px;

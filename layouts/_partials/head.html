@@ -6,19 +6,25 @@
 {{- $homeURL := "/" | absURL }}
 {{- $aboutURL := "about/" | absURL }}
 {{- $isArticlePage := and .IsPage (or (in site.MainSections .Section) (eq site.Params.notesSection .Section)) }}
-{{- $pageImages := site.Params.images }}
-{{- /* Same paginators list.html renders; taxonomy pages never paginate. */}}
-{{- $pageNumber := 1 }}
+{{- $pageImages := .Params.images | default site.Params.images }}
+{{- /* Same paginators list.html renders; taxonomy pages never paginate. Page 2+
+       is its own page, so it carries its own URL as canonical, not page 1's. */}}
+{{- $pager := false }}
 {{- if .IsHome }}
-{{- $pageNumber = (.Paginate (partial "home-pages.html" .)).PageNumber }}
+{{- $pager = .Paginate (partial "home-pages.html" .) }}
 {{- else if in (slice "section" "term") .Kind }}
-{{- $pageNumber = .Paginator.PageNumber }}
+{{- $pager = .Paginator }}
 {{- end }}
+{{- $pageNumber := 1 }}
+{{- $permalink := .Permalink }}
+{{- with $pager }}{{ $pageNumber = .PageNumber }}{{ $permalink = .URL | absURL }}{{ end }}
 {{- $isPaginated := gt $pageNumber 1 }}
-{{- $isIndexablePage := partial "indexable.html" (dict "page" . "paged" $isPaginated) }}
 {{- $titleBase := cond .IsHome site.Title .Title }}
+{{- /* a tag can share its name with a section ("Go"); its title must not */}}
+{{- if eq .Kind "term" }}{{ $titleBase = printf "Posts tagged %s" .Title }}{{ end }}
 {{- if $isPaginated }}{{ $titleBase = printf "%s — Page %d" $titleBase $pageNumber }}{{ end }}
-{{- $pageTitle := cond .IsHome $titleBase (printf "%s | %s" $titleBase site.Title) }}
+{{- /* home: the brand first, then the author's full name, which people search for */}}
+{{- $pageTitle := printf "%s | %s" $titleBase (cond .IsHome site.Params.author site.Title) }}
 {{- /* drop the site suffix when it would push the title past ~60 chars, where search results truncate */}}
 {{- if gt (strings.RuneCount $pageTitle) 60 }}{{ $pageTitle = $titleBase }}{{ end }}
 
@@ -26,27 +32,29 @@
 <title>{{ $pageTitle }}</title>
 
 {{- /* Meta */ -}}
-{{- $desc := .Description | default .Summary }}
+{{- /* list descriptions are Markdown (list.html renders them so); strip it to text */}}
+{{- $desc := cond .IsPage .Description (.Description | markdownify) }}
+{{- $desc = $desc | default .Summary }}
 {{- if not $desc }}
 {{- if eq .Kind "term" }}
 {{- $desc = printf "Articles about %s by %s." .Title site.Params.author }}
 {{- else if eq .Kind "taxonomy" }}
 {{- $desc = printf "Browse all topics on %s by %s." site.Title site.Params.author }}
+{{- else if eq .Kind "section" }}
+{{- $desc = printf "%s: every post in this section of %s by %s, newest first." .Title site.Title site.Params.author }}
 {{- else }}
 {{- $desc = site.Params.description }}
 {{- end }}
 {{- end }}
-{{- $desc = $desc | plainify }}
+{{- $desc = $desc | plainify | htmlUnescape | strings.TrimSpace }}
+{{- /* paginator pages keep page 1's description apart from it */}}
+{{- if $isPaginated }}{{ $desc = printf "%s (Page %d)" $desc $pageNumber }}{{ end }}
 <meta name="description" content="{{ $desc }}">
 <meta name="author" content="{{ site.Params.author }}">
-<link rel="canonical" href="{{ .Permalink }}">
-{{- if not (hugo.IsProduction) }}
-<meta name="robots" content="noindex, nofollow">
-{{- else if $isIndexablePage }}
-<meta name="robots" content="index, follow">
-{{- else }}
-<meta name="robots" content="noindex, follow">
-{{- end }}
+<link rel="canonical" href="{{ $permalink }}">
+{{- /* One constant for every page, with no condition, so no page can turn noindex by
+       accident. Which pages matter is the sitemap's job; see AGENTS.md. */}}
+<meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1">
 
 {{- /* Author & identity */ -}}
 <link rel="author" href="{{ $aboutURL }}">
@@ -82,9 +90,8 @@
 <link rel="icon" type="image/png" href="{{ $pngURL | safeURL }}">
 <link rel="apple-touch-icon" href="{{ $pngURL | safeURL }}">
 <meta name="color-scheme" content="light dark">
-<meta name="theme-color" content="#f8f9fb" data-theme-color>
-<meta name="theme-color" content="#f8f9fb" media="(prefers-color-scheme: light)">
-<meta name="theme-color" content="#1a2230" media="(prefers-color-scheme: dark)">
+{{- /* the light --bg; site.js follows the theme */}}
+<meta name="theme-color" content="#f8f9fb">
 
 {{- /* RSS */ -}}
 {{- $siteRSS := "index.xml" | absURL }}
@@ -115,21 +122,18 @@
 <meta property="og:title" content="{{ $titleBase }}">
 <meta property="og:description" content="{{ $desc }}">
 <meta property="og:type" content="{{ if $isArticlePage }}article{{ else if .Params.profilePage }}profile{{ else }}website{{ end }}">
-<meta property="og:url" content="{{ .Permalink }}">
+<meta property="og:url" content="{{ $permalink }}">
 <meta property="og:site_name" content="{{ site.Title }}">
 <meta property="og:locale" content="en_US">
 {{- with $pageImages }}
 {{- $ogImage := index . 0 }}
-{{- $ogImageWidth := 1200 }}
-{{- $ogImageHeight := 630 }}
-{{- if findRE `https://blob\.rednafi\.com/.+/cover-[0-9a-f]{12}\.png$` $ogImage }}
-{{- $ogImageWidth = 4080 }}
-{{- $ogImageHeight = 2142 }}
-{{- end }}
 <meta property="og:image" content="{{ $ogImage }}">
 <meta property="og:image:type" content="{{ if hasSuffix $ogImage ".png" }}image/png{{ else }}image/jpeg{{ end }}">
-<meta property="og:image:width" content="{{ $ogImageWidth }}">
-<meta property="og:image:height" content="{{ $ogImageHeight }}">
+{{- /* only the generated covers have a known size; other images claim none */}}
+{{- if findRE `https://blob\.rednafi\.com/.+/cover-[0-9a-f]{12}\.png$` $ogImage }}
+<meta property="og:image:width" content="4080">
+<meta property="og:image:height" content="2142">
+{{- end }}
 <meta property="og:image:alt" content="{{ if $isArticlePage }}{{ $.Title }}{{ else }}{{ site.Title }}{{ end }}">
 {{- end }}
 {{- if $isArticlePage }}
@@ -148,8 +152,11 @@
 <meta property="profile:username" content="{{ site.Params.social.twitter }}">
 {{- end }}
 
-{{- /* Twitter Cards — title/desc/image fall back to OG tags */ -}}
+{{- /* Twitter Cards — title and description fall back to the OG tags */ -}}
 <meta name="twitter:card" content="summary_large_image">
+{{- with $pageImages }}
+<meta name="twitter:image" content="{{ index . 0 }}">
+{{- end }}
 <meta name="twitter:image:alt" content="{{ if $isArticlePage }}{{ .Title }}{{ else }}{{ site.Title }}{{ end }}">
 {{- with site.Params.social.twitter }}
 <meta name="twitter:creator" content="@{{ . }}">
@@ -190,12 +197,17 @@
 {{- with .Lastmod }}{{ $profile = merge $profile (dict "dateModified" (.Format $iso8601)) }}{{ end }}
 {{- $schema := dict "@context" "https://schema.org" "@graph" (slice $profile $person) }}
 <script type="application/ld+json">{{ $schema | jsonify | safeJS }}</script>
+{{- else if or (in (slice "section" "taxonomy" "term") .Kind) (eq .Layout "archives") }}
+{{- $collection := dict "@type" "CollectionPage" "@id" (printf "%s#collection" $permalink) "url" $permalink "name" $titleBase "description" $desc "inLanguage" site.Language.Locale "isPartOf" (dict "@id" $websiteId) }}
+{{- $schema := merge (dict "@context" "https://schema.org") $collection }}
+<script type="application/ld+json">{{ $schema | jsonify | safeJS }}</script>
 {{- end }}
 {{- /* BreadcrumbList JSON-LD */ -}}
-{{- if and $isArticlePage .Section }}
+{{- if or $isArticlePage (eq .Kind "section") }}
 {{- /* humanized section label ("Go", "JavaScript") — this is the crumb Google shows */}}
 {{- $sectionLabel := partial "section-label.html" .Section }}
-{{- $items := slice (dict "@type" "ListItem" "position" 1 "name" "Home" "item" site.BaseURL) (dict "@type" "ListItem" "position" 2 "name" $sectionLabel "item" (printf "%s/" .Section | absURL)) (dict "@type" "ListItem" "position" 3 "name" .Title) }}
+{{- $items := slice (dict "@type" "ListItem" "position" 1 "name" "Home" "item" site.BaseURL) (dict "@type" "ListItem" "position" 2 "name" $sectionLabel "item" (printf "%s/" .Section | absURL)) }}
+{{- if $isArticlePage }}{{ $items = $items | append (slice (dict "@type" "ListItem" "position" 3 "name" .Title)) }}{{ end }}
 {{- $bc := dict "@context" "https://schema.org" "@type" "BreadcrumbList" "itemListElement" $items }}
 <script type="application/ld+json">{{ $bc | jsonify | safeJS }}</script>
 {{- end }}

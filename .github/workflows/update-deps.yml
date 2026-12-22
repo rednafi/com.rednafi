@@ -45,6 +45,9 @@ jobs:
       - name: Update dependency pins
         id: update
         run: |
+          # A failed lookup must stop the job, not write an empty version.
+          set -o pipefail
+
           update_ci_env() {
             perl -0pi -e "s/(^  $1: ).*\$/\${1}$2/m" .github/workflows/ci.yml
           }
@@ -62,6 +65,21 @@ jobs:
             npm view "$1" version
           }
 
+          # Readers' browsers run Mermaid, and a new major can redraw every diagram.
+          # So stay on the major in use, take only releases that are 14 days old,
+          # and never go back. A human moves to a new major.
+          latest_mermaid() {
+            npm view mermaid time --json |
+              jq -r --arg current "$1" '
+                ($current | split(".")[0]) as $major
+                | [$current] + [to_entries[]
+                    | select(.key | test("^" + $major + "\\.[0-9]+\\.[0-9]+$"))
+                    | select((.value | sub("\\.[0-9]+Z$"; "Z") | fromdate)
+                        < now - 14 * 86400)
+                    | .key]
+                | max_by(split(".") | map(tonumber))'
+          }
+
           latest_node_major() {
             curl -fsSL https://nodejs.org/dist/index.json |
               jq -r '[.[] | select(.version | contains("-") | not)][0].version | sub("^v"; "") | split(".")[0]'
@@ -72,6 +90,10 @@ jobs:
           pagefind_version=$(latest_npm pagefind)
           prettier_version=$(latest_npm prettier)
           sequoia_version=$(latest_npm sequoia-cli)
+          wrangler_version=$(latest_npm wrangler)
+          mermaid_script=layouts/_partials/site-scripts.html
+          mermaid_version=$(latest_mermaid \
+            "$(sed -nE 's|.*npm/mermaid@([^/]+)/.*|\1|p' "${mermaid_script}")")
 
           update_ci_env HUGO_VERSION "${hugo_version}"
           # Local builds must match CI: make check-hugo enforces this minimum.
@@ -83,11 +105,33 @@ jobs:
 
           update_make_var PAGEFIND_VERSION "${pagefind_version}"
           update_make_var PRETTIER_VERSION "${prettier_version}"
+          update_make_var WRANGLER_VERSION "${wrangler_version}"
 
           perl -0pi -e "s/(defaultCommand\\s*=\\s*\"npx -y sequoia-cli@)[^\"]+( publish\")/\${1}${sequoia_version}\${2}/" scripts/sequoia/main.go
 
-          go get -u ./...
+          perl -0pi -e "s/(npx -y wrangler@)[^\"]+/\${1}${wrangler_version}/" scripts/media/main.go
+
+          # The browser refuses a Mermaid file that does not match its hash.
+          mermaid_file=$(mktemp)
+          curl -fsSL --retry 3 -o "${mermaid_file}" \
+            "https://cdn.jsdelivr.net/npm/mermaid@${mermaid_version}/dist/mermaid.min.js"
+          mermaid_hash=$(openssl dgst -sha384 -binary "${mermaid_file}" | openssl base64 -A)
+          perl -0pi -e "s|(npm/mermaid@)[^/]+|\${1}${mermaid_version}|;
+            s|(data-mermaid-integrity=\")[^\"]+|\${1}sha384-${mermaid_hash}|" \
+            "${mermaid_script}"
+
+          # auto: a newer Go in go.mod is downloaded rather than refused.
+          export GOTOOLCHAIN=auto
+          go get go@latest
+          go get -u ./... tool
           go mod tidy
+
+          # The container must run the Playwright that playwright-go drives.
+          playwright_dir=$(go list -m -f '{{.Dir}}' github.com/mxschmitt/playwright-go)
+          playwright_version=$(sed -nE 's/.*playwrightCliVersion *= *"([^"]+)".*/\1/p' \
+            "${playwright_dir}/run.go")
+          test -n "${playwright_version}"
+          perl -0pi -e "s|(playwright:v)[0-9.]+(-noble)|\${1}${playwright_version}\${2}|" Makefile
           gofmt -w scripts/media/main.go scripts/sequoia/main.go
 
           if git diff --quiet; then
@@ -95,7 +139,7 @@ jobs:
             echo "Dependencies are already up to date."
           else
             echo "changed=true" >> "${GITHUB_OUTPUT}"
-            git diff -- .github/workflows/ci.yml Makefile scripts/media/main.go scripts/sequoia/main.go go.mod go.sum
+            git diff
           fi
 
       - name: Commit dependency updates
@@ -103,6 +147,6 @@ jobs:
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add .github/workflows/ci.yml hugo.yaml Makefile scripts/media/main.go scripts/sequoia/main.go go.mod go.sum
+          git add --update
           git commit -m "chore: update dependencies"
           git push

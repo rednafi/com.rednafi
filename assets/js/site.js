@@ -20,8 +20,7 @@ function writePreference(preference) {
 }
 
 function initThemeSwitcher() {
-  const themeMeta = document.querySelector('meta[name="theme-color"][data-theme-color]')
-  const schemeMeta = document.querySelector('meta[name="color-scheme"]')
+  const themeMeta = document.querySelector('meta[name="theme-color"]')
   const buttons = [...document.querySelectorAll("[data-theme-set]")]
   const flip = document.querySelector("[data-theme-flip]")
 
@@ -36,9 +35,8 @@ function initThemeSwitcher() {
       root.dataset.themePreference = preference
     if (persist) writePreference(preference)
 
-    const scheme = preference === "system" ? "light dark" : preference
-    if (schemeMeta && schemeMeta.content !== scheme) schemeMeta.content = scheme
-    const color = theme === "dark" ? "#1a2230" : "#f8f9fb"
+    // The browser's own chrome takes the page background.
+    const color = getComputedStyle(root).getPropertyValue("--bg")
     if (themeMeta && themeMeta.content !== color) themeMeta.content = color
 
     for (const button of buttons) {

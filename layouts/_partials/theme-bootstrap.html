@@ -11,7 +11,5 @@
       (preference === "system" && matchMedia("(prefers-color-scheme: dark)").matches)
     document.documentElement.dataset.theme = dark ? "dark" : "light"
     document.documentElement.dataset.themePreference = preference
-    const scheme = document.querySelector('meta[name="color-scheme"]')
-    if (scheme) scheme.content = preference === "system" ? "light dark" : preference
   }
 </script>

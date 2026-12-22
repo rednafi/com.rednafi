@@ -1,356 +1,211 @@
 package site_test
 
 import (
-	"fmt"
-	"path"
 	"regexp"
 	"slices"
 	"strconv"
 	"strings"
 	"testing"
-	"time"
-	"unicode/utf8"
 
 	"golang.org/x/net/html"
 )
 
-// pageCheck is one static check over built pages; a nil error passes.
-type pageCheck struct {
-	name  string
-	check func(*builtPage) error
-}
-
-func runChecks(t *testing.T, pages []*builtPage, checks []pageCheck) {
-	t.Helper()
-	for _, c := range checks {
-		t.Run(c.name, func(t *testing.T) { forEach(t, pages, c.check) })
-	}
-}
-
-// elementCheck is a per-element check: bad returns the offending value or "".
-type elementCheck struct {
-	name string
-	bad  func(p *builtPage, n *html.Node) string
-}
-
-// runElementChecks runs each check on every element of every page and lists
-// the offending values per page.
-func runElementChecks(t *testing.T, pages []*builtPage, checks []elementCheck) {
-	t.Helper()
-	var rows []pageCheck
-	for _, c := range checks {
-		rows = append(rows, pageCheck{c.name, func(p *builtPage) error {
-			var bad []string
-			for _, n := range findAll(p.doc, is("")) {
-				if v := c.bad(p, n); v != "" {
-					bad = append(bad, v)
-				}
-			}
-			return errorIf(len(bad) > 0, "%q", bad)
-		}})
-	}
-	runChecks(t, pages, rows)
-}
-
-// refs returns the URLs an element references: href, src and srcset.
-func refs(n *html.Node) []string {
-	out := slices.DeleteFunc([]string{attr(n, "href"), attr(n, "src")}, func(s string) bool { return s == "" })
-	for c := range strings.SplitSeq(attr(n, "srcset"), ",") {
-		if f := strings.Fields(c); len(f) > 0 {
-			out = append(out, f[0])
-		}
-	}
-	return out
-}
-
-func TestLinks(t *testing.T) {
-	ids := map[string]bool{} // "path#id" for every id on every page
-	for _, p := range allPages(t) {
-		for _, n := range findAll(p.doc, func(n *html.Node) bool { return attr(n, "id") != "" }) {
-			ids[p.path+"#"+attr(n, "id")] = true
-		}
-	}
-	runElementChecks(t, builtPages(t), []elementCheck{
-		{"internal references resolve", func(p *builtPage, n *html.Node) string {
-			for _, ref := range refs(n) {
-				if _, _, ok := resolve(p.path, ref); ok && !builtTarget(p.path, ref) {
-					return ref
-				}
-			}
-			return ""
-		}},
-		{"fragments match an id on the target", func(p *builtPage, n *html.Node) string {
-			file, frag, ok := resolve(p.path, attr(n, "href"))
-			if n.Data == "a" && ok && frag != "" && path.Ext(file) == ".html" && publicExists(file) && !ids[urlPath(file)+"#"+frag] {
-				return attr(n, "href")
-			}
-			return ""
-		}},
-		{"links are relative to the serving origin", func(p *builtPage, n *html.Node) string {
-			return offending(n.Data == "a" && strings.HasPrefix(attr(n, "href"), siteURL), attr(n, "href"))
-		}},
-		{"only external links open a new tab, without the opener", func(p *builtPage, n *html.Node) string {
-			href, rel := attr(n, "href"), strings.Fields(attr(n, "rel"))
-			_, _, internal := resolve(p.path, href)
-			external := strings.HasPrefix(href, "http") && !internal
-			safe := attr(n, "target") == "_blank" && slices.Contains(rel, "noopener") && slices.Contains(rel, "noreferrer")
-			return offending(n.Data == "a" && (external && !safe || internal && attr(n, "target") == "_blank"), href)
-		}},
-		{"no http subresources", func(p *builtPage, n *html.Node) string {
-			ref := attr(n, "src") + attr(n, "href")
-			return offending(n.Data != "a" && strings.HasPrefix(ref, "http:"), ref)
-		}},
-	})
-}
-
-func TestHead(t *testing.T) {
-	publication := strings.TrimSpace(string(readPublic(t, ".well-known/site.standard.publication")))
-	runChecks(t, builtPages(t), []pageCheck{
-		{"language, charset and viewport", func(p *builtPage) error {
-			lang, viewport := attr(first(p.doc, is("html")), "lang"), meta(p.doc, "viewport")
-			var charsets []string
-			for _, n := range findAll(p.doc, func(n *html.Node) bool { return attr(n, "charset") != "" }) {
-				charsets = append(charsets, attr(n, "charset"))
-			}
-			return errorIf(lang != "en" || len(charsets) != 1 || !strings.EqualFold(charsets[0], "utf-8") ||
-				!strings.Contains(viewport, "width=device-width"),
-				"lang %q, charsets %q, viewport %q; want en, one utf-8 and width=device-width", lang, charsets, viewport)
-		}},
-		{"title, description and canonical", func(p *builtPage) error {
-			c := canonical(p.doc)
-			switch {
-			case title(p.doc) == "" || meta(p.doc, "description") == "":
-				return fmt.Errorf("title %q, description %q; want both set", title(p.doc), meta(p.doc, "description"))
-			case !strings.HasPrefix(c, siteURL+"/") || !builtTarget(p.path, c):
-				return fmt.Errorf("canonical %q is not a built page on %s", c, siteURL)
-			}
-			return errorIf(meta(p.doc, "og:url") != c, "og:url %q, want the canonical", meta(p.doc, "og:url"))
-		}},
-		{"social card", func(p *builtPage) error {
-			for _, key := range []string{"og:title", "og:description", "og:image:width", "og:image:height", "twitter:card"} {
-				if meta(p.doc, key) == "" {
-					return fmt.Errorf("no %s", key)
-				}
-			}
-			return errorIf(!strings.HasPrefix(meta(p.doc, "og:image"), "https://"), "og:image %q is not absolute https", meta(p.doc, "og:image"))
-		}},
-		{"feed and publication discovery", func(p *builtPage) error {
-			want := []string{publication}
-			if p.path == "/404.html" {
-				want = nil // head.html leaves the publication off the 404 page by design
-			}
-			if got := links(p.doc, "site.standard.publication"); !slices.Equal(got, want) {
-				return fmt.Errorf("publication links %q, want %q", got, want)
-			}
-			return errorIf(!slices.ContainsFunc(findAll(p.doc, is("link")), func(n *html.Node) bool {
-				return attr(n, "rel") == "alternate" && attr(n, "type") == "application/rss+xml"
-			}), "no RSS autodiscovery link")
-		}},
-		{"head does not block rendering", func(p *builtPage) error {
-			head := first(p.doc, is("head"))
-			if head == nil {
-				return fmt.Errorf("no head")
-			}
-			for _, n := range findAll(head, is("")) {
-				if n.Data == "script" && attr(n, "src") != "" && !hasAttr(n, "defer") && !hasAttr(n, "async") && attr(n, "type") != "module" ||
-					n.Data == "link" && attr(n, "as") == "font" && !hasAttr(n, "crossorigin") {
-					return fmt.Errorf("blocking script or font preload without crossorigin: %s", attr(n, "src")+attr(n, "href"))
-				}
-			}
-			return nil
-		}},
-		{"articles carry a publish time", func(p *builtPage) error {
-			if meta(p.doc, "og:type") != "article" {
-				return nil
-			}
-			_, err := time.Parse(time.RFC3339, meta(p.doc, "article:published_time"))
-			return err
-		}},
-	})
-
-	home := pageAt(t, "/")
-	for _, key := range []string{"google-site-verification", "yandex-verification", "naver-site-verification"} {
-		if meta(home.doc, key) == "" {
-			t.Errorf("home has no %s", key)
-		}
-	}
-	var scripts strings.Builder
-	for _, s := range findAll(home.doc, is("script")) {
-		scripts.WriteString(text(s))
-	}
-	for _, want := range []string{"googletagmanager.com/gtag/js", "doNotTrack"} {
-		if !strings.Contains(scripts.String(), want) {
-			t.Errorf("home scripts lack %q; analytics or its Do Not Track check is gone", want)
-		}
-	}
-}
-
-func indexable(p *builtPage) bool { return meta(p.doc, "robots") == "index, follow" }
-
-func TestTitles(t *testing.T) {
-	// Paginated pages need their own titles too; a tag term may share its
-	// section's title, and tag pages are noindex.
-	byTitle := map[string][]string{}
-	for _, p := range builtPages(t) {
-		if !strings.HasPrefix(p.path, "/tags/") {
-			byTitle[title(p.doc)] = append(byTitle[title(p.doc)], p.path)
-		}
-	}
-	for s, paths := range byTitle {
-		if len(paths) > 1 {
-			t.Errorf("title %q is shared by %v", s, paths)
-		}
-	}
-	forEach(t, slices.DeleteFunc(builtPages(t), func(p *builtPage) bool { return !indexable(p) }), func(p *builtPage) error {
-		n := utf8.RuneCountInString(title(p.doc))
-		return errorIf(n > 60 && utf8.RuneCountInString(meta(p.doc, "og:title")) <= 60,
-			"<title> %q is %d characters; drop the site suffix", title(p.doc), n)
-	})
-}
-
-var unrenderedMarkup = regexp.MustCompile(`\[!(NOTE|TIP|IMPORTANT|WARNING|CAUTION)\]|\{\{[<%]`)
+// unrenderedMarkup matches an alert marker or a shortcode that leaked into
+// the page as text.
+var unrenderedMarkup = regexp.MustCompile(
+	`\[!(NOTE|TIP|IMPORTANT|WARNING|CAUTION)\]|\{\{[<%]`)
 
 func TestPageStructure(t *testing.T) {
-	runChecks(t, builtPages(t), []pageCheck{
-		{"one h1", func(p *builtPage) error {
-			n := len(findAll(p.doc, is("h1")))
-			return errorIf(n != 1, "%d h1 elements, want 1", n)
-		}},
-		{"unique ids", func(p *builtPage) error {
-			seen := map[string]bool{}
-			for _, n := range findAll(p.doc, func(n *html.Node) bool { return attr(n, "id") != "" }) {
-				if seen[attr(n, "id")] {
-					return fmt.Errorf("duplicate id %q", attr(n, "id"))
-				}
-				seen[attr(n, "id")] = true
-			}
-			return nil
-		}},
-		{"heading levels never skip", func(p *builtPage) error {
-			main := first(p.doc, is("main"))
-			if main == nil {
-				return fmt.Errorf("no main")
-			}
-			prev := 1
-			for _, h := range findAll(main, isHeading) {
-				level := int(h.Data[1] - '0')
-				if level > prev+1 {
-					return fmt.Errorf("h%d %q follows h%d", level, text(h), prev)
-				}
-				prev = level
-			}
-			return nil
-		}},
-		{"no unrendered markup", func(p *builtPage) error {
-			for _, n := range findAll(p.doc, func(n *html.Node) bool { return n.Type == html.TextNode }) {
-				if m := unrenderedMarkup.FindString(n.Data); m != "" && !insideAny(n, "pre", "code", "script", "style", "template", "title") {
-					return fmt.Errorf("unrendered %q in %q", m, strings.TrimSpace(n.Data))
-				}
-			}
-			return nil
-		}},
-	})
-	runElementChecks(t, builtPages(t), []elementCheck{
-		{"links and buttons have names", func(p *builtPage, n *html.Node) string {
-			// Template content is inert until a script clones and labels it.
-			named := strings.TrimSpace(attr(n, "aria-label")+attr(n, "aria-labelledby")+attr(n, "title")+text(n)) != "" ||
-				slices.ContainsFunc(findAll(n, is("img")), func(img *html.Node) bool { return attr(img, "alt") != "" })
-			return offending((n.Data == "a" && hasAttr(n, "href") || n.Data == "button") && !named && !insideAny(n, "template"),
-				n.Data+" "+attr(n, "href")+attr(n, "class"))
-		}},
-	})
-}
+	pages := builtPages(t)
 
-func isHeading(n *html.Node) bool {
-	return n.Type == html.ElementNode && len(n.Data) == 2 && n.Data[0] == 'h' && n.Data[1] >= '1' && n.Data[1] <= '6'
+	t.Run("every page has one h1", func(t *testing.T) {
+		for _, page := range pages {
+			if count := len(findAll(page.doc, is("h1"))); count != 1 {
+				t.Errorf("%s: %d h1 elements, want 1", page.path, count)
+			}
+		}
+	})
+
+	t.Run("ids are unique on each page", func(t *testing.T) {
+		for _, page := range pages {
+			seen := map[string]bool{}
+			for _, element := range findAll(page.doc, hasID) {
+				id := attr(element, "id")
+				if seen[id] {
+					t.Errorf("%s: duplicate id %q", page.path, id)
+				}
+				seen[id] = true
+			}
+		}
+	})
+
+	t.Run("heading levels never skip", func(t *testing.T) {
+		for _, page := range pages {
+			main := first(page.doc, is("main"))
+			if main == nil {
+				t.Errorf("%s: no <main>", page.path)
+				continue
+			}
+			previous := 1
+			for _, heading := range findAll(main, isHeading) {
+				level := int(heading.Data[1] - '0')
+				if level > previous+1 {
+					t.Errorf("%s: h%d %q follows h%d",
+						page.path, level, text(heading), previous)
+				}
+				previous = level
+			}
+		}
+	})
+
+	t.Run("no unrendered markup", func(t *testing.T) {
+		for _, page := range pages {
+			for _, node := range findAll(page.doc, isText) {
+				found := unrenderedMarkup.FindString(node.Data)
+				if found == "" ||
+					insideAny(node, "pre", "code", "script", "style", "template", "title") {
+					continue
+				}
+				t.Errorf("%s: unrendered %q in %q",
+					page.path, found, strings.TrimSpace(node.Data))
+			}
+		}
+	})
+
+	t.Run("links and buttons have names", func(t *testing.T) {
+		for _, page := range pages {
+			for _, control := range findAll(page.doc, isControl) {
+				// Template content is inert until a script clones and labels it.
+				if !hasAccessibleName(control) && !insideAny(control, "template") {
+					t.Errorf("%s: <%s> %s%s has no accessible name", page.path,
+						control.Data, attr(control, "href"), attr(control, "class"))
+				}
+			}
+		}
+	})
 }
 
 func TestImages(t *testing.T) {
-	runElementChecks(t, builtPages(t), []elementCheck{
-		{"main images have alt text and a size", func(p *builtPage, n *html.Node) string {
-			return offending(n.Data == "img" && insideAny(n, "main") &&
-				(!hasAttr(n, "alt") || attr(n, "width") == "" || attr(n, "height") == ""), attr(n, "src"))
-		}},
-		{"external images send no referrer", func(p *builtPage, n *html.Node) string {
-			_, _, internal := resolve(p.path, attr(n, "src"))
-			return offending(n.Data == "img" && !internal && !strings.HasPrefix(attr(n, "src"), "data:") &&
-				attr(n, "referrerpolicy") != "no-referrer", attr(n, "src"))
-		}},
+	pages := builtPages(t)
+
+	t.Run("main images have alt text and a size", func(t *testing.T) {
+		for _, page := range pages {
+			for _, image := range findAll(page.doc, is("img")) {
+				if !insideAny(image, "main") {
+					continue
+				}
+				if !hasAttr(image, "alt") || attr(image, "width") == "" ||
+					attr(image, "height") == "" {
+					t.Errorf("%s: image %s lacks alt, width or height",
+						page.path, attr(image, "src"))
+				}
+			}
+		}
+	})
+
+	t.Run("external images send no referrer", func(t *testing.T) {
+		for _, page := range pages {
+			for _, image := range findAll(page.doc, is("img")) {
+				src := attr(image, "src")
+				if isInternal(page.path, src) || strings.HasPrefix(src, "data:") {
+					continue
+				}
+				if attr(image, "referrerpolicy") != "no-referrer" {
+					t.Errorf("%s: external image %s sends a referrer", page.path, src)
+				}
+			}
+		}
 	})
 }
 
 func TestListOrdering(t *testing.T) {
-	newestFirst := func(what string, got []string) {
-		t.Helper()
-		if len(got) == 0 || !slices.IsSortedFunc(got, func(a, b string) int { return strings.Compare(b, a) }) {
-			t.Errorf("%s not newest first: %v", what, got)
+	t.Run("home posts are newest first", func(t *testing.T) {
+		postList := first(pageAt(t, "/").doc, is("div", "post-list"))
+		if postList == nil {
+			t.Fatal("home has no .post-list")
 		}
-	}
-	datetimes := func(n *html.Node) []string {
-		var out []string
-		for _, tm := range findAll(n, is("time")) {
-			out = append(out, attr(tm, "datetime"))
+		if dates := datetimes(postList); !isNewestFirst(dates) {
+			t.Errorf("home post dates are %s, want newest first", brief(dates))
 		}
-		return out
-	}
-	home := first(pageAt(t, "/").doc, is("div", "post-list"))
-	if home == nil {
-		t.Fatal("home has no post list")
-	}
-	newestFirst("home posts", datetimes(home))
+	})
 
-	archive := pageAt(t, "/archive/")
-	var years []string
-	for _, y := range findAll(archive.doc, is("section", "archive-year")) {
-		year := attr(first(y, is("h2")), "id")
-		years = append(years, year)
-		dates := datetimes(y)
-		newestFirst("archive "+year, dates)
-		if slices.ContainsFunc(dates, func(d string) bool { return !strings.HasPrefix(d, year) }) {
-			t.Errorf("archive %s holds posts from another year: %v", year, dates)
+	t.Run("archive years and posts are newest first", func(t *testing.T) {
+		var years []string
+		archive := pageAt(t, "/archive/")
+		for _, section := range findAll(archive.doc, is("section", "archive-year")) {
+			year := attr(first(section, is("h2")), "id")
+			years = append(years, year)
+			dates := datetimes(section)
+			if !isNewestFirst(dates) {
+				t.Errorf("archive %s dates are %s, want newest first", year, brief(dates))
+			}
+			for _, date := range dates {
+				if !strings.HasPrefix(date, year) {
+					t.Errorf("archive %s holds a post from %s", year, date)
+				}
+			}
 		}
-	}
-	newestFirst("archive years", years)
-	for _, a := range findAll(archive.doc, is("a", "archive-title")) {
-		file, _, ok := resolve("/archive/", attr(a, "href"))
-		if !ok || !publicExists(file) || meta(pageAt(t, urlPath(file)).doc, "og:type") != "article" {
-			t.Errorf("archive links %s, which is not an article", attr(a, "href"))
+		if !isNewestFirst(years) {
+			t.Errorf("archive years are %v, want newest first", years)
 		}
-	}
+	})
 
-	var counts []int
-	for _, c := range findAll(pageAt(t, "/tags/").doc, is("span", "tag-count")) {
-		count, _, _ := strings.Cut(text(c), " ") // "105 posts"
-		n, err := strconv.Atoi(count)
-		if err != nil {
-			t.Fatalf("/tags/ count %q: %v", text(c), err)
+	t.Run("tags are most used first", func(t *testing.T) {
+		var counts []int
+		for _, label := range findAll(pageAt(t, "/tags/").doc, is("span", "tag-count")) {
+			number, _, _ := strings.Cut(text(label), " ") // "105 posts"
+			count, err := strconv.Atoi(number)
+			if err != nil {
+				t.Fatalf("/tags/ count %q: %v", text(label), err)
+			}
+			counts = append(counts, count)
 		}
-		counts = append(counts, n)
-	}
-	if len(counts) == 0 || !slices.IsSortedFunc(counts, func(a, b int) int { return b - a }) {
-		t.Errorf("/tags/ counts not most-used first: %v", counts)
-	}
+		mostFirst := func(a, b int) int { return b - a }
+		if len(counts) == 0 || !slices.IsSortedFunc(counts, mostFirst) {
+			t.Errorf("/tags/ counts are %v, want most used first", counts)
+		}
+	})
 }
 
-func TestBuildOutput(t *testing.T) {
-	if n := len(sitemapURLs(t)); n < 200 {
-		t.Errorf("sitemap has %d URLs, want 200+", n)
+func isHeading(node *html.Node) bool {
+	return node.Type == html.ElementNode && len(node.Data) == 2 && node.Data[0] == 'h' &&
+		node.Data[1] >= '1' && node.Data[1] <= '6'
+}
+
+func isText(node *html.Node) bool { return node.Type == html.TextNode }
+
+// isControl matches a link with an href or a button.
+func isControl(node *html.Node) bool {
+	return is("a")(node) && hasAttr(node, "href") || is("button")(node)
+}
+
+// hasAccessibleName reports whether a screen reader has a name to read for
+// control: a label, a title, text, or an image with alt text.
+func hasAccessibleName(control *html.Node) bool {
+	label := attr(control, "aria-label") + attr(control, "aria-labelledby") +
+		attr(control, "title") + text(control)
+	if strings.TrimSpace(label) != "" {
+		return true
 	}
-	if n := len(findAll(pageAt(t, "/archive/").doc, is("li", "archive-row"))); n < 100 {
-		t.Errorf("archive has %d rows, want 100+", n)
-	}
-	files := []string{"index.html", "about/index.html", "archive/index.html", "tags/index.html",
-		"index.xml", "sitemap.xml", "robots.txt", "feed/2024/index.html", "feed/2025/index.html",
-		".well-known/atproto-did", ".well-known/site.standard.publication"}
-	for _, s := range siteSections(t) {
-		files = append(files, s+"/index.xml")
-		if len(findAll(pageAt(t, "/"+s+"/").doc, is("article", "post"))) == 0 {
-			t.Errorf("section /%s/ lists no posts", s)
+	for _, image := range findAll(control, is("img")) {
+		if attr(image, "alt") != "" {
+			return true
 		}
 	}
-	for _, f := range files {
-		if !publicExists(f) {
-			t.Errorf("public/%s was not built", f)
-		}
+	return false
+}
+
+// datetimes returns the datetime of every <time> under node.
+func datetimes(node *html.Node) []string {
+	var dates []string
+	for _, element := range findAll(node, is("time")) {
+		dates = append(dates, attr(element, "datetime"))
 	}
+	return dates
+}
+
+// isNewestFirst reports whether dates is non-empty and sorted newest first.
+func isNewestFirst(dates []string) bool {
+	newestFirst := func(a, b string) int { return strings.Compare(b, a) }
+	return len(dates) > 0 && slices.IsSortedFunc(dates, newestFirst)
 }

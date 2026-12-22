@@ -1,14 +1,40 @@
 :root {
-  /* GitHub Primer hues, one per role in both themes; light shades darkened so every
-     token stays >= 4.5:1 on code-bg, highlighted lines and <mark>. */
-  --code-keyword: #b31d28;
+  /* GitHub's light and dark Chroma styles (hugo gen chromastyles --style=github and
+     --style=github-dark), one role per set of classes the two themes color alike. Hues
+     are GitHub's own; colors only, so weights and italics are left out. Deviations,
+     each darkened (light) or lightened (dark) at the same hue and saturation to hold
+     >= 4.5:1 on --surface, .line.hl and mark.code-mark:
+     light keyword #cf222e -> #b21d28, comment #57606a -> #545c66,
+     builtin-pseudo #6a737d -> #555c64; dark keyword #ff7b72 -> #ff9088,
+     class #f0883e -> #f29b5c, comment #8b949e -> #a9b0b7, error #f85149 -> #fb928d. */
+  --code-keyword: #b21d28;
+  --code-keyword-constant: var(--code-keyword);
+  --code-namespace: #24292e;
+  --code-operator: #0550ae;
   --code-constant: #0550ae;
-  --code-type: #953800;
-  --code-builtin: #0550ae;
-  --code-func: #6c32d9;
-  --code-string: #0a3069;
+  --code-number: #0550ae;
+  --code-decorator: #0550ae;
+  --code-tag: #0550ae;
+  --code-label: #990000;
+  --code-class: var(--text);
+  --code-entity: #6639ba;
+  --code-builtin: #6639ba;
+  --code-builtin-pseudo: #555c64;
+  --code-func: #6639ba;
   --code-variable: #953800;
-  --code-comment: #535d67;
+  --code-property: var(--text);
+  --code-literal: var(--text);
+  --code-date: var(--text);
+  --code-string: #0a3069;
+  --code-string-special: #0a3069;
+  --code-symbol: #032f62;
+  --code-comment: #545c66;
+  --code-heading: var(--text);
+  --code-output: var(--text);
+  --code-generic-error: var(--text);
+  --code-traceback: var(--text);
+  --code-error: #f6f8fa;
+  --code-error-bg: #82071e;
   --code-removed: #82071e;
   --code-removed-bg: #ffebe9;
   --code-added: #116329;
@@ -17,15 +43,35 @@
 
   @media screen {
     &[data-theme="dark"] {
-      --code-keyword: #ff938c;
+      --code-keyword: #ff9088;
+      --code-keyword-constant: var(--code-constant);
+      --code-namespace: var(--code-keyword);
+      --code-operator: var(--code-keyword);
       --code-constant: #79c0ff;
-      --code-type: #ffa657;
-      --code-builtin: #79c0ff;
+      --code-number: #a5d6ff;
+      --code-decorator: #d2a8ff;
+      --code-tag: #7ee787;
+      --code-label: #79c0ff;
+      --code-class: #f29b5c;
+      --code-entity: #ffa657;
+      --code-builtin: var(--text);
+      --code-builtin-pseudo: var(--text);
       --code-func: #d2a8ff;
+      --code-variable: #79c0ff;
+      --code-property: #79c0ff;
+      --code-literal: #a5d6ff;
+      --code-date: #79c0ff;
       --code-string: #a5d6ff;
-      --code-variable: #ffa657;
-      --code-comment: #aab4c3;
-      /* Diff rows blended into the slate code-bg (~20%) so they don't glare. */
+      --code-string-special: #79c0ff;
+      --code-symbol: #a5d6ff;
+      --code-comment: #a9b0b7;
+      --code-heading: #79c0ff;
+      --code-output: var(--code-comment);
+      --code-generic-error: #ffa198;
+      --code-traceback: var(--code-keyword);
+      --code-error: #fb928d;
+      --code-error-bg: transparent;
+      /* Diff rows blended into the slate --surface (~20%) so they don't glare. */
       --code-removed: #ffd7d3;
       --code-removed-bg: #4a323d;
       --code-added: #c8f0cd;
@@ -48,36 +94,113 @@ pre,
     padding: 0 0.4em;
   }
 
-  :is(.k, .kd, .kn, .kp, .kr, .o, .ow, .or) {
+  :is(.k, .kd, .kn, .kr, .kt) {
     color: var(--code-keyword);
   }
 
-  :is(.kc, .l, .ld, .m, .mb, .mf, .mh, .mi, .il, .mo) {
+  :is(.kc, .kp) {
+    color: var(--code-keyword-constant);
+  }
+
+  .nn {
+    color: var(--code-namespace);
+  }
+
+  :is(.o, .ow, .or) {
+    color: var(--code-operator);
+  }
+
+  .no {
     color: var(--code-constant);
   }
 
-  .kt {
-    color: var(--code-type);
+  :is(.m, .mb, .mf, .mh, .mi, .il, .mo) {
+    color: var(--code-number);
   }
 
-  :is(.nb, .bp) {
+  .nd {
+    color: var(--code-decorator);
+  }
+
+  .nt {
+    color: var(--code-tag);
+  }
+
+  .nl {
+    color: var(--code-label);
+  }
+
+  :is(.nc, .ne) {
+    color: var(--code-class);
+  }
+
+  .ni {
+    color: var(--code-entity);
+  }
+
+  .nb {
     color: var(--code-builtin);
+  }
+
+  .bp {
+    color: var(--code-builtin-pseudo);
   }
 
   :is(.nf, .fm) {
     color: var(--code-func);
   }
 
-  :is(.s, .sa, .sb, .sc, .dl, .sd, .s2, .se, .sh, .si, .sx, .sr, .s1, .ss) {
+  :is(.nv, .vc, .vg, .vi, .vm) {
+    color: var(--code-variable);
+  }
+
+  .py {
+    color: var(--code-property);
+  }
+
+  .l {
+    color: var(--code-literal);
+  }
+
+  .ld {
+    color: var(--code-date);
+  }
+
+  :is(.s, .sb, .sc, .sd, .s2, .si, .sx, .s1) {
     color: var(--code-string);
   }
 
-  :is(.nv, .vc, .vg, .vi, .vm, .nt) {
-    color: var(--code-variable);
+  :is(.sa, .dl, .se, .sh, .sr) {
+    color: var(--code-string-special);
+  }
+
+  .ss {
+    color: var(--code-symbol);
   }
 
   :is(.c, .ch, .cm, .c1, .cs, .cp, .cpf) {
     color: var(--code-comment);
+  }
+
+  .gh {
+    color: var(--code-heading);
+  }
+
+  :is(.go, .gp) {
+    color: var(--code-output);
+  }
+
+  .gr {
+    color: var(--code-generic-error);
+  }
+
+  .gt {
+    color: var(--code-traceback);
+  }
+
+  .err {
+    color: var(--code-error);
+    background-color: var(--code-error-bg);
   }
 
   .gd {
@@ -123,6 +246,6 @@ pre,
   mark.code-mark {
     color: inherit;
     background-color: color-mix(in srgb, var(--link) 18%, transparent);
-    border-radius: 3px;
+    border-radius: var(--radius-sm);
   }
 }

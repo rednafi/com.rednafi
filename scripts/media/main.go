@@ -16,13 +16,13 @@ import (
 	"regexp"
 	"strings"
 
-	"gopkg.in/yaml.v3"
+	"go.yaml.in/yaml/v4"
 )
 
 const (
 	defaultPublicBase = "https://blob.rednafi.com"
 	defaultBucket     = "blog"
-	defaultWrangler   = "npx -y wrangler@latest"
+	defaultWrangler   = "npx -y wrangler@4.176.2"
 	immutableCache    = "public, max-age=31536000, immutable"
 )
 

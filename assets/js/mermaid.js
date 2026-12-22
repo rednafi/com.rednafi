@@ -1,8 +1,8 @@
 // Renders Mermaid diagrams. The runtime loads from the CDN only once a diagram
 // scrolls into view, and diagrams re-render in the new palette on theme change.
 
-const runtime = document.querySelector("script[data-mermaid-runtime]")?.dataset
-  .mermaidRuntime
+const { mermaidRuntime: runtime, mermaidIntegrity: integrity } =
+  document.querySelector("script[data-mermaid-runtime]")?.dataset ?? {}
 const diagrams = document.querySelectorAll(".mermaid")
 
 if (runtime && diagrams.length) {
@@ -14,12 +14,17 @@ if (runtime && diagrams.length) {
     renderChain = renderChain
       .catch(() => {})
       .then(() => {
+        const dark = document.documentElement.dataset.theme === "dark"
         mermaid.initialize({
           startOnLoad: false,
-          theme: document.documentElement.dataset.theme === "dark" ? "dark" : "default",
-          flowchart: { useMaxWidth: false },
+          // Mermaid 13 changed its defaults; these keep the earlier font, colors,
+          // curves and node widths. Its layout engine has no such setting.
+          fontFamily: '"trebuchet ms", verdana, arial, sans-serif',
+          theme: dark ? "classic-dark" : "classic",
+          curve: "basis",
+          flowchart: { useMaxWidth: false, minNodeWidth: 0 },
           sequence: { useMaxWidth: false },
-          state: { useMaxWidth: false },
+          state: { useMaxWidth: false, minNodeWidth: 0 },
           class: { useMaxWidth: false },
           er: { useMaxWidth: false }
         })
@@ -44,6 +49,8 @@ if (runtime && diagrams.length) {
     loading = true
     const script = document.createElement("script")
     script.src = runtime
+    script.integrity = integrity
+    script.crossOrigin = "anonymous"
     script.async = true
     script.addEventListener("load", () => {
       if (typeof mermaid === "undefined") {

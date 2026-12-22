@@ -1,11 +1,19 @@
 package site_test
 
+// The SEO guard.
+//
+// These tests protect the one thing that matters most for search: every page
+// that should rank stays indexable and findable, and a search for the author's
+// name finds the site. An earlier change marked the archive, tags and other hub
+// pages noindex, and Google dropped them for months. These tests exist so that
+// cannot happen again.
+//
+// CI runs every TestSEO* test right after the build and blocks the deploy when
+// one fails. Locally, run `make test-seo`. When a test fails, fix the site, not
+// the test.
+
 import (
-	"cmp"
-	"encoding/json"
-	"encoding/xml"
 	"fmt"
-	"io/fs"
 	"net/url"
 	"os"
 	"path/filepath"
@@ -14,322 +22,784 @@ import (
 	"strings"
 	"testing"
 	"time"
+	"unicode/utf8"
 
+	"go.yaml.in/yaml/v4"
 	"golang.org/x/net/html"
-	"gopkg.in/yaml.v3"
 )
 
-type sitemapURL struct {
-	Loc     string `xml:"loc"`
-	Lastmod string `xml:"lastmod"`
-}
+const (
+	authorName = "Redowan Delowar"
+	brandName  = "Redowan's Reflections"
+	handle     = "rednafi"
 
-func sitemapURLs(t *testing.T) []sitemapURL {
-	t.Helper()
-	var sitemap struct {
-		URLs []sitemapURL `xml:"url"`
-	}
-	if err := xml.Unmarshal(readPublic(t, "sitemap.xml"), &sitemap); err != nil {
-		t.Fatalf("parse sitemap.xml: %v", err)
-	}
-	return sitemap.URLs
-}
+	// indexRobots is the robots meta of every page. There is no other value.
+	indexRobots = "index, follow, max-image-preview:large, max-snippet:-1, " +
+		"max-video-preview:-1"
 
-// siteConfig holds the hugo.yaml params the checks derive expectations from.
-type siteConfig struct {
-	Params struct {
-		MainSections []string `yaml:"mainSections"`
-		NotesSection string   `yaml:"notesSection"`
-		StandardSite struct {
-			PublicationURI string `yaml:"publicationUri"`
-		} `yaml:"standardSite"`
-	} `yaml:"params"`
-}
+	// wantRobotsTxt is the whole robots.txt. It keeps crawlers off only the
+	// snapshot fixture and the 404 page.
+	wantRobotsTxt = "User-agent: *\n" +
+		"Allow: /\n" +
+		"Disallow: /kitchen-sink/\n" +
+		"Disallow: /404.html\n" +
+		"\n" +
+		"Sitemap: " + siteURL + "/sitemap.xml\n"
+)
 
-func loadConfig(t *testing.T) siteConfig {
-	t.Helper()
-	b, err := os.ReadFile(filepath.Join("..", "hugo.yaml"))
-	must(t, err)
-	var c siteConfig
-	must(t, yaml.Unmarshal(b, &c))
-	return c
-}
+// publishedURLs lists every page and alias URL published by December 2026.
+const publishedURLs = "testdata/urls.txt"
 
-// siteSections lists the writing sections, notes included.
-func siteSections(t *testing.T) []string {
-	t.Helper()
-	c := loadConfig(t)
-	return append(slices.Clone(c.Params.MainSections), c.Params.NotesSection)
-}
+// notInSitemap are the only built pages the sitemap leaves out on purpose.
+var notInSitemap = []string{"/404.html", "/kitchen-sink/"}
 
-func TestIndexing(t *testing.T) {
-	var indexed, listed []string
-	for _, p := range builtPages(t) {
-		if indexable(p) {
-			indexed = append(indexed, siteURL+p.path)
-		}
-	}
-	for _, u := range sitemapURLs(t) {
-		listed = append(listed, u.Loc)
-		if _, err := time.Parse(time.RFC3339, u.Lastmod); err != nil {
-			t.Errorf("sitemap %s: lastmod: %v", u.Loc, err)
-		}
-	}
-	slices.Sort(listed)
-	if d := diff(indexed, listed); d != "" {
-		t.Errorf("sitemap URLs differ from the index,follow pages:\n%s", d)
-	}
+// paginatorPath matches page 2 and later of a list, such as /go/page/2/.
+var paginatorPath = regexp.MustCompile(`/page/\d+/$`)
 
-	for _, p := range []string{"/", "/about/", "/appearances/", "/go/", "/shards/",
-		"/go/anemic-stack-traces/", "/shards/2026/04/dynamo/"} {
-		if !indexable(pageAt(t, p)) {
-			t.Errorf("%s is not index, follow", p)
-		}
-	}
-	for _, p := range []string{"/archive/", "/tags/", "/tags/go/", "/page/2/", "/go/page/2/",
-		"/maxims/", "/blogroll/", "/feed/2025/", "/404.html", "/kitchen-sink/"} {
-		if robots := meta(pageAt(t, p).doc, "robots"); !strings.HasPrefix(robots, "noindex") {
-			t.Errorf("%s robots is %q, want noindex", p, robots)
-		}
-	}
+// sectionPath matches a top-level list page and its paginator pages.
+var sectionPath = regexp.MustCompile(`^/([a-z]+)/(?:page/\d+/)?$`)
 
-	robots := string(readPublic(t, "robots.txt"))
-	if !strings.Contains(robots, "User-agent: *") || slices.Contains(strings.Split(robots, "\n"), "Disallow: /") ||
-		!strings.Contains(robots, "Sitemap: "+siteURL+"/sitemap.xml") {
-		t.Errorf("robots.txt must let every agent crawl and name the sitemap:\n%s", robots)
-	}
-
-	// The fixture page exists only for the snapshots; nothing may lead to it.
-	runElementChecks(t, builtPages(t), []elementCheck{
-		{"nothing links to the fixture page", func(p *builtPage, n *html.Node) string {
-			file, _, _ := resolve(p.path, attr(n, "href"))
-			return offending(file == "kitchen-sink/index.html" && p.path != "/kitchen-sink/", attr(n, "href"))
-		}},
-	})
-	for _, f := range feeds(t) {
-		for _, it := range f.Channel.Items {
-			if strings.Contains(it.Link, "/kitchen-sink/") {
-				t.Errorf("%s lists %s", f.path, it.Link)
+func TestSEOIndexing(t *testing.T) {
+	t.Run("every page has the one robots meta", func(t *testing.T) {
+		for _, page := range builtPages(t) {
+			got := robotsMetas(page.doc)
+			want := []string{indexRobots}
+			if !slices.Equal(got, want) {
+				t.Errorf("%s: robots metas are %q, want %q", page.path, got, want)
 			}
 		}
-	}
-}
-
-// ldNode holds the JSON-LD fields the checks read. Fields a node lacks
-// decode to their zero value, so a dropped field fails its check.
-type ldNode struct {
-	Type             string `json:"@type"`
-	ID               string `json:"@id"`
-	Headline         string
-	DatePublished    string
-	Author           struct{ Name string }
-	Image            any // a URL on Person, a list of URLs on BlogPosting
-	MainEntity       ldRef
-	MainEntityOfPage ldRef
-	SameAs           []string
-	ItemListElement  []struct {
-		Name string
-		Item ldRef
-	}
-}
-
-// ldRef is a JSON-LD reference, written as a URL or as a node with a url or @id.
-type ldRef string
-
-func (r *ldRef) UnmarshalJSON(b []byte) error {
-	var s string
-	if json.Unmarshal(b, &s) == nil {
-		*r = ldRef(s)
-		return nil
-	}
-	var node struct {
-		ID  string `json:"@id"`
-		URL string
-	}
-	err := json.Unmarshal(b, &node)
-	*r = ldRef(cmp.Or(node.URL, node.ID))
-	return err
-}
-
-// ldNodes returns every JSON-LD node on a page, @graph members flattened.
-func ldNodes(doc *html.Node) ([]ldNode, error) {
-	var nodes []ldNode
-	for _, s := range findAll(doc, is("script")) {
-		if attr(s, "type") != "application/ld+json" {
-			continue
-		}
-		var block struct {
-			Context string   `json:"@context"`
-			Graph   []ldNode `json:"@graph"`
-			ldNode
-		}
-		var raw string
-		if s.FirstChild != nil {
-			raw = s.FirstChild.Data
-		}
-		if err := json.Unmarshal([]byte(raw), &block); err != nil {
-			return nil, err
-		}
-		if block.Context != "https://schema.org" {
-			return nil, fmt.Errorf("@context is %q", block.Context)
-		}
-		if block.Graph == nil {
-			block.Graph = []ldNode{block.ldNode}
-		}
-		nodes = append(nodes, block.Graph...)
-	}
-	return nodes, nil
-}
-
-func findLD(nodes []ldNode, typ string) (ldNode, bool) {
-	i := slices.IndexFunc(nodes, func(n ldNode) bool { return n.Type == typ })
-	if i < 0 {
-		return ldNode{}, false
-	}
-	return nodes[i], true
-}
-
-func TestStructuredData(t *testing.T) {
-	urls := map[string]bool{}
-	for _, u := range sitemapURLs(t) {
-		urls[u.Loc] = true
-	}
-	nodesAt := map[string][]ldNode{}
-	var websites []string
-	forEach(t, builtPages(t), func(p *builtPage) error {
-		nodes, err := ldNodes(p.doc)
-		nodesAt[p.path] = nodes
-		if _, ok := findLD(nodes, "WebSite"); ok {
-			websites = append(websites, p.path)
-		}
-		return err
 	})
-	if !slices.Equal(websites, []string{"/"}) {
-		t.Errorf("WebSite schema on %v, want only /", websites)
-	}
 
-	home := pageAt(t, "/")
-	var listed []string
-	itemList, _ := findLD(nodesAt["/"], "ItemList")
-	for _, e := range itemList.ItemListElement {
-		listed = append(listed, string(e.Item))
-	}
-	if visible := homePosts(home); len(listed) == 0 || !slices.Equal(listed, visible[:min(len(listed), len(visible))]) {
-		t.Errorf("home ItemList %v, want the visible posts %v", listed, visible)
-	}
-	homePerson, _ := findLD(nodesAt["/"], "Person")
-	if d := diff(links(home.doc, "me"), homePerson.SameAs); d != "" {
-		t.Errorf("Person.sameAs differs from the home rel=me links:\n%s", d)
-	}
-	person, _ := findLD(nodesAt["/about/"], "Person")
-	profile, _ := findLD(nodesAt["/about/"], "ProfilePage")
-	if person.ID == "" || string(profile.MainEntity) != person.ID {
-		t.Errorf("/about/ ProfilePage.mainEntity is %q, want the Person %q", profile.MainEntity, person.ID)
-	}
-
-	forEach(t, builtPages(t), func(p *builtPage) error {
-		if meta(p.doc, "og:type") != "article" {
-			return nil
-		}
-		post, ok := findLD(nodesAt[p.path], "BlogPosting")
-		switch {
-		case !ok:
-			return fmt.Errorf("no BlogPosting")
-		case post.Headline == "" || post.Author.Name == "" || post.Image == nil || string(post.MainEntityOfPage) != siteURL+p.path:
-			return fmt.Errorf("BlogPosting lacks headline, author, image or mainEntityOfPage: %+v", post)
-		}
-		if _, err := time.Parse(time.RFC3339, post.DatePublished); err != nil {
-			return err
-		}
-		crumbs, _ := findLD(nodesAt[p.path], "BreadcrumbList")
-		if len(crumbs.ItemListElement) != 3 {
-			return fmt.Errorf("no 3-item BreadcrumbList")
-		}
-		names := []string{crumbs.ItemListElement[0].Name, crumbs.ItemListElement[1].Name}
-		section := string(crumbs.ItemListElement[1].Item)
-		var shown []string
-		for _, a := range findAll(p.doc, is("a")) {
-			if is("nav", "breadcrumbs")(a.Parent) {
-				shown = append(shown, text(a))
+	t.Run("no meta tag says noindex", func(t *testing.T) {
+		// Any meta name or http-equiv, alias redirects included. Prose is not
+		// scanned, so a post may quote the word.
+		for _, page := range allPages(t) {
+			for _, tag := range findAll(page.doc, is("meta")) {
+				content := strings.ToLower(attr(tag, "content"))
+				if strings.Contains(content, "noindex") || content == "none" {
+					t.Errorf("%s: a meta tag says %q", page.path, content)
+				}
+			}
+			for _, robots := range robotsMetas(page.doc) {
+				if blocksIndexing(robots) {
+					t.Errorf("%s: a robots meta says %q", page.path, robots)
+				}
 			}
 		}
-		switch {
-		case !urls[section]:
-			return fmt.Errorf("section crumb %s is not in the sitemap", section)
-		case !slices.Equal(names, shown):
-			return fmt.Errorf("breadcrumb schema %v, want the visible crumbs %v", names, shown)
-		case strings.HasPrefix(p.path, "/ai/") && names[1] != "AI":
-			return fmt.Errorf("ai section crumb is %q, want AI", names[1])
+	})
+
+	t.Run("no headers file can send X-Robots-Tag", func(t *testing.T) {
+		if publicExists("_headers") {
+			t.Error("public/_headers exists; it can send X-Robots-Tag: noindex")
 		}
-		return nil
+	})
+
+	t.Run("robots.txt blocks nothing that should rank", func(t *testing.T) {
+		got := string(readPublic(t, "robots.txt"))
+		if got != wantRobotsTxt {
+			t.Errorf("robots.txt is\n%s\nwant\n%s", got, wantRobotsTxt)
+		}
+	})
+
+	t.Run("the sitemap lists every important page", func(t *testing.T) {
+		listed := sitemapPaths(t)
+		for _, page := range builtPages(t) {
+			if !needsSitemapEntry(page.path) {
+				continue
+			}
+			if !listed[page.path] {
+				t.Errorf("%s is not in the sitemap", page.path)
+			}
+		}
+		for _, hub := range hubPages {
+			if !listed[hub] {
+				t.Errorf("%s is not in the sitemap", hub)
+			}
+		}
+		for _, excluded := range notInSitemap {
+			if listed[excluded] {
+				t.Errorf("%s is in the sitemap, but it must stay out", excluded)
+			}
+		}
+	})
+
+	t.Run("nothing links or feeds the fixture page", func(t *testing.T) {
+		// The fixture exists only for the snapshots; no list or feed may lead to it.
+		for _, page := range builtPages(t) {
+			if page.path == "/kitchen-sink/" {
+				continue
+			}
+			for _, link := range findAll(page.doc, is("a")) {
+				file, _, _ := resolve(page.path, attr(link, "href"))
+				if file == "kitchen-sink/index.html" {
+					t.Errorf("%s links the fixture page", page.path)
+				}
+			}
+		}
+		fixture := pageAt(t, "/kitchen-sink/").doc
+		if records := links(fixture, "site.standard.document"); len(records) > 0 {
+			t.Errorf("the fixture page is published to Standard.site as %q", records)
+		}
+		for _, feed := range feeds(t) {
+			for _, item := range feed.Channel.Items {
+				if strings.Contains(item.Link, "/kitchen-sink/") {
+					t.Errorf("%s lists %s", feed.path, item.Link)
+				}
+			}
+		}
+	})
+
+	t.Run("every sitemap URL is a built page and its own canonical", func(t *testing.T) {
+		for path := range sitemapPaths(t) {
+			if !publicExists(strings.TrimPrefix(path, "/") + "index.html") {
+				t.Errorf("the sitemap lists %s, which was not built", path)
+				continue
+			}
+			got := canonical(pageAt(t, path).doc)
+			want := siteURL + path
+			if got != want {
+				t.Errorf("%s: canonical is %q, want %q", path, got, want)
+			}
+		}
+	})
+
+	t.Run("every page is its own canonical", func(t *testing.T) {
+		// Paginators too: one pointing at page 1 drops pages 2+ from the index.
+		for _, page := range builtPages(t) {
+			want := siteURL + page.path
+			if got := canonical(page.doc); got != want {
+				t.Errorf("%s: canonical is %q, want %q", page.path, got, want)
+			}
+			if got := meta(page.doc, "og:url"); got != want {
+				t.Errorf("%s: og:url is %q, want %q", page.path, got, want)
+			}
+		}
+	})
+
+	t.Run("sitemap dates are real", func(t *testing.T) {
+		urls := sitemapURLs(t)
+		pagesPerDay := map[string]int{}
+		for _, entry := range urls {
+			if entry.Lastmod == "" {
+				// Undated pages, such as /about/, leave lastmod out rather than guess.
+				continue
+			}
+			lastmod, err := time.Parse(time.RFC3339, entry.Lastmod)
+			if err != nil {
+				t.Errorf("%s: lastmod %q: %v", entry.Loc, entry.Lastmod, err)
+				continue
+			}
+			if lastmod.Year() < 2020 {
+				// A bare `date: 2025` in front matter is read as Unix seconds: 1970.
+				t.Errorf("%s: lastmod %s is older than the site", entry.Loc, entry.Lastmod)
+			}
+			pagesPerDay[lastmod.Format(time.DateOnly)]++
+		}
+		// A bulk commit stamped onto every page is a false freshness signal.
+		for day, count := range pagesPerDay {
+			if count > len(urls)/4 {
+				t.Errorf("%d of %d sitemap URLs claim they changed on %s",
+					count, len(urls), day)
+			}
+		}
+	})
+
+	t.Run("every post has a sitemap date", func(t *testing.T) {
+		dated := map[string]bool{}
+		for _, entry := range sitemapURLs(t) {
+			dated[strings.TrimPrefix(entry.Loc, siteURL)] = entry.Lastmod != ""
+		}
+		for _, page := range builtPages(t) {
+			if isPost(page) && !dated[page.path] {
+				t.Errorf("%s has no lastmod in the sitemap", page.path)
+			}
+		}
+	})
+
+	t.Run("no two pages share a description", func(t *testing.T) {
+		// Paginators too: page 2 must not repeat page 1.
+		pagesByDescription := map[string][]string{}
+		for _, page := range builtPages(t) {
+			if slices.Contains(notInSitemap, page.path) {
+				continue // kept out of search by robots.txt
+			}
+			description := meta(page.doc, "description")
+			pagesByDescription[description] = append(pagesByDescription[description],
+				page.path)
+		}
+		for description, paths := range pagesByDescription {
+			if len(paths) > 1 {
+				slices.Sort(paths)
+				t.Errorf("description %q is shared by %s", description, brief(paths))
+			}
+		}
 	})
 }
 
-func TestRedirects(t *testing.T) {
-	forEach(t, aliasPages(t), func(p *builtPage) error {
-		base, _ := url.Parse(siteURL + p.path) // a built path always parses
-		target, err := base.Parse(p.redirect)
+// renderedRobots returns the content of every robots meta in the live DOM,
+// after the page's scripts ran; crawler names match by prefix.
+const renderedRobots = `crawlers => [...document.querySelectorAll("meta[name]")]
+	.filter(m => crawlers.some(c => m.name.toLowerCase().startsWith(c)))
+	.map(m => m.content)`
+
+// TestSEORenderedRobots reads the robots metas once scripts ran, since Google
+// renders pages and obeys a noindex that JavaScript adds.
+func TestSEORenderedRobots(t *testing.T) {
+	paths := append(slices.Clone(hubPages), "/go/", "/go/rate-limiting-via-nginx/")
+	for _, path := range paths {
+		t.Run(path, func(t *testing.T) {
+			t.Parallel()
+			page := open(t, path, view{})
+			got := evalJSON[[]string](t, page, renderedRobots, crawlerNames)
+			if want := []string{indexRobots}; !slices.Equal(got, want) {
+				t.Errorf("after scripts ran, robots metas are %q, want %q", got, want)
+			}
+		})
+	}
+}
+
+func TestSEOFindability(t *testing.T) {
+	t.Run("every post is built", func(t *testing.T) {
+		built := 0
+		for _, page := range builtPages(t) {
+			if isPost(page) {
+				built++
+			}
+		}
+		// Counted from content/ on its own, so a post that drops out of the
+		// build fails here even when every other check still passes.
+		inContent := len(contentPosts(t))
+		if built < inContent {
+			t.Errorf("%d post pages were built, but content/ holds %d posts",
+				built, inContent)
+		}
+	})
+
+	t.Run("every directory of posts is a configured section", func(t *testing.T) {
+		// Read from content/, not hugo.yaml, so a new section left out of the
+		// config, and so out of every list and check, fails here.
+		entries, err := os.ReadDir(filepath.Join("..", "content"))
+		must(t, err)
+		sections := siteSections(t)
+		for _, entry := range entries {
+			name := entry.Name()
+			if entry.IsDir() && !slices.Contains(sections, name) && name != linkRoundups {
+				t.Errorf("content/%s/ is not in params.mainSections or notesSection", name)
+			}
+		}
+	})
+
+	t.Run("every tag on a post has a page", func(t *testing.T) {
+		for _, post := range contentPosts(t) {
+			for _, tag := range post.Tags {
+				slug := strings.ReplaceAll(strings.ToLower(tag), " ", "-")
+				if !publicExists("tags/" + slug + "/index.html") {
+					t.Errorf("%s: tag %q has no page at /tags/%s/", post.file, tag, slug)
+				}
+			}
+		}
+	})
+
+	t.Run("robots.txt blocks no page that must rank", func(t *testing.T) {
+		// The checks of every page cover the rest: robots meta, canonical, title.
+		robotsTxt := string(readPublic(t, "robots.txt"))
+		for _, path := range mustRankPaths(t) {
+			if rule := disallowRule(robotsTxt, path); rule != "" {
+				t.Errorf("%s: robots.txt blocks it with Disallow: %s", path, rule)
+			}
+		}
+	})
+
+	t.Run("the home page names the brand and the author", func(t *testing.T) {
+		home := pageAt(t, "/")
+		pageTitle := title(home.doc)
+		if !strings.HasPrefix(pageTitle, brandName) {
+			t.Errorf("home <title> %q does not start with %q", pageTitle, brandName)
+		}
+		if !strings.Contains(pageTitle, authorName) {
+			t.Errorf("home <title> %q does not name %q", pageTitle, authorName)
+		}
+		if got := meta(home.doc, "og:site_name"); got != brandName {
+			t.Errorf("home og:site_name is %q, want %q", got, brandName)
+		}
+	})
+
+	t.Run("the home schema names the site, the author and the handle", func(t *testing.T) {
+		nodes, err := ldNodes(pageAt(t, "/").doc)
+		must(t, err)
+
+		website, found := findLD(nodes, "WebSite")
+		if !found {
+			t.Fatal("the home page has no WebSite schema")
+		}
+		if website.Name != brandName {
+			t.Errorf("WebSite.name is %q, want %q", website.Name, brandName)
+		}
+		for _, name := range []string{authorName, handle} {
+			if !slices.Contains(website.AlternateName, name) {
+				t.Errorf("WebSite.alternateName %q lacks %q", website.AlternateName, name)
+			}
+		}
+
+		person, found := findLD(nodes, "Person")
+		if !found {
+			t.Fatal("the home page has no Person schema")
+		}
+		if person.Name != authorName {
+			t.Errorf("Person.name is %q, want %q", person.Name, authorName)
+		}
+		if !slices.Contains(person.AlternateName, handle) {
+			t.Errorf("Person.alternateName %q lacks %q", person.AlternateName, handle)
+		}
+		if len(person.SameAs) < 3 {
+			t.Errorf("Person.sameAs lists %d profiles, want at least 3", len(person.SameAs))
+		}
+	})
+
+	t.Run("the About page names the author", func(t *testing.T) {
+		about := pageAt(t, "/about/")
+		if got := title(about.doc); !strings.Contains(got, authorName) {
+			t.Errorf("About <title> %q does not name %q", got, authorName)
+		}
+		if got := text(first(about.doc, is("h1"))); !strings.Contains(got, authorName) {
+			t.Errorf("About <h1> %q does not name %q", got, authorName)
+		}
+		if got := text(first(about.doc, is("main"))); !strings.Contains(got, authorName) {
+			t.Errorf("the About text does not name %q", authorName)
+		}
+	})
+
+	t.Run("the home page links to every hub and section", func(t *testing.T) {
+		// Google picks sitelinks from the pages the home page links to. A
+		// <template>, such as the palette's quick links, is not on the page.
+		linked := map[string]bool{}
+		for _, link := range findAll(pageAt(t, "/").doc, is("a")) {
+			if !insideAny(link, "template") {
+				linked[strings.TrimPrefix(attr(link, "href"), siteURL)] = true
+			}
+		}
+		want := slices.Clone(hubPages)
+		for _, section := range siteSections(t) {
+			want = append(want, "/"+section+"/")
+		}
+		for _, path := range want {
+			if !linked[path] {
+				t.Errorf("the home page does not link to %s", path)
+			}
+		}
+	})
+
+	t.Run("the archive links every post and nothing else", func(t *testing.T) {
+		// The archive is the one page that links every post for crawlers.
+		var linked, posts []string
+		for _, link := range findAll(pageAt(t, "/archive/").doc, is("a", "archive-title")) {
+			linked = append(linked, attr(link, "href"))
+		}
+		for _, page := range builtPages(t) {
+			if isPost(page) {
+				posts = append(posts, page.path)
+			}
+		}
+		slices.Sort(linked)
+		if !slices.Equal(linked, posts) {
+			t.Errorf("/archive/ links %d posts, want %d; missing %s; not posts %s",
+				len(linked), len(posts), brief(missing(posts, linked)),
+				brief(missing(linked, posts)))
+		}
+	})
+
+	t.Run("every section lists posts", func(t *testing.T) {
+		for _, section := range siteSections(t) {
+			list := pageAt(t, "/"+section+"/")
+			if len(findAll(list.doc, is("article", "post"))) == 0 {
+				t.Errorf("/%s/ lists no posts", section)
+			}
+		}
+	})
+
+	t.Run("every post credits the author", func(t *testing.T) {
+		for _, page := range builtPages(t) {
+			if !isPost(page) {
+				continue
+			}
+			nodes, err := ldNodes(page.doc)
+			if err != nil {
+				t.Errorf("%s: %v", page.path, err)
+				continue
+			}
+			post, _ := findLD(nodes, "BlogPosting")
+			if post.Author.Name != authorName {
+				t.Errorf("%s: BlogPosting author is %q, want %q",
+					page.path, post.Author.Name, authorName)
+			}
+		}
+	})
+}
+
+func TestSEOTitles(t *testing.T) {
+	t.Run("no two pages share a title", func(t *testing.T) {
+		// Paginated and tag pages count too: a tag can share its name with a section.
+		pagesByTitle := map[string][]string{}
+		for _, page := range builtPages(t) {
+			pageTitle := title(page.doc)
+			pagesByTitle[pageTitle] = append(pagesByTitle[pageTitle], page.path)
+		}
+		for pageTitle, paths := range pagesByTitle {
+			if len(paths) > 1 {
+				t.Errorf("title %q is shared by %s", pageTitle, brief(paths))
+			}
+		}
+	})
+
+	t.Run("every page has a title and a description", func(t *testing.T) {
+		for _, page := range builtPages(t) {
+			if title(page.doc) == "" {
+				t.Errorf("%s: <title> is empty", page.path)
+			}
+			if meta(page.doc, "description") == "" {
+				t.Errorf("%s: meta description is empty", page.path)
+			}
+		}
+	})
+
+	t.Run("long titles drop the site suffix", func(t *testing.T) {
+		for _, page := range builtPages(t) {
+			pageTitle := title(page.doc)
+			length := utf8.RuneCountInString(pageTitle)
+			ogLength := utf8.RuneCountInString(meta(page.doc, "og:title"))
+			if length > 60 && ogLength <= 60 {
+				t.Errorf("%s: <title> %q is %d characters; drop the site suffix",
+					page.path, pageTitle, length)
+			}
+		}
+	})
+}
+
+func TestSEOStructuredData(t *testing.T) {
+	pages := builtPages(t)
+	nodesAt := map[string][]ldNode{} // URL path -> JSON-LD nodes
+	for _, page := range pages {
+		nodes, err := ldNodes(page.doc)
 		if err != nil {
-			return err
+			t.Errorf("%s: JSON-LD: %v", page.path, err)
 		}
-		switch {
-		case !strings.HasPrefix(meta(p.doc, "robots"), "noindex"):
-			return fmt.Errorf("robots is %q, want noindex", meta(p.doc, "robots"))
-		case !builtTarget(p.path, p.redirect):
-			return fmt.Errorf("redirect target %q is not a built page", p.redirect)
-		}
-		return errorIf(canonical(p.doc) != target.String(), "canonical %q, want the target %q", canonical(p.doc), target)
-	})
-	for from, to := range map[string]string{"/articles/": "/", "/go/nil_interface_comparison/": "/go/nil-interface-comparison/"} {
-		if got := pageAt(t, from).redirect; got != to {
-			t.Errorf("%s redirects to %q, want %q", from, got, to)
-		}
+		nodesAt[page.path] = nodes
 	}
+
+	t.Run("only the home page is a WebSite", func(t *testing.T) {
+		var websites []string
+		for _, page := range pages {
+			if _, found := findLD(nodesAt[page.path], "WebSite"); found {
+				websites = append(websites, page.path)
+			}
+		}
+		if !slices.Equal(websites, []string{"/"}) {
+			t.Errorf("WebSite schema is on %s, want only /", brief(websites))
+		}
+	})
+
+	t.Run("the home ItemList lists the visible posts", func(t *testing.T) {
+		itemList, _ := findLD(nodesAt["/"], "ItemList")
+		var listed []string
+		for _, element := range itemList.ItemListElement {
+			listed = append(listed, string(element.Item))
+		}
+		visible := homePosts(pageAt(t, "/"))
+		leading := visible[:min(len(listed), len(visible))]
+		if len(listed) == 0 || !slices.Equal(listed, leading) {
+			t.Errorf("home ItemList is %v, want the visible posts %v", listed, visible)
+		}
+	})
+
+	t.Run("the home Person lists the rel=me profiles", func(t *testing.T) {
+		person, _ := findLD(nodesAt["/"], "Person")
+		profiles := links(pageAt(t, "/").doc, "me")
+		if !slices.Equal(person.SameAs, profiles) {
+			t.Errorf("Person.sameAs is %q, want the home rel=me links %q",
+				person.SameAs, profiles)
+		}
+	})
+
+	t.Run("the About ProfilePage is about the Person", func(t *testing.T) {
+		person, _ := findLD(nodesAt["/about/"], "Person")
+		profile, _ := findLD(nodesAt["/about/"], "ProfilePage")
+		if person.ID == "" || string(profile.MainEntity) != person.ID {
+			t.Errorf("/about/ ProfilePage.mainEntity is %q, want the Person @id %q",
+				profile.MainEntity, person.ID)
+		}
+	})
+
+	t.Run("list pages are collections", func(t *testing.T) {
+		for _, page := range pages {
+			isList := isSectionList(page.path) || page.path == "/archive/" ||
+				strings.HasPrefix(page.path, "/tags/")
+			collection, found := findLD(nodesAt[page.path], "CollectionPage")
+			if found != isList {
+				t.Errorf("%s: has a CollectionPage %t, want %t", page.path, found, isList)
+				continue
+			}
+			if found && collection.URL != canonical(page.doc) {
+				t.Errorf("%s: CollectionPage url is %q, want the canonical %q",
+					page.path, collection.URL, canonical(page.doc))
+			}
+		}
+	})
+
+	t.Run("sections have a Home crumb", func(t *testing.T) {
+		for _, page := range pages {
+			if !isSectionList(page.path) {
+				continue
+			}
+			crumbs, _ := findLD(nodesAt[page.path], "BreadcrumbList")
+			trail := crumbs.ItemListElement
+			if len(trail) != 2 || trail[0].Name != "Home" {
+				t.Errorf("%s: BreadcrumbList is %+v, want Home > section", page.path, trail)
+			}
+		}
+	})
+
+	t.Run("posts are complete BlogPostings", func(t *testing.T) {
+		for _, page := range pages {
+			if !isPost(page) {
+				continue
+			}
+			post, found := findLD(nodesAt[page.path], "BlogPosting")
+			if !found {
+				t.Errorf("%s: no BlogPosting", page.path)
+				continue
+			}
+			if post.Headline == "" || post.Author.Name == "" || post.Image == nil {
+				t.Errorf("%s: BlogPosting lacks a headline, author or image: %+v",
+					page.path, post)
+			}
+			if got, want := string(post.MainEntityOfPage), siteURL+page.path; got != want {
+				t.Errorf("%s: BlogPosting.mainEntityOfPage is %q, want %q",
+					page.path, got, want)
+			}
+			if _, err := time.Parse(time.RFC3339, post.DatePublished); err != nil {
+				t.Errorf("%s: BlogPosting.datePublished: %v", page.path, err)
+			}
+		}
+	})
+
+	t.Run("post breadcrumbs match the visible crumbs", func(t *testing.T) {
+		inSitemap := map[string]bool{}
+		for _, entry := range sitemapURLs(t) {
+			inSitemap[entry.Loc] = true
+		}
+		for _, page := range pages {
+			if !isPost(page) {
+				continue
+			}
+			crumbs, _ := findLD(nodesAt[page.path], "BreadcrumbList")
+			trail := crumbs.ItemListElement
+			if len(trail) != 3 {
+				t.Errorf("%s: BreadcrumbList has %d items, want 3", page.path, len(trail))
+				continue
+			}
+			if section := string(trail[1].Item); !inSitemap[section] {
+				t.Errorf("%s: section crumb %s is not in the sitemap", page.path, section)
+			}
+			names := []string{trail[0].Name, trail[1].Name}
+			if shown := visibleCrumbs(page); !slices.Equal(names, shown) {
+				t.Errorf("%s: breadcrumb schema is %q, want the visible crumbs %q",
+					page.path, names, shown)
+			}
+			if strings.HasPrefix(page.path, "/ai/") && names[1] != "AI" {
+				t.Errorf("%s: section crumb is %q, want AI", page.path, names[1])
+			}
+		}
+	})
 }
 
-var (
-	atprotoPathLine = regexp.MustCompile(`(?m)^atprotoPath:\s*(\S+)\s*$`)
-	atURILine       = regexp.MustCompile(`(?m)^atUri:\s*"?([^"\s]+)"?\s*$`)
-)
-
-func TestStandardSite(t *testing.T) {
-	if !publicExists(".nojekyll") {
-		t.Error("public/.nojekyll is missing; GitHub Pages would drop .well-known/")
-	}
-	publication := loadConfig(t).Params.StandardSite.PublicationURI
-	did := strings.TrimSpace(string(readPublic(t, ".well-known/atproto-did")))
-	if got := strings.TrimSpace(string(readPublic(t, ".well-known/site.standard.publication"))); got != publication {
-		t.Errorf("well-known publication is %q, want config's %q", got, publication)
-	}
-	if !strings.HasPrefix(publication, "at://"+did+"/") {
-		t.Errorf("publication %q does not belong to the atproto DID %q", publication, did)
-	}
-
-	// Each published post links its own record; nothing else links one.
-	want := map[string]string{} // URL path -> document URI from the post's frontmatter
-	err := filepath.WalkDir(filepath.Join("..", "content"), func(file string, d fs.DirEntry, err error) error {
-		if err != nil || filepath.Ext(file) != ".md" {
-			return err
+func TestSEORedirects(t *testing.T) {
+	t.Run("aliases redirect to a built page that they canonicalize to", func(t *testing.T) {
+		for _, alias := range aliasPages(t) {
+			base, _ := url.Parse(siteURL + alias.path) // a built path always parses
+			target, err := base.Parse(alias.redirect)
+			if err != nil {
+				t.Errorf("%s: redirect %q: %v", alias.path, alias.redirect, err)
+				continue
+			}
+			if !builtTarget(alias.path, alias.redirect) {
+				t.Errorf("%s: redirect target %q is not a built page",
+					alias.path, alias.redirect)
+			}
+			if got := canonical(alias.doc); got != target.String() {
+				t.Errorf("%s: canonical is %q, want the target %q", alias.path, got, target)
+			}
 		}
-		b, err := os.ReadFile(file)
-		if p, uri := atprotoPathLine.FindSubmatch(b), atURILine.FindSubmatch(b); err == nil && p != nil && uri != nil {
-			want[string(p[1])] = string(uri[1])
-		}
-		return err
 	})
-	must(t, err)
-	got := map[string]string{}
-	for _, p := range builtPages(t) {
-		if hrefs := links(p.doc, "site.standard.document"); len(hrefs) > 0 {
-			got[p.path] = strings.Join(hrefs, " ")
+
+	t.Run("every published URL still resolves", func(t *testing.T) {
+		// A URL once published may have inbound links; it must keep a page or
+		// an alias. Only a human removes a line from the list.
+		for line := range strings.SplitSeq(readFile(t, publishedURLs), "\n") {
+			if line == "" || strings.HasPrefix(line, "#") {
+				continue
+			}
+			if !builtTarget("/", line) {
+				t.Errorf("%s was published but no page or alias serves it now", line)
+			}
+		}
+	})
+
+	t.Run("old URLs redirect", func(t *testing.T) {
+		for _, tc := range []struct{ from, to string }{
+			{"/articles/", "/"},
+			{"/go/nil_interface_comparison/", "/go/nil-interface-comparison/"},
+		} {
+			if got := pageAt(t, tc.from).redirect; got != tc.to {
+				t.Errorf("%s redirects to %q, want %q", tc.from, got, tc.to)
+			}
+		}
+	})
+}
+
+// TestSEOReadsDirectives covers the parsers the guard relies on, with the
+// spellings crawlers and browsers accept.
+func TestSEOReadsDirectives(t *testing.T) {
+	t.Run("a meta refresh target", func(t *testing.T) {
+		for content, want := range map[string]string{
+			"0; url=/go/":      "/go/",
+			"0;URL='/go/'":     "/go/",
+			`0; Url="/go/"`:    "/go/",
+			"5":                "",
+			"0; url = /about/": "/about/",
+		} {
+			if got := refreshTarget(content); got != want {
+				t.Errorf("refreshTarget(%q) = %q, want %q", content, got, want)
+			}
+		}
+	})
+
+	t.Run("directives that block indexing", func(t *testing.T) {
+		for directives, want := range map[string]bool{
+			indexRobots:                     false,
+			"noindex":                       true,
+			"nosnippet, none":               true,
+			"NOINDEX, follow":               true,
+			"googlebot: noindex":            true,
+			"nonesuch, noimageindex":        false,
+			"unavailable_after: 2030-01-01": false,
+		} {
+			if got := blocksIndexing(directives); got != want {
+				t.Errorf("blocksIndexing(%q) = %t, want %t", directives, got, want)
+			}
+		}
+	})
+
+	t.Run("crawler names match by prefix", func(t *testing.T) {
+		doc, err := html.Parse(strings.NewReader(`<meta name="googlebot-news" ` +
+			`content="nosnippet"><meta name="Robots" content="index">` +
+			`<meta name="description" content="none">`))
+		must(t, err)
+		got, want := robotsMetas(doc), []string{"nosnippet", "index"}
+		if !slices.Equal(got, want) {
+			t.Errorf("robotsMetas = %q, want %q", got, want)
+		}
+	})
+}
+
+// mustRankPaths lists the pages that must rank: the hubs, every writing
+// section and every post.
+func mustRankPaths(t *testing.T) []string {
+	t.Helper()
+	paths := slices.Clone(hubPages)
+	for _, section := range siteSections(t) {
+		paths = append(paths, "/"+section+"/")
+	}
+	for _, page := range builtPages(t) {
+		if isPost(page) {
+			paths = append(paths, page.path)
 		}
 	}
-	if d := diff(want, got); d != "" {
-		t.Errorf("site.standard.document links differ from the frontmatter atUri, by page:\n%s", d)
+	return paths
+}
+
+// needsSitemapEntry reports whether the built page at path must be in the
+// sitemap. Tag pages and paginators are indexable but optional there.
+func needsSitemapEntry(path string) bool {
+	if slices.Contains(notInSitemap, path) {
+		return false
 	}
-	for _, uri := range want {
-		if !strings.HasPrefix(uri, "at://"+did+"/site.standard.document/") {
-			t.Errorf("document %q is not a record of %s", uri, did)
+	if paginatorPath.MatchString(path) {
+		return false
+	}
+	isTagPage := strings.HasPrefix(path, "/tags/") && path != "/tags/"
+	return !isTagPage
+}
+
+// sitemapPaths returns the URL paths the sitemap lists, such as "/go/".
+func sitemapPaths(t *testing.T) map[string]bool {
+	t.Helper()
+	paths := map[string]bool{}
+	for _, entry := range sitemapURLs(t) {
+		paths[strings.TrimPrefix(entry.Loc, siteURL)] = true
+	}
+	return paths
+}
+
+// linkRoundups is the content/ directory of dated link pages, which are not
+// posts and so not a writing section.
+const linkRoundups = "feed"
+
+// contentPost is a Markdown post in a writing section of content/.
+type contentPost struct {
+	file string
+	Tags []string `yaml:"tags"`
+}
+
+// contentPosts reads the front matter of every post in the writing sections
+// of content/.
+func contentPosts(t *testing.T) []contentPost {
+	t.Helper()
+	var posts []contentPost
+	for _, section := range siteSections(t) {
+		dir := filepath.Join("..", "content", section)
+		err := filepath.WalkDir(dir, func(file string, entry os.DirEntry, err error) error {
+			if err != nil {
+				return err
+			}
+			isIndex := strings.HasPrefix(entry.Name(), "_index")
+			if entry.IsDir() || filepath.Ext(file) != ".md" || isIndex {
+				return nil
+			}
+			content, err := os.ReadFile(file)
+			if err != nil {
+				return err
+			}
+			frontMatter, _, _ := strings.Cut(strings.TrimPrefix(string(content), "---\n"),
+				"\n---")
+			post := contentPost{file: file}
+			if err := yaml.Unmarshal([]byte(frontMatter), &post); err != nil {
+				return fmt.Errorf("%s: front matter: %w", file, err)
+			}
+			posts = append(posts, post)
+			return nil
+		})
+		must(t, err)
+	}
+	return posts
+}
+
+// isSectionList reports whether path is a section list or one of its
+// paginator pages. A section is the one top-level list with a feed.
+func isSectionList(path string) bool {
+	match := sectionPath.FindStringSubmatch(path)
+	if match == nil || match[1] == "page" || match[1] == "tags" {
+		return false
+	}
+	return publicExists(match[1] + "/index.xml")
+}
+
+// visibleCrumbs returns the link text of the page's breadcrumb trail.
+func visibleCrumbs(page *builtPage) []string {
+	var crumbs []string
+	for _, link := range findAll(page.doc, is("a")) {
+		if is("nav", "breadcrumbs")(link.Parent) {
+			crumbs = append(crumbs, text(link))
 		}
 	}
+	return crumbs
 }

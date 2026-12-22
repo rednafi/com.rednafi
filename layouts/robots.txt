@@ -1,4 +1,6 @@
 User-agent: *
 Allow: /
+Disallow: /kitchen-sink/
+Disallow: /404.html
 
 Sitemap: {{ "sitemap.xml" | absURL }}

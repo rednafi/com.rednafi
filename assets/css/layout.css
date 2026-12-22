@@ -1,5 +1,4 @@
 .page {
-  min-height: 100vh;
   min-height: 100dvh;
   display: flex;
   flex-direction: column;
@@ -7,7 +6,6 @@
 
 .page-content {
   --cross: 10px;
-  --gx: var(--grid-cross);
   flex: 1;
   display: flex;
   flex-direction: column;
@@ -44,14 +42,12 @@ main {
 
 .site-header {
   position: relative;
-  z-index: 20;
+  z-index: var(--z-header);
   display: flex;
   align-items: center;
-  flex-wrap: nowrap;
   gap: var(--space-2) var(--space-3);
   padding-block: var(--space-5);
   padding-inline: var(--rail);
-  max-width: none;
   border-bottom: 1px solid var(--border);
   transition: border-color var(--motion);
 
@@ -70,14 +66,15 @@ main::after {
   height: calc(2 * var(--cross) + 1px);
   pointer-events: none;
   background-image:
-    linear-gradient(var(--gx), var(--gx)), linear-gradient(var(--gx), var(--gx));
+    linear-gradient(var(--grid-cross), var(--grid-cross)),
+    linear-gradient(var(--grid-cross), var(--grid-cross));
   background-size:
     1px calc(2 * var(--cross) + 1px),
     100% 1px;
   background-repeat: no-repeat;
 }
 
-@media (width <= 1023px) {
+@media (width < 1024px) {
   .site-header::after,
   main::after {
     content: none;
@@ -157,7 +154,7 @@ main::after {
     flex: none;
   }
 
-  &:hover {
+  &:is(:hover, :focus-visible) {
     color: var(--text);
   }
 }
@@ -190,7 +187,6 @@ main::after {
   position: relative;
   gap: 2px;
   padding: 2px;
-  background: transparent;
   border: 1px solid var(--border);
   border-radius: var(--radius);
   transition: border-color var(--motion-fast);
@@ -220,7 +216,7 @@ main::after {
     height: 14px;
   }
 
-  &:hover {
+  &:is(:hover, :focus-visible) {
     color: var(--text);
   }
 
@@ -342,11 +338,11 @@ main::after {
   :is(.site-nav a, .nav-toggle) {
     height: 32px;
     color: var(--muted);
-    font-size: var(--fs-base);
+    font-size: var(--fs-md);
     line-height: 24px;
     transition: color var(--motion-fast);
 
-    &:is(:hover, [aria-current], [aria-expanded="true"]) {
+    &:is(:hover, :focus-visible, [aria-current], [aria-expanded="true"]) {
       color: var(--text);
     }
   }
@@ -384,7 +380,7 @@ main::after {
   position: absolute;
   top: calc(100% + var(--space-2));
   right: 0;
-  z-index: 5;
+  z-index: 1;
   width: min(420px, calc(100vw - 2 * var(--space-4)));
   max-height: calc(100dvh - 88px);
   overflow-y: auto;
@@ -392,7 +388,6 @@ main::after {
   padding: var(--space-2);
   color: var(--text);
   background: var(--glass);
-  -webkit-backdrop-filter: var(--glass-blur);
   backdrop-filter: var(--glass-blur);
   border: 1px solid var(--border-strong);
   border-radius: var(--radius-lg);
@@ -476,7 +471,7 @@ main::after {
     }
 
     @media (width <= 640px) {
-      font-size: var(--fs-base);
+      font-size: var(--fs-md);
     }
   }
 }
@@ -556,7 +551,7 @@ main::after {
     }
   }
 
-  @media (width <= 1023px) {
+  @media (width < 1024px) {
     border-inline: 0;
   }
 
@@ -572,29 +567,14 @@ main::after {
       content: none;
     }
 
+    /* Room for four links, not five, so the seven wrap as two even rows, not 5 + 2;
+       flex items can't text-wrap: balance. */
+    ul {
+      max-width: 25em;
+    }
+
     .footer-sep {
       display: none;
     }
   }
-}
-
-/* Shared focus ring for the header's icon buttons and theme radios */
-:is(.command-trigger, .theme-flip, .theme-toggle, .nav-toggle):focus-visible {
-  outline: none;
-  color: var(--text);
-  box-shadow: var(--ring);
-}
-
-/* Shared focus ring for layout chrome controls */
-:is(
-  .site-title,
-  .hero__cta,
-  .site-nav a,
-  .site-menu__links a,
-  .connect-icons a,
-  .site-footer a
-):focus-visible {
-  outline: none;
-  border-radius: var(--radius-sm);
-  box-shadow: var(--ring);
 }

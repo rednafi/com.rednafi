@@ -8,6 +8,7 @@ import (
 	"strings"
 	"testing"
 
+	"github.com/mxschmitt/playwright-go"
 	"golang.org/x/net/html"
 )
 
@@ -22,135 +23,284 @@ func TestAssets(t *testing.T) {
 	if len(sheets) == 0 {
 		t.Fatal("no stylesheets in public/css")
 	}
-	faces := 0
-	for _, sheet := range sheets {
-		b, err := os.ReadFile(sheet)
-		must(t, err)
-		from := "/css/" + filepath.Base(sheet)
-		for _, m := range cssURL.FindAllStringSubmatch(string(b), -1) {
-			ref := strings.Trim(m[1], `"' `)
-			if file, _, ok := resolve(from, ref); ok && !strings.HasPrefix(ref, "data:") && !publicExists(file) {
-				t.Errorf("%s: url(%s) is not in public/", from, ref)
-			}
-		}
-		for _, face := range cssFontFace.FindAllString(string(b), -1) {
-			faces++
-			if !strings.Contains(strings.ReplaceAll(face, " ", ""), "font-display:swap") {
-				t.Errorf("%s: @font-face without font-display: swap hides text while fonts load: %s", from, face)
-			}
-		}
-	}
-	if faces == 0 {
-		t.Error("no @font-face in public/css")
-	}
 
-	palette, err := filepath.Glob(filepath.Join(publicDir, "js", "command-palette.*.js"))
-	must(t, err)
-	if len(palette) != 1 {
-		t.Fatalf("command-palette bundles %v, want one", palette)
-	}
-	info, err := os.Stat(palette[0])
-	must(t, err)
-	if info.Size() > 6*1024 {
-		t.Errorf("command palette bundle is %d bytes, want <= 6 KiB minified", info.Size())
-	}
+	t.Run("stylesheet urls are built", func(t *testing.T) {
+		for _, sheet := range sheets {
+			css := readFile(t, sheet)
+			from := "/css/" + filepath.Base(sheet)
+			for _, match := range cssURL.FindAllStringSubmatch(css, -1) {
+				ref := strings.Trim(match[1], `"' `)
+				if strings.HasPrefix(ref, "data:") {
+					continue
+				}
+				file, _, internal := resolve(from, ref)
+				if internal && !publicExists(file) {
+					t.Errorf("%s: url(%s) is not in public/", from, ref)
+				}
+			}
+		}
+	})
+
+	t.Run("fonts swap in", func(t *testing.T) {
+		faces := 0
+		for _, sheet := range sheets {
+			for _, face := range cssFontFace.FindAllString(readFile(t, sheet), -1) {
+				faces++
+				// Without swap, text stays hidden while the font loads.
+				compact := strings.ReplaceAll(face, " ", "")
+				if !strings.Contains(compact, "font-display:swap") {
+					t.Errorf("%s: @font-face lacks font-display: swap: %s",
+						filepath.Base(sheet), face)
+				}
+			}
+		}
+		if faces == 0 {
+			t.Error("no @font-face in public/css")
+		}
+	})
+
+	t.Run("the command palette bundle stays small", func(t *testing.T) {
+		pattern := filepath.Join(publicDir, "js", "command-palette.*.js")
+		bundles, err := filepath.Glob(pattern)
+		must(t, err)
+		if len(bundles) != 1 {
+			t.Fatalf("command-palette bundles are %v, want one", bundles)
+		}
+		info, err := os.Stat(bundles[0])
+		must(t, err)
+		if info.Size() > 6*1024 {
+			t.Errorf("command palette bundle is %d bytes, want at most 6 KiB", info.Size())
+		}
+	})
 }
 
 func TestCodeBlocks(t *testing.T) {
-	t.Run("copy", func(t *testing.T) {
+	t.Run("each copy button copies its own block", func(t *testing.T) {
 		t.Parallel()
-		page := open(t, "/go/anemic-stack-traces/", view{clipboard: true})
-		button := page.Locator(".codeblock .copy-code").First()
-		if label, err := button.GetAttribute("aria-label"); err != nil || label == "" {
-			t.Errorf("copy button has no accessible name (aria-label %q, err %v)", label, err)
+		// The fixture's second copyable block; the first sits in an alert.
+		const want = "package main\n\nimport \"fmt\"\n\nfunc main() {\n" +
+			"    fmt.Println(\"hello\")\n}"
+		page := open(t, "/kitchen-sink/", view{clipboard: true})
+		button := page.Locator(".codeblock .copy-code").Nth(1)
+		const name = "Copy go code to clipboard"
+		if label, err := button.GetAttribute("aria-label"); label != name {
+			t.Errorf("copy button aria-label is %q (err %v), want %q", label, err, name)
 		}
-		code, err := button.Evaluate(`b => b.closest(".codeblock").querySelector("code").textContent`, nil)
-		must(t, err)
-		want := strings.TrimSuffix(code.(string), "\n")
 		must(t, button.Click())
 		waitUntil(t, page, `() => document.querySelector(".copy-code.copied")`)
 		got := evalJSON[string](t, page, `() => navigator.clipboard.readText()`)
 		if got != want {
-			t.Errorf("clipboard holds %q, want the code %q", got, want)
-		}
-		// Program output is not worth copying, so it gets no button.
-		if got := evalJSON[[]int](t, page, `() => [document.querySelectorAll('.codeblock[data-lang="txt"]').length,
-			document.querySelectorAll('.codeblock[data-lang="txt"] .copy-code').length]`); got[0] == 0 || got[1] != 0 {
-			t.Errorf("%d of %d output blocks have a copy button, want 0 of at least 1", got[1], got[0])
+			t.Errorf("clipboard holds %q, want %q", got, want)
 		}
 	})
 
-	// A tinted line that stops at the visible edge looks cut off once the block scrolls.
+	t.Run("copy buttons show without hover on touch screens", func(t *testing.T) {
+		t.Parallel()
+		page := open(t, "/kitchen-sink/", view{width: 390, height: 844, touch: true})
+		hidden := evalJSON[int](t, page, `() => [...document.querySelectorAll(".copy-code")]
+			.filter(b => !b.checkVisibility({ opacityProperty: true })).length`)
+		if hidden > 0 {
+			t.Errorf("%d copy buttons are hidden on a touch screen, want 0", hidden)
+		}
+	})
+
+	t.Run("a copy button shows when its block is hovered", func(t *testing.T) {
+		t.Parallel()
+		page := open(t, "/kitchen-sink/", view{})
+		block := page.Locator(".codeblock[data-copyable]").Nth(1)
+		must(t, block.Hover())
+		settle(t, page)
+		opacity := evalJSON[string](t, page, `() => getComputedStyle(document
+			.querySelectorAll(".codeblock[data-copyable]")[1].querySelector(".copy-code"))
+			.opacity`)
+		if opacity != "1" {
+			t.Errorf("over a hovered block, the copy button's opacity is %s, want 1",
+				opacity)
+		}
+	})
+
+	t.Run("program output has no copy button", func(t *testing.T) {
+		t.Parallel()
+		page := open(t, "/go/anemic-stack-traces/", view{})
+		counts := evalJSON[struct{ Blocks, Buttons int }](t, page, `() => {
+			const output = '.codeblock[data-lang="txt"]'
+			return {
+				Blocks: document.querySelectorAll(output).length,
+				Buttons: document.querySelectorAll(output + " .copy-code").length,
+			}
+		}`)
+		if counts.Blocks == 0 || counts.Buttons != 0 {
+			t.Errorf("%d of %d output blocks have a copy button, want 0 of at least 1",
+				counts.Buttons, counts.Blocks)
+		}
+	})
+
+	// A tinted line that stops at the visible edge looks cut off once the
+	// block scrolls.
 	for _, tc := range []struct{ path, line string }{
 		{"/go/closure-mutable-refs/", ".line.hl"},
 		{"/go/gofix/", ".line:has(> .cl > :is(.gd, .gi))"},
 	} {
-		t.Run(tc.path, func(t *testing.T) {
+		t.Run("tinted lines span the scroll width "+tc.path, func(t *testing.T) {
 			t.Parallel()
 			page := open(t, tc.path, view{width: 390})
 			got := evalJSON[struct{ Lines, Overflowing, Short int }](t, page, `sel => {
 				const lines = [...document.querySelectorAll(".highlight " + sel)]
-				const pre = l => l.closest("pre"), code = l => pre(l).querySelector("code").getBoundingClientRect()
-				return { Lines: lines.length,
-					Overflowing: lines.filter(l => pre(l).scrollWidth > pre(l).clientWidth + 1).length,
-					Short: lines.filter(l => { const r = l.getBoundingClientRect(), c = code(l)
-						return r.left > c.left + 1 || r.right < c.right - 1 }).length }
+				const pre = line => line.closest("pre")
+				const code = line => pre(line).querySelector("code").getBoundingClientRect()
+				const scrolls = line => pre(line).scrollWidth > pre(line).clientWidth + 1
+				const short = line => {
+					const r = line.getBoundingClientRect(), c = code(line)
+					return r.left > c.left + 1 || r.right < c.right - 1
+				}
+				return {
+					Lines: lines.length,
+					Overflowing: lines.filter(scrolls).length,
+					Short: lines.filter(short).length,
+				}
 			}`, tc.line)
-			if got.Overflowing == 0 || got.Short > 0 {
-				t.Errorf("%s: %d of %d lines stop short of the scroll width (%d in blocks that scroll), want 0 with some scrolling",
-					tc.line, got.Short, got.Lines, got.Overflowing)
+			if got.Overflowing == 0 {
+				t.Errorf("none of %d %s lines sit in a block that scrolls, "+
+					"so this check proves nothing", got.Lines, tc.line)
+			}
+			if got.Short > 0 {
+				t.Errorf("%d of %d %s lines stop short of the scroll width, want 0",
+					got.Short, got.Lines, tc.line)
 			}
 		})
 	}
 }
 
-func TestMermaid(t *testing.T) {
-	// Mermaid loads from cdn.jsdelivr.net, so this test needs the network. It
-	// covers one page, since every diagram uses the same controller.
-	pages := builtPages(t)
-	i := slices.IndexFunc(pages, func(p *builtPage) bool { return first(p.doc, is("div", "mermaid")) != nil })
-	if i < 0 {
-		t.Fatal("no built page has a Mermaid diagram")
-	}
-	path := pages[i].path
-	// problems lists diagrams that failed to render or overflow their card.
-	const problems = `() => [...document.querySelectorAll(".mermaid")].flatMap((card, i) => {
+// mermaidProblems lists diagrams that failed to render or do not fit their card.
+const mermaidProblems = `() => [...document.querySelectorAll("div.mermaid")]
+	.flatMap((card, i) => {
 		const svg = card.querySelector("svg")
 		if (!svg) return ["diagram " + i + " has no SVG"]
-		if (svg.getAttribute("aria-roledescription") === "error") return ["diagram " + i + " is a Mermaid error"]
-		const wide = svg.getBoundingClientRect().width > card.clientWidth + 2 || card.scrollWidth > card.clientWidth + 2
+		if (svg.getAttribute("aria-roledescription") === "error") {
+			return ["diagram " + i + " is a Mermaid error"]
+		}
+		// Mermaid's <svg> has the card's class, so the card style can leak into it.
+		if (getComputedStyle(svg).borderTopWidth !== "0px") {
+			return ["diagram " + i + " has a card inside its card"]
+		}
+		const wide = svg.getBoundingClientRect().width > card.clientWidth + 2 ||
+			card.scrollWidth > card.clientWidth + 2
 		return wide ? ["diagram " + i + " is wider than its card"] : []
 	})`
-	const rendered = `() => [...document.querySelectorAll(".mermaid")].every(d => d.querySelector("svg:not([data-stale])"))`
-	page := open(t, path, view{width: 390, online: true})
-	// The controller loads Mermaid once a diagram scrolls into view.
-	must(t, page.Locator(".mermaid").First().ScrollIntoViewIfNeeded())
-	waitUntil(t, page, rendered)
-	if bad := evalJSON[[]string](t, page, problems); len(bad) > 0 {
-		t.Errorf("%s light: %q", path, bad)
+
+// mermaidRendered waits out a re-render: the test marks old SVGs stale.
+const mermaidRendered = `() => [...document.querySelectorAll("div.mermaid")]
+	.every(d => d.querySelector("svg:not([data-stale])"))`
+
+// mermaidColors lists the fill and line colors the page's diagrams use.
+const mermaidColors = `() => [...new Set(
+	[...document.querySelectorAll("div.mermaid svg *")].flatMap(e => {
+		const style = getComputedStyle(e)
+		return [style.fill, style.stroke]
+	}))].sort()`
+
+// TestMermaid renders every diagram in both themes. Mermaid loads from
+// cdn.jsdelivr.net, so it needs the network.
+func TestMermaid(t *testing.T) {
+	var paths []string
+	for _, page := range builtPages(t) {
+		if first(page.doc, is("div", "mermaid")) != nil {
+			paths = append(paths, page.path)
+		}
 	}
-	_, err := page.Evaluate(`() => document.querySelectorAll(".mermaid svg").forEach(s => s.dataset.stale = "")`)
-	must(t, err)
-	press(t, page, "g", "d")
-	waitUntil(t, page, rendered)
-	if bad := evalJSON[[]string](t, page, problems); len(bad) > 0 {
-		t.Errorf("%s after switching to dark: %q", path, bad)
+	if len(paths) == 0 {
+		t.Fatal("no built page has a Mermaid diagram")
+	}
+	for _, path := range paths {
+		t.Run(path, func(t *testing.T) {
+			t.Parallel()
+			page := open(t, path, view{width: 390, online: true})
+			// The controller loads Mermaid once a diagram scrolls into view.
+			must(t, page.Locator("div.mermaid").First().ScrollIntoViewIfNeeded())
+			waitUntil(t, page, mermaidRendered)
+			if problems := evalJSON[[]string](t, page, mermaidProblems); len(problems) > 0 {
+				t.Errorf("light: %q", problems)
+			}
+			light := evalJSON[[]string](t, page, mermaidColors)
+
+			_, err := page.Evaluate(`() => document.querySelectorAll("div.mermaid svg")
+				.forEach(s => s.dataset.stale = "")`)
+			must(t, err)
+			press(t, page, "g", "d")
+			waitUntil(t, page, mermaidRendered)
+			if problems := evalJSON[[]string](t, page, mermaidProblems); len(problems) > 0 {
+				t.Errorf("after switching to dark: %q", problems)
+			}
+			// Mermaid draws an unknown theme name in its default colors.
+			if dark := evalJSON[[]string](t, page, mermaidColors); slices.Equal(light, dark) {
+				t.Errorf("the diagrams have the same colors in both themes: %q", dark)
+			}
+		})
 	}
 }
 
 // TestLazyAssets keeps optional scripts off pages that don't need them.
 func TestLazyAssets(t *testing.T) {
-	script := func(p *builtPage, part string) bool {
-		return len(findAll(p.doc, func(n *html.Node) bool { return n.Data == "script" && strings.Contains(attr(n, "src"), part) })) > 0
-	}
-	runChecks(t, builtPages(t), []pageCheck{
-		{"copy-code loads exactly where code can be copied", func(p *builtPage) error {
-			need := len(findAll(p.doc, func(n *html.Node) bool { return is("", "codeblock")(n) && hasAttr(n, "data-copyable") })) > 0
-			return errorIf(need != script(p, "/js/copy-code."), "has copyable code %t, loads copy-code %t", need, !need)
-		}},
-		{"the Mermaid controller loads exactly where a diagram is", func(p *builtPage) error {
-			need := len(findAll(p.doc, is("div", "mermaid"))) > 0
-			return errorIf(need != script(p, "/js/mermaid."), "has a diagram %t, loads the controller %t", need, !need)
-		}},
+	pages := builtPages(t)
+
+	t.Run("copy-code loads exactly where code can be copied", func(t *testing.T) {
+		for _, page := range pages {
+			copyable := first(page.doc, isCopyableCode) != nil
+			loaded := loadsScript(page, "/js/copy-code.")
+			if copyable != loaded {
+				t.Errorf("%s: has copyable code %t, loads copy-code %t",
+					page.path, copyable, loaded)
+			}
+		}
 	})
+
+	t.Run("the Mermaid controller loads exactly where a diagram is", func(t *testing.T) {
+		for _, page := range pages {
+			hasDiagram := first(page.doc, is("div", "mermaid")) != nil
+			loaded := loadsScript(page, "/js/mermaid.")
+			if hasDiagram != loaded {
+				t.Errorf("%s: has a diagram %t, loads the controller %t",
+					page.path, hasDiagram, loaded)
+			}
+		}
+	})
+}
+
+func isCopyableCode(node *html.Node) bool {
+	return is("", "codeblock")(node) && hasAttr(node, "data-copyable")
+}
+
+// loadsScript reports whether page has a script whose src contains part.
+func loadsScript(page *builtPage, part string) bool {
+	for _, script := range findAll(page.doc, is("script")) {
+		if strings.Contains(attr(script, "src"), part) {
+			return true
+		}
+	}
+	return false
+}
+
+// TestAnalytics runs the page's clock past the delayed load of gtag.
+func TestAnalytics(t *testing.T) {
+	for _, tc := range []struct {
+		doNotTrack string
+		want       bool
+	}{{"0", true}, {"1", false}} {
+		t.Run("doNotTrack="+tc.doNotTrack, func(t *testing.T) {
+			t.Parallel()
+			page := open(t, "/", view{})
+			must(t, page.Clock().Install())
+			must(t, page.AddInitScript(playwright.Script{Content: new(
+				`Object.defineProperty(navigator, "doNotTrack", { value: "` +
+					tc.doNotTrack + `" })`)}))
+			_, err := page.Reload()
+			must(t, err)
+			must(t, page.Clock().RunFor(10_000))
+			loaded := evalJSON[bool](t, page, `() => !!document.querySelector(
+				'script[src^="https://www.googletagmanager.com/gtag/js"]')`)
+			if loaded != tc.want {
+				t.Errorf("gtag loads: %t, want %t", loaded, tc.want)
+			}
+		})
+	}
 }

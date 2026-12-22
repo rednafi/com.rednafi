@@ -56,16 +56,17 @@ function initPalette() {
     }
   }
 
+  // The names section-label.html shows elsewhere.
   const sections = {
     ai: "AI",
     go: "Go",
     javascript: "JavaScript",
     misc: "Misc",
     python: "Python",
-    shards: "Note",
-    system: "Systems",
+    shards: "Shards",
+    system: "System",
     typescript: "TypeScript",
-    zephyr: "Essay"
+    zephyr: "Zephyr"
   }
   const sectionName = (value) =>
     sections[normalizedURL(value).split("/").find(Boolean)] || "Page"

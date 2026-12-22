@@ -21,7 +21,6 @@
       line-height: calc(32px * var(--k));
       letter-spacing: -0.04em;
       text-wrap: pretty;
-      text-decoration: none;
 
       &:visited {
         color: var(--text);
@@ -63,7 +62,6 @@
     display: -webkit-box;
     -webkit-box-orient: vertical;
     -webkit-line-clamp: 2;
-    line-clamp: 2;
     margin: var(--space-3) 0 0;
     max-width: 64ch;
     overflow: hidden;
@@ -175,7 +173,6 @@
     a {
       color: var(--text);
       text-decoration: none;
-      background: none;
 
       &:hover {
         color: var(--link);
@@ -226,7 +223,7 @@
 
 .archive-title {
   color: var(--text);
-  font-size: var(--fs-base);
+  font-size: var(--fs-md);
   font-weight: var(--fw-normal);
   letter-spacing: -0.011em;
   line-height: var(--lh-snug);
@@ -403,6 +400,7 @@
     }
 
     &:hover {
+      border-color: var(--border-strong);
       background-color: var(--surface-2);
     }
 

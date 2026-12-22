@@ -15,7 +15,7 @@
   {{- $paginator := .Paginate $pages }}
   {{- $isFirstPage := eq $paginator.PageNumber 1 }}
   {{- if $isFirstPage }}
-  <header class="home-intro home-hero">
+  <header class="home-intro">
     <section class="hero" aria-labelledby="hero-title">
       <div class="hero__grid">
         <div class="hero__body">
@@ -52,6 +52,19 @@
     {{ partial "post-list.html" (dict "pages" $paginator.Pages "showExcerpt" true) }}
     {{ partial "pagination.html" (dict "paginator" $paginator "archive" $isFirstPage) }}
   </section>
+  {{- /* Every writing section, so the landing pages sit one link from home. */}}
+  {{- $sections := slice }}
+  {{- range site.Params.mainSections | append site.Params.notesSection }}
+  {{- with site.GetPage . }}{{ $sections = $sections | append . }}{{ end }}
+  {{- end }}
+  <nav class="home-topics" aria-labelledby="home-topics-title">
+    <h2 id="home-topics-title" class="home-section-title">Topics</h2>
+    <ul class="post-tags" role="list">
+      {{- range sort $sections "Section" }}
+      <li><a href="{{ .RelPermalink }}">{{ partial "section-label.html" .Section }}</a></li>
+      {{- end }}
+    </ul>
+  </nav>
 </div>
 
 {{- else }}

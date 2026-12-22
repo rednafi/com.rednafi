@@ -2,13 +2,14 @@ SHELL := /usr/bin/env bash
 .SHELLFLAGS := -euo pipefail -c
 MAKEFLAGS += --silent
 
-.PHONY: init check-hugo build prune-pagefind dev test test-snapshots update-snapshots drills snapshot-bin lint format upload-post-image img-upload
+.PHONY: init check-hugo build prune-pagefind dev test test-seo test-snapshots \
+	update-snapshots test-mutations snapshot-bin lint format upload-post-image img-upload
 
 BREW_PACKAGES := go hugo node oxipng
 
 PAGEFIND_VERSION ?= 1.6.0
 PRETTIER_VERSION ?= 3.10.3
-WRANGLER_VERSION ?= latest
+WRANGLER_VERSION ?= 4.176.2
 
 # screenshots render only in this image (linux/amd64, as on CI); keep it on the
 # Playwright version that go.sum pins for playwright-go
@@ -79,20 +80,25 @@ dev:
 test: build
 	go test -count=1 ./...
 
-# style and screenshot snapshots, in the pinned container because text renders
+# the SEO guard alone: the checks that keep every page indexable and findable
+test-seo: build
+	go test -count=1 ./tests -run '^TestSEO'
+
+# screenshot snapshots, in the pinned container because text renders
 # differently per OS; a cross-compiled test binary, so the image needs no Go
-SNAPSHOTS ?= ^(TestStyleSnapshot|TestVisualSnapshot)$$
+SNAPSHOTS ?= ^TestSnapshotScreens$$
 
 test-snapshots: build snapshot-bin
 	$(call run-snapshots,)
 
-# a human runs this after approving a style or screenshot change
+# a human runs this after approving a screenshot change
 update-snapshots: build snapshot-bin
 	$(call run-snapshots,-e UPDATE_GOLDEN=1)
 
-# prove each test catches the deliberate break it guards against
-drills:
-	go run ./scripts/drills
+# prove each test kills the mutants (deliberate breaks) it guards against
+test-mutations:
+	go build -o .cache/mutate ./scripts/mutate
+	exec .cache/mutate
 
 snapshot-bin:
 	mkdir -p $(SNAPSHOT_BIN) .cache/ms-playwright-go
@@ -109,6 +115,7 @@ endef
 
 lint:
 	go vet ./...
+	go tool staticcheck ./...
 	unformatted="$$(gofmt -l scripts tests)"; \
 	if [ -n "$$unformatted" ]; then echo "gofmt needed:"; echo "$$unformatted"; exit 1; fi
 	go run ./scripts/lintcodeblocks --check

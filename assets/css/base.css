@@ -6,7 +6,7 @@
 
 html {
   font-family: var(--font-sans);
-  font-size: calc(16px * var(--k));
+  font-size: var(--fs-md);
   color: var(--text);
   background: var(--bg);
   /* Keep programmatic scrolling immediate so read-aloud tools don't jump back and forth. */
@@ -85,7 +85,7 @@ a {
   transition: color var(--motion-fast);
 
   &:visited {
-    color: var(--visited);
+    color: var(--link);
   }
 }
 
@@ -153,7 +153,7 @@ article p {
 }
 
 /* Tablet: drop side rails so gutters move onto --rail and horizontal rules span full width. */
-@media (641px <= width <= 1023px) {
+@media (640px < width < 1024px) {
   :root {
     --rail: 64px;
   }
@@ -178,7 +178,7 @@ article p {
   position: absolute;
   left: -9999px;
   top: 0;
-  z-index: 100;
+  z-index: var(--z-skip-link);
   padding: var(--space-2) var(--space-4);
   background: var(--bg-2);
   color: var(--link);
@@ -203,21 +203,14 @@ article p {
   border: 0;
 }
 
-/* Default focus ring uses outline so it wraps multi-line links. */
+/* The one focus ring: an outline follows each radius, wraps multi-line links and
+   survives forced colors. */
 :focus-visible {
-  outline: 2px solid var(--accent);
+  outline: 2px solid var(--link);
   outline-offset: 2px;
   border-radius: var(--radius-sm);
 }
 
 main:focus {
   outline: none;
-}
-
-/* Forced colors drops box-shadow focus rings — restore a system outline. */
-@media (forced-colors: active) {
-  :focus-visible {
-    outline: 2px solid Highlight !important;
-    outline-offset: 2px;
-  }
 }

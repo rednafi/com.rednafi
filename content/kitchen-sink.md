@@ -6,13 +6,14 @@ description: >-
     Visual regression fixture that renders every Markdown element the site styles. Not linked
     from anywhere.
 hideRelated: true
-robotsNoIndex: true
+sitemap:
+    disable: true
 build:
     list: never
 ---
 
-<!-- Visual regression fixture for tests/visual_test.go and tests/styles_test.go. Keep the
-content stable: every edit changes the screenshot baselines. -->
+<!-- Visual regression fixture for tests/snapshot_screens_test.go. Keep the content
+stable: every edit changes the screenshot baselines. -->
 
 A paragraph with **bold**, _italic_, `inline code`, a [local link](/archive/), an
 [external link](https://example.com), a [`code link`](/tags/), <kbd>Ctrl</kbd> +

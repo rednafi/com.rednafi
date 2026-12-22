@@ -1,8 +1,10 @@
 {{ printf "<?xml version=\"1.0\" encoding=\"utf-8\" standalone=\"yes\"?>" | safeHTML }}
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
-  {{- /* Each list page appears once, as its page 1. */}}
+  {{- /* The important pages: home, sections, posts, standalone pages and the tags index.
+         Tag pages and paginators stay indexable but are left out; leaving a page out never
+         deindexes it. A page opts out with Hugo's `sitemap: {disable: true}`. */}}
   {{- range .Pages }}
-  {{- if partial "indexable.html" (dict "page" .) }}
+  {{- if and (not .Sitemap.Disable) (ne .Kind "term") }}
   <url>
     <loc>{{ .Permalink }}</loc>
     {{- if not .Lastmod.IsZero }}

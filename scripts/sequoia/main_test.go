@@ -5,200 +5,150 @@ import (
 	"errors"
 	"os"
 	"path/filepath"
+	"slices"
 	"testing"
 )
+
+// The staged copy of every post points ogImage at the site cover.
+const coverLine = `ogImage: "images/home/cover-c28e16237e46.png"` + "\n"
 
 func TestPrepareWorkspaceStagesSiteCoverForSequoiaOnly(t *testing.T) {
 	tempDir := t.TempDir()
 	t.Chdir(tempDir)
-
 	coverPath := filepath.Join(tempDir, "cover.png")
-	coverBytes := []byte("png")
-	if err := os.WriteFile(coverPath, coverBytes, 0o644); err != nil {
-		t.Fatal(err)
-	}
-	if err := os.MkdirAll(filepath.Join(defaultContentDir, "go"), 0o755); err != nil {
-		t.Fatal(err)
-	}
-	rawPost := `---
-title: "Request coalescing with Go singleflight"
-aliases: []
----
-Body.
-`
-	if err := os.WriteFile(filepath.Join(defaultContentDir, "go", "example.md"), []byte(rawPost), 0o644); err != nil {
-		t.Fatal(err)
-	}
-	if err := os.WriteFile("sequoia.json", []byte(`{"contentDir":"old","imagesDir":"static"}`), 0o644); err != nil {
-		t.Fatal(err)
-	}
-	if err := os.WriteFile(".sequoia-state.json", []byte(`{"posts":{}}`), 0o644); err != nil {
-		t.Fatal(err)
-	}
+	mustWriteFile(t, coverPath, "png")
+	postPath := filepath.Join(defaultContentDir, "go", "example.md")
+	rawPost := "---\n" +
+		`title: "Request coalescing with Go singleflight"` + "\n" +
+		"aliases: []\n" +
+		"---\n" +
+		"Body.\n"
+	mustWriteFile(t, postPath, rawPost)
+	mustWriteFile(t, "sequoia.json", `{"contentDir":"old","imagesDir":"static"}`)
+	mustWriteFile(t, ".sequoia-state.json", `{"posts":{}}`)
 
 	stageDir := filepath.Join(tempDir, "stage")
 	if err := prepareWorkspace(stageDir, coverPath); err != nil {
-		t.Fatal(err)
+		t.Fatalf("prepareWorkspace() = %v, want nil", err)
 	}
 
-	stagedPost, err := os.ReadFile(filepath.Join(stageDir, defaultContentDir, "go", "example.md"))
-	if err != nil {
-		t.Fatal(err)
+	wantPost := "---\n" +
+		`title: "Request coalescing with Go singleflight"` + "\n" +
+		coverLine +
+		"aliases: []\n" +
+		"---\n" +
+		"Body.\n"
+	if got := mustReadFile(t, filepath.Join(stageDir, postPath)); got != wantPost {
+		t.Errorf("staged post is\n%s\nwant\n%s", got, wantPost)
 	}
-	wantPost := `---
-title: "Request coalescing with Go singleflight"
-ogImage: "images/home/cover-c28e16237e46.png"
-aliases: []
----
-Body.
-`
-	if string(stagedPost) != wantPost {
-		t.Fatalf("staged content mismatch:\n%s", stagedPost)
-	}
-
-	stagedCover, err := os.ReadFile(filepath.Join(stageDir, filepath.FromSlash(defaultSiteCoverRel)))
-	if err != nil {
-		t.Fatal(err)
-	}
-	if string(stagedCover) != string(coverBytes) {
-		t.Fatalf("staged cover mismatch: %q", stagedCover)
+	stagedCover := filepath.Join(stageDir, filepath.FromSlash(defaultSiteCoverRel))
+	if got := mustReadFile(t, stagedCover); got != "png" {
+		t.Errorf("staged cover is %q, want %q", got, "png")
 	}
 
 	var config map[string]any
-	stagedConfig, err := os.ReadFile(filepath.Join(stageDir, "sequoia.json"))
-	if err != nil {
-		t.Fatal(err)
+	stagedConfig := mustReadFile(t, filepath.Join(stageDir, "sequoia.json"))
+	if err := json.Unmarshal([]byte(stagedConfig), &config); err != nil {
+		t.Fatalf("parse staged sequoia.json: %v", err)
 	}
-	if err := json.Unmarshal(stagedConfig, &config); err != nil {
-		t.Fatal(err)
+	if got := config["contentDir"]; got != defaultContentDir {
+		t.Errorf("staged contentDir is %v, want %q", got, defaultContentDir)
 	}
-	if config["contentDir"] != defaultContentDir {
-		t.Fatalf("contentDir = %v", config["contentDir"])
-	}
-	if config["imagesDir"] != defaultImagesDir {
-		t.Fatalf("imagesDir = %v", config["imagesDir"])
+	if got := config["imagesDir"]; got != defaultImagesDir {
+		t.Errorf("staged imagesDir is %v, want %q", got, defaultImagesDir)
 	}
 
-	rootPost, err := os.ReadFile(filepath.Join(defaultContentDir, "go", "example.md"))
-	if err != nil {
-		t.Fatal(err)
-	}
-	if string(rootPost) != rawPost {
-		t.Fatalf("source content changed:\n%s", rootPost)
+	if got := mustReadFile(t, postPath); got != rawPost {
+		t.Errorf("the source post changed to\n%s\nwant it untouched", got)
 	}
 }
 
 func TestPrepareWorkspaceDoesNotInjectCoverIntoSectionIndexes(t *testing.T) {
 	tempDir := t.TempDir()
 	t.Chdir(tempDir)
-
 	coverPath := filepath.Join(tempDir, "cover.png")
-	if err := os.WriteFile(coverPath, []byte("png"), 0o644); err != nil {
-		t.Fatal(err)
-	}
-	sectionDir := filepath.Join(defaultContentDir, "javascript")
-	if err := os.MkdirAll(sectionDir, 0o755); err != nil {
-		t.Fatal(err)
-	}
-	rawIndex := `---
-title: "JavaScript"
-description: "The JavaScript programming language."
----
-`
-	if err := os.WriteFile(filepath.Join(sectionDir, "_index.md"), []byte(rawIndex), 0o644); err != nil {
-		t.Fatal(err)
-	}
-	if err := os.WriteFile("sequoia.json", []byte(`{"contentDir":"old","imagesDir":"static"}`), 0o644); err != nil {
-		t.Fatal(err)
-	}
+	mustWriteFile(t, coverPath, "png")
+	indexPath := filepath.Join(defaultContentDir, "javascript", "_index.md")
+	rawIndex := "---\n" +
+		`title: "JavaScript"` + "\n" +
+		`description: "The JavaScript programming language."` + "\n" +
+		"---\n"
+	mustWriteFile(t, indexPath, rawIndex)
+	mustWriteFile(t, "sequoia.json", `{"contentDir":"old","imagesDir":"static"}`)
 
 	stageDir := filepath.Join(tempDir, "stage")
 	if err := prepareWorkspace(stageDir, coverPath); err != nil {
-		t.Fatal(err)
+		t.Fatalf("prepareWorkspace() = %v, want nil", err)
 	}
 
-	stagedIndex, err := os.ReadFile(filepath.Join(stageDir, sectionDir, "_index.md"))
-	if err != nil {
-		t.Fatal(err)
-	}
-	if string(stagedIndex) != rawIndex {
-		t.Fatalf("section index should not be changed:\n%s", stagedIndex)
+	if got := mustReadFile(t, filepath.Join(stageDir, indexPath)); got != rawIndex {
+		t.Errorf("staged section index is\n%s\nwant it unchanged", got)
 	}
 }
 
 func TestPrepareWorkspaceStripsEmptyAtURI(t *testing.T) {
 	tempDir := t.TempDir()
 	t.Chdir(tempDir)
-
 	coverPath := filepath.Join(tempDir, "cover.png")
-	if err := os.WriteFile(coverPath, []byte("png"), 0o644); err != nil {
-		t.Fatal(err)
+	mustWriteFile(t, coverPath, "png")
+	mustWriteFile(t, "sequoia.json", `{"contentDir":"old","imagesDir":"static"}`)
+	posts := []struct {
+		name, file, raw, want string
+	}{
+		{
+			name: "an unpublished post drops its empty atUri",
+			file: "new.md",
+			raw: "---\n" +
+				`title: "New post"` + "\n" +
+				"aliases: []\n" +
+				"atprotoPath: /go/new-post/\n" +
+				`atUri: ""` + "\n" +
+				"---\n" +
+				"Body.\n",
+			want: "---\n" +
+				`title: "New post"` + "\n" +
+				coverLine +
+				"aliases: []\n" +
+				"atprotoPath: /go/new-post/\n" +
+				"---\n" +
+				"Body.\n",
+		},
+		{
+			name: "a published post keeps its atUri",
+			file: "published.md",
+			raw: "---\n" +
+				`title: "Published post"` + "\n" +
+				"aliases: []\n" +
+				"atprotoPath: /go/published-post/\n" +
+				`atUri: "at://did:plc:example/site.standard.document/abc"` + "\n" +
+				"---\n" +
+				"Body.\n",
+			want: "---\n" +
+				`title: "Published post"` + "\n" +
+				coverLine +
+				"aliases: []\n" +
+				"atprotoPath: /go/published-post/\n" +
+				`atUri: "at://did:plc:example/site.standard.document/abc"` + "\n" +
+				"---\n" +
+				"Body.\n",
+		},
 	}
-	if err := os.MkdirAll(filepath.Join(defaultContentDir, "go"), 0o755); err != nil {
-		t.Fatal(err)
-	}
-	rawNew := `---
-title: "New post"
-aliases: []
-atprotoPath: /go/new-post/
-atUri: ""
----
-Body.
-`
-	if err := os.WriteFile(filepath.Join(defaultContentDir, "go", "new.md"), []byte(rawNew), 0o644); err != nil {
-		t.Fatal(err)
-	}
-	rawPublished := `---
-title: "Published post"
-aliases: []
-atprotoPath: /go/published-post/
-atUri: "at://did:plc:example/site.standard.document/abc"
----
-Body.
-`
-	if err := os.WriteFile(filepath.Join(defaultContentDir, "go", "published.md"), []byte(rawPublished), 0o644); err != nil {
-		t.Fatal(err)
-	}
-	if err := os.WriteFile("sequoia.json", []byte(`{"contentDir":"old","imagesDir":"static"}`), 0o644); err != nil {
-		t.Fatal(err)
+	for _, post := range posts {
+		mustWriteFile(t, filepath.Join(defaultContentDir, "go", post.file), post.raw)
 	}
 
 	stageDir := filepath.Join(tempDir, "stage")
 	if err := prepareWorkspace(stageDir, coverPath); err != nil {
-		t.Fatal(err)
+		t.Fatalf("prepareWorkspace() = %v, want nil", err)
 	}
 
-	stagedNew, err := os.ReadFile(filepath.Join(stageDir, defaultContentDir, "go", "new.md"))
-	if err != nil {
-		t.Fatal(err)
-	}
-	wantNew := `---
-title: "New post"
-ogImage: "images/home/cover-c28e16237e46.png"
-aliases: []
-atprotoPath: /go/new-post/
----
-Body.
-`
-	if string(stagedNew) != wantNew {
-		t.Fatalf("staged content mismatch:\n%s", stagedNew)
-	}
-
-	stagedPublished, err := os.ReadFile(filepath.Join(stageDir, defaultContentDir, "go", "published.md"))
-	if err != nil {
-		t.Fatal(err)
-	}
-	wantPublished := `---
-title: "Published post"
-ogImage: "images/home/cover-c28e16237e46.png"
-aliases: []
-atprotoPath: /go/published-post/
-atUri: "at://did:plc:example/site.standard.document/abc"
----
-Body.
-`
-	if string(stagedPublished) != wantPublished {
-		t.Fatalf("staged published content mismatch:\n%s", stagedPublished)
+	for _, post := range posts {
+		t.Run(post.name, func(t *testing.T) {
+			staged := filepath.Join(stageDir, defaultContentDir, "go", post.file)
+			if got := mustReadFile(t, staged); got != post.want {
+				t.Errorf("staged %s is\n%s\nwant\n%s", post.file, got, post.want)
+			}
+		})
 	}
 }
 
@@ -216,48 +166,59 @@ func TestOrphanDocumentsOnlyDeletesUnreferencedDuplicates(t *testing.T) {
 		"at://did/site.standard.document/other": true,
 	}
 
-	orphans := orphanDocuments(records, referenced)
+	var got []string
+	for _, orphan := range orphanDocuments(records, referenced) {
+		got = append(got, orphan.URI)
+	}
 
 	want := []string{
 		"at://did/site.standard.document/dupe1",
 		"at://did/site.standard.document/dupe2",
 	}
-	if len(orphans) != len(want) {
-		t.Fatalf("orphans = %v, want %v", orphans, want)
-	}
-	for i, uri := range want {
-		if orphans[i].URI != uri {
-			t.Fatalf("orphans[%d] = %q, want %q", i, orphans[i].URI, uri)
-		}
+	if !slices.Equal(got, want) {
+		t.Errorf("orphanDocuments() URIs are %q, want %q", got, want)
 	}
 }
 
 func TestSyncBackAfterPublishPreservesPartialPublishState(t *testing.T) {
 	tempDir := t.TempDir()
 	t.Chdir(tempDir)
-
 	stageDir := filepath.Join(tempDir, "stage")
 	if err := os.MkdirAll(filepath.Join(stageDir, defaultContentDir), 0o755); err != nil {
 		t.Fatal(err)
 	}
-	stagedState := `{"posts":{"content/go/example.md":{"contentHash":"abc","atUri":"at://example","slug":"example"}}}`
-	if err := os.WriteFile(filepath.Join(stageDir, ".sequoia-state.json"), []byte(stagedState), 0o644); err != nil {
-		t.Fatal(err)
-	}
+	stagedState := `{"posts":{"content/go/example.md":` +
+		`{"contentHash":"abc","atUri":"at://example","slug":"example"}}}`
+	mustWriteFile(t, filepath.Join(stageDir, ".sequoia-state.json"), stagedState)
 
 	publishErr := errors.New("publish failed after partial progress")
-	err := syncBackAfterPublish(stageDir, func() error {
-		return publishErr
-	})
+	err := syncBackAfterPublish(stageDir, func() error { return publishErr })
 	if !errors.Is(err, publishErr) {
-		t.Fatalf("syncBackAfterPublish error = %v, want publish error", err)
+		t.Errorf("syncBackAfterPublish() = %v, want the publish error", err)
 	}
 
-	rootState, err := os.ReadFile(".sequoia-state.json")
+	if got := mustReadFile(t, ".sequoia-state.json"); got != stagedState {
+		t.Errorf("after a failed publish, the root state is\n%s\nwant the staged state\n%s",
+			got, stagedState)
+	}
+}
+
+// mustWriteFile writes content to name, creating its directory.
+func mustWriteFile(t *testing.T, name, content string) {
+	t.Helper()
+	if err := os.MkdirAll(filepath.Dir(name), 0o755); err != nil {
+		t.Fatal(err)
+	}
+	if err := os.WriteFile(name, []byte(content), 0o644); err != nil {
+		t.Fatal(err)
+	}
+}
+
+func mustReadFile(t *testing.T, name string) string {
+	t.Helper()
+	content, err := os.ReadFile(name)
 	if err != nil {
 		t.Fatal(err)
 	}
-	if string(rootState) != stagedState {
-		t.Fatalf("root state was not synced after publish failure:\n%s", rootState)
-	}
+	return string(content)
 }

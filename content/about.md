@@ -1,5 +1,5 @@
 ---
-title: About
+title: About Redowan Delowar
 profilePage: true
 dateCreated: "2023-07-18T15:34:39-04:00"
 hideMeta: true
@@ -10,8 +10,9 @@ description: >-
   Notes on software, distributed systems, testing, and tools.
 ---
 
-Hi, I'm Redowan - also go by "rednafi" on the web. I work with computers. I oscillate
-between product and platform engineering to keep a foot in both user-facing and infra work.
+Hi, I'm Redowan Delowar, also known as "rednafi" on the web. I work with computers. I
+oscillate between product and platform engineering to keep a foot in both user-facing and
+infra work.
 
 I'm keen on building fault-tolerant distributed systems and understanding their fringe
 behaviors at scale. At the same time, I take pride in crafting products people love to use.

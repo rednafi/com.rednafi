@@ -28,7 +28,8 @@ env:
 jobs:
   build-and-deploy:
     runs-on: ubuntu-latest
-    timeout-minutes: 20
+    # the live check alone may retry for 12.5 minutes
+    timeout-minutes: 35
     environment:
       name: github-pages
       url: ${{ steps.deployment.outputs.page_url }}
@@ -36,8 +37,9 @@ jobs:
       - name: Checkout
         uses: actions/checkout@v7
         with:
-          # full history: enableGitInfo derives lastmod from git
-          fetch-depth: 0
+          # the branch head, not the pushed commit: a queued run must start from
+          # the generated changes that the run before it committed
+          ref: ${{ github.ref_name }}
 
       - name: Cache Hugo
         uses: actions/cache@v6
@@ -97,8 +99,47 @@ jobs:
         if: steps.cache-playwright.outputs.cache-hit != 'true'
         run: go run github.com/mxschmitt/playwright-go/cmd/playwright install --with-deps chromium
 
+      # Order: normalize, build and test the site; publish Standard.site records,
+      # which writes atUri values into content/, and commit those at once, so a
+      # later failure cannot lose them; rebuild with them, test that build and
+      # deploy it. Nothing leaves CI before the first round of tests passes.
       - name: Normalize post frontmatter
         run: go run ./scripts/frontmatter
+
+      - name: Check Markdown tabs
+        run: go run ./scripts/lintcodeblocks --check
+
+      - name: Check media URLs
+        run: go run ./scripts/media --check
+
+      - name: Run go fix
+        run: go fix ./...
+
+      # The same build as local: Hugo version check, Hugo, Pagefind, prune.
+      - name: Build site
+        run: make build
+
+      # First gate after the build: an SEO regression stops the run before any
+      # other check, publish or push. See tests/seo_test.go.
+      - name: SEO regression checks
+        run: make -o build test-seo
+
+      - name: Run Go tests
+        run: go test -v -count=1 ./...
+
+      # Same pinned container as local runs, so baselines match byte for byte.
+      # -o build: test the public/ that was built above.
+      - name: Run screenshot snapshots
+        run: make -o build test-snapshots
+
+      - name: Upload snapshot diffs
+        if: failure()
+        uses: actions/upload-artifact@v7
+        with:
+          name: snapshot-diffs
+          path: tests/.visual-out/
+          if-no-files-found: ignore
+          include-hidden-files: true
 
       - name: Cache Standard.site cover
         uses: actions/cache@v6
@@ -128,37 +169,35 @@ jobs:
       - name: Format generated Markdown metadata
         run: npx -y "prettier@${PRETTIER_VERSION}" --write "content/**/*.md"
 
-      - name: Check Markdown tabs
-        run: go run ./scripts/lintcodeblocks --check
-
-      - name: Check post frontmatter
-        run: go run ./scripts/frontmatter --check
-
-      - name: Check media URLs
-        run: go run ./scripts/media --check
-
-      - name: Run go fix
-        run: go fix ./...
-
       - name: Commit generated changes
+        id: generated
         run: |
           if [ -n "$(git status --porcelain -- content .sequoia-state.json scripts tests)" ]; then
             git config user.name "github-actions[bot]"
             git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
             git add content .sequoia-state.json scripts tests
             git commit -m "chore: sync generated changes [skip ci]"
+            tested=$(git rev-parse HEAD)
+            # Another push may have landed since the checkout.
+            git pull --rebase --autostash
             git push
+            # Deploy what was tested here; the other push has its own run.
+            git checkout --detach "${tested}"
+            echo "changed=true" >> "${GITHUB_OUTPUT}"
           else
+            echo "changed=false" >> "${GITHUB_OUTPUT}"
             echo "Generated files are already up to date."
           fi
 
-      - name: Setup Pages
-        id: pages
-        uses: actions/configure-pages@v6
-
-      # The same build as local: Hugo version check, Hugo, Pagefind, prune.
-      - name: Build site
+      # The records changed content/, so the tested public/ is not the one to
+      # deploy: rebuild and test the new build.
+      - name: Rebuild with the generated changes
+        if: steps.generated.outputs.changed == 'true'
         run: make build
+
+      - name: Run the site tests on the build to deploy
+        if: steps.generated.outputs.changed == 'true'
+        run: go test -count=1 ./tests
 
       - name: Check GitHub Pages artifact size
         run: |
@@ -169,21 +208,9 @@ jobs:
             exit 1
           fi
 
-      - name: Run Go tests
-        run: go test -v -count=1 ./...
-
-      # Same pinned container as local runs, so baselines match byte for byte.
-      # -o build: test the public/ that was built and size-checked above.
-      - name: Run style and screenshot snapshots
-        run: make -o build test-snapshots
-
-      - name: Upload snapshot diffs
-        if: failure()
-        uses: actions/upload-artifact@v7
-        with:
-          name: snapshot-diffs
-          path: tests/.visual-out/
-          if-no-files-found: ignore
+      - name: Setup Pages
+        id: pages
+        uses: actions/configure-pages@v6
 
       - name: Upload artifact
         uses: actions/upload-pages-artifact@v5
@@ -194,3 +221,18 @@ jobs:
       - name: Deploy to GitHub Pages
         id: deployment
         uses: actions/deploy-pages@v5
+
+      # What the host serves: status codes, X-Robots-Tag and robots meta on the
+      # live hubs and a sample of posts, and that it serves this build. The CDN
+      # caches for max-age=600 and ignores query strings, so the attempts span
+      # 750s: a stale copy cannot outlast them, and it never passes, since the
+      # check compares each body with public/.
+      - name: Live SEO check
+        env:
+          SEO_LIVE_URL: https://rednafi.com
+        run: |
+          for attempt in 1 2 3 4 5 6; do
+            go test -count=1 ./tests -run '^TestSEOLive$' && exit 0
+            [ "$attempt" -lt 6 ] && sleep 150
+          done
+          exit 1

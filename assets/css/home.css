@@ -7,7 +7,7 @@
     margin-top: calc(-1 * var(--content-top-band));
   }
 
-  @media (width <= 1023px) {
+  @media (width < 1024px) {
     margin-inline: 0;
   }
 
@@ -27,7 +27,7 @@
   padding-inline: var(--hero-gutter);
   border-bottom: 1px solid var(--border);
 
-  @media (width <= 1023px) {
+  @media (width < 1024px) {
     padding-inline: 0;
   }
 }
@@ -43,7 +43,7 @@
     column-gap: calc(var(--hero-gutter) + var(--space-3));
   }
 
-  @media (width <= 1023px) {
+  @media (width < 1024px) {
     grid-template-columns: 1fr;
     gap: 0;
     padding-block: var(--space-10);
@@ -59,7 +59,7 @@
   align-self: center;
   min-width: 0;
 
-  @media (width <= 1023px) {
+  @media (width < 1024px) {
     max-width: 680px;
   }
 }
@@ -69,7 +69,7 @@
   flex-direction: column;
   gap: var(--space-6);
 
-  @media (width <= 1023px) {
+  @media (width < 1024px) {
     gap: var(--space-5);
   }
 }
@@ -92,7 +92,7 @@
     }
   }
 
-  @media (width <= 1023px) {
+  @media (width < 1024px) {
     font-size: clamp(54px, 9cqw, 72px);
   }
 
@@ -129,12 +129,14 @@
     gap: var(--space-2);
   }
 
-  @media (width <= 1023px) {
+  @media (width < 1024px) {
     margin-bottom: var(--space-10);
   }
 
+  /* No art below it on phones; the grid's padding alone closes the hero. */
   @media (width <= 640px) {
     width: 100%;
+    margin-bottom: 0;
     display: grid;
     grid-template-columns: repeat(2, minmax(0, 1fr));
     gap: var(--space-2);
@@ -228,6 +230,11 @@
     width: calc(100% + 2 * var(--hero-gutter));
     margin-inline-start: calc(-1 * var(--hero-gutter));
   }
+
+  /* On phones the art would take most of the first screen before any writing. */
+  @media (width <= 640px) {
+    display: none;
+  }
 }
 
 .hero__art-stage {
@@ -245,10 +252,6 @@
     flex: 1;
     min-height: clamp(400px, 46vh, 500px);
     aspect-ratio: auto;
-  }
-
-  @media (width <= 640px) {
-    aspect-ratio: 4 / 3;
   }
 }
 
@@ -388,7 +391,16 @@
   }
 }
 
-/* 404 "Recent posts" label; its type is shared with .related-posts h2 in prose.css. */
+/* Section links under the home stream, in the article tag-chip style. */
+.home-topics {
+  margin-top: var(--space-10);
+
+  .post-tags {
+    margin-top: 0;
+  }
+}
+
+/* The home "Topics" and 404 "Recent posts" labels; their type is shared with .related-posts h2 in prose.css. */
 .home-section-title {
   margin: 0 0 var(--space-6);
 }

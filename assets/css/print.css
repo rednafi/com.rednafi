@@ -1,10 +1,3 @@
-html,
-body {
-  color-scheme: light !important;
-  color: #171717 !important;
-  background: #fafafa !important;
-}
-
 .site-header::after,
 main::after {
   display: none !important;
@@ -17,7 +10,6 @@ main::after {
   .breadcrumbs,
   .post-tags,
   .related-posts,
-  .post-ornament,
   .pagination,
   .skip-link,
   .copy-code,
@@ -33,6 +25,11 @@ body {
 :is(pre, code, table) {
   color: inherit !important;
   background: transparent !important;
+}
+
+/* A diagram drawn for the dark theme is pale; flip it for white paper. */
+[data-theme="dark"] div.mermaid svg {
+  filter: invert(1) hue-rotate(180deg);
 }
 
 a {

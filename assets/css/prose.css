@@ -110,8 +110,8 @@
   h4 {
     font-family: var(--font-mono);
     font-size: var(--fs-h4);
-    font-weight: 450;
-    line-height: 1.1;
+    font-weight: var(--fw-display);
+    line-height: var(--lh-display);
     letter-spacing: 0.1em;
   }
 
@@ -159,7 +159,7 @@
     -webkit-box-decoration-break: clone;
     box-decoration-break: clone;
     transition:
-      background-size 0.25s var(--ease-out),
+      background-size var(--motion),
       color var(--motion-fast);
 
     &:hover {
@@ -185,10 +185,6 @@
 }
 
 article {
-  li a {
-    text-decoration: none;
-  }
-
   :is(img, video, iframe) {
     display: block;
     margin: 0 auto;
@@ -212,26 +208,26 @@ article {
   opacity: 0;
   transition: opacity var(--motion-fast);
 
-  &:focus {
+  /* :where() adds no specificity, so the rule below wins on the link itself. */
+  :where(h2, h3, h4, h5, h6):hover & {
     opacity: var(--op-faint);
   }
 
-  &:hover {
+  &:is(:hover, :focus-visible) {
     opacity: 1;
   }
 }
 
-:is(h2, h3, h4, h5, h6):hover .anchor {
-  opacity: var(--op-faint);
-}
-
-/* Snappier mobile taps without the 300ms delay or default flash. */
+/* No double-tap zoom or tap flash on controls. */
 :is(
   .site-title,
   .site-nav a,
   .site-menu a,
   .nav-toggle,
   .theme-toggle,
+  .theme-flip,
+  .command-trigger,
+  .command-palette__close,
   .hero__cta,
   .connect-icons a,
   .pagination a,
@@ -252,7 +248,6 @@ article {
 
 /* Inline code: borderless chip tinted from --text, so it sits on any surface (page, alert, table). */
 code {
-  font-size: var(--fs-code);
   background-color: color-mix(in srgb, var(--text) 7%, transparent);
   padding: 0.12em 0.34em;
   border-radius: var(--radius-sm);
@@ -267,9 +262,9 @@ a code {
 }
 
 pre {
-  background-color: var(--code-bg);
+  background-color: var(--surface);
   padding: var(--pre-pad) 0;
-  font-size: calc(16px * var(--k));
+  font-size: var(--fs-md);
   line-height: calc(24px * var(--k));
   margin: var(--article-gap) 0;
   max-width: 100%;
@@ -280,7 +275,6 @@ pre {
 
   code {
     padding: 0;
-    font-size: var(--fs-code);
     line-height: var(--lh-code);
     font-feature-settings: "liga" 0;
     background: none;
@@ -313,23 +307,23 @@ kbd {
 }
 
 /* Slim horizontal scrollbar for scrollable prose containers. */
-:is(pre, .mermaid, .table-scroll) {
+:is(pre, div.mermaid, .table-scroll) {
   scrollbar-width: thin;
 }
 
 @supports not (scrollbar-color: auto) {
-  :is(pre, .mermaid, .table-scroll) {
+  :is(pre, div.mermaid, .table-scroll) {
     scrollbar-width: auto;
   }
 
   pre::-webkit-scrollbar,
-  .mermaid::-webkit-scrollbar,
+  div.mermaid::-webkit-scrollbar,
   .table-scroll::-webkit-scrollbar {
     height: 8px;
   }
 
   pre::-webkit-scrollbar-thumb,
-  .mermaid::-webkit-scrollbar-thumb,
+  div.mermaid::-webkit-scrollbar-thumb,
   .table-scroll::-webkit-scrollbar-thumb {
     border-width: 1px;
   }
@@ -375,7 +369,6 @@ kbd {
   position: absolute;
   top: var(--space-2);
   right: var(--space-2);
-  z-index: 1;
   display: inline-flex;
   align-items: center;
   justify-content: center;
@@ -383,22 +376,16 @@ kbd {
   height: 32px;
   padding: 0;
   color: var(--faint);
-  background-color: var(--code-bg);
+  background-color: var(--surface);
   border: 1px solid var(--border);
   border-radius: var(--radius);
   cursor: pointer;
   transition: var(--transition-control);
 
-  &:hover {
+  &:is(:hover, :focus-visible) {
     color: var(--text);
     border-color: var(--border-strong);
     background-color: var(--surface-2);
-  }
-
-  &:focus-visible {
-    outline: none;
-    color: var(--text);
-    box-shadow: var(--ring);
   }
 
   @media (hover: hover) {
@@ -414,6 +401,11 @@ kbd {
     &.copied {
       opacity: 1;
     }
+  }
+
+  /* Phones pad code by 16px; the button rises to clear the second line. */
+  @media (width <= 640px) {
+    top: var(--space-1);
   }
 
   &.copied {
@@ -438,7 +430,8 @@ kbd {
   display: none;
 }
 
-.mermaid {
+/* Mermaid's own <svg> has the class too. */
+div.mermaid {
   margin: var(--article-gap) 0;
   padding: var(--pre-pad);
   background: var(--bg-2);
@@ -456,13 +449,12 @@ kbd {
 }
 
 /* Smooth theme transitions on prose containers. */
-:is(pre, code, blockquote, .alert, .mermaid, table, table th, table td) {
+:is(pre, code, blockquote, .alert, div.mermaid, table, table th, table td) {
   transition:
     background-color var(--motion),
     border-color var(--motion);
 }
 
-/* Alerts (Geist Notes) & blockquotes */
 /* Alerts: quiet card; the variant colour lives in a faint tint, the hairline and the label. */
 .alert {
   --note-title: var(--text);
@@ -502,7 +494,7 @@ kbd {
 
   pre {
     color: var(--text);
-    background-color: color-mix(in srgb, var(--code-bg) 88%, var(--note-bg));
+    background-color: color-mix(in srgb, var(--surface) 88%, var(--note-bg));
   }
 }
 
@@ -519,10 +511,6 @@ kbd {
   line-height: var(--lh-ui);
   color: var(--note-title);
 
-  &:first-child {
-    margin-top: 0;
-  }
-
   &::before {
     content: "";
     display: inline-block;
@@ -530,14 +518,12 @@ kbd {
     height: 1em;
     flex: 0 0 1em;
     background-color: currentColor;
-    -webkit-mask: var(--note-icon) center / 100% 100% no-repeat;
     mask: var(--note-icon) center / 100% 100% no-repeat;
   }
 }
 
 .alert-note {
   --note-title: var(--blue-900);
-  --note-icon: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Ccircle cx='12' cy='12' r='10'/%3E%3Cpath d='M12 16v-4'/%3E%3Cpath d='M12 8h.01'/%3E%3C/svg%3E");
 }
 
 .alert-tip {
@@ -619,7 +605,7 @@ table {
   font-variant-numeric: tabular-nums;
 
   thead th {
-    background-color: var(--code-bg);
+    background-color: var(--surface);
     border-bottom: 1px solid var(--border-strong);
     text-align: start;
     font-weight: var(--fw-semibold);
@@ -685,30 +671,17 @@ table {
   }
 }
 
-/* Dividers, related posts, discussion backlinks */
-.post-ornament {
-  display: flex;
-  align-items: center;
-  gap: var(--space-4);
-  margin: var(--space-8) 0;
-  color: var(--faint);
-  font-size: var(--fs-h2);
+/* Related posts and discussion backlinks. The tags' hairline is the one divider after
+   the content; without tags, the first block after the article draws it. */
+.article-page > article + :is(.discussion-links, .related-posts) {
+  margin-top: var(--space-10);
+}
 
-  &::before,
-  &::after {
-    content: "";
-    flex: 1;
-    height: 1px;
-    background: linear-gradient(to var(--dir), var(--border), transparent);
-  }
-
-  &::before {
-    --dir: left;
-  }
-
-  &::after {
-    --dir: right;
-  }
+.article-page
+  > article:not(:has(.article-footer))
+  + :is(.discussion-links, .related-posts) {
+  padding-top: var(--space-6);
+  border-top: 1px solid var(--border);
 }
 
 hr {
@@ -719,7 +692,7 @@ hr {
   background: var(--border);
 }
 
-/* One quiet label style: related/discussion headings and the 404 "Recent posts". */
+/* One quiet label style: related/discussion headings and the home and 404 lists. */
 :is(.related-posts h2, .discussion-links h2, .home-section-title) {
   color: var(--muted);
   font-size: var(--fs-2xs);
@@ -796,10 +769,9 @@ summary {
     width: 1rem;
     height: 1rem;
     background-color: var(--faint);
-    -webkit-mask: var(--chevron-right) center / contain no-repeat;
     mask: var(--chevron-right) center / contain no-repeat;
     transition:
-      rotate var(--motion),
+      rotate var(--motion-fast),
       background-color var(--motion-fast);
   }
 
@@ -855,13 +827,13 @@ details {
   & > summary {
     min-height: 40px;
     font-size: var(--fs-sm);
+    line-height: var(--lh-compact);
+    background-color: transparent;
 
     /* Touch widths: a 44px target, like the other controls. */
     @media (width < 1024px) {
       min-height: 44px;
     }
-    line-height: var(--lh-compact);
-    background-color: transparent;
 
     &:hover {
       border-color: var(--border);
@@ -913,10 +885,4 @@ details {
       color: var(--link);
     }
   }
-}
-
-/* Shared Geist accent box-shadow focus ring for prose/list controls. */
-:is(.table-scroll, .pagination a, .post-tags a, summary):focus-visible {
-  outline: none;
-  box-shadow: var(--ring);
 }

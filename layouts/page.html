@@ -18,7 +18,7 @@
     {{- /* The author leads; each .post-meta-item draws the "·" before it (prose.css). */}}
     <a class="post-meta-author" href="/about/" rel="author">{{ site.Params.author }}</a>
     <time class="post-meta-item" datetime="{{ .Date.Format "2006-01-02" }}">{{ .Date | time.Format ":date_long" }}</time>
-    <span class="post-meta-item post-meta-reading">{{ .ReadingTime }} min read</span>
+    <span class="post-meta-item">{{ .ReadingTime }} min read</span>
   </div>
   {{- end }}
   {{- if and .Section (findRE "<li>" .TableOfContents) }}
@@ -53,10 +53,6 @@
     {{- $sectionPages := where site.RegularPages "Section" .Section }}
     {{- $related = $sectionPages | complement (slice .) | first 5 }}
   {{- end }}
-{{- end }}
-
-{{- if or .Params.discussions $related }}
-<div class="post-ornament" aria-hidden="true">&sect;</div>
 {{- end }}
 
 {{ partial "discussion_links.html" . }}

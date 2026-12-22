@@ -1,20 +1,19 @@
 baseURL: "https://rednafi.com"
 locale: en
 title: Redowan's Reflections
-pluralizelisttitles: false
+pluralizeListTitles: false
 
 enableRobotsTXT: true
-enableGitInfo: true
 
 # Local and CI builds must use the same Hugo; update-deps bumps both.
 module:
   hugoVersion:
     min: "0.172.4"
 
+# No :git: a bulk edit would stamp every page as modified that day.
 frontmatter:
   lastmod:
     - lastmod
-    - :git
     - date
 
 taxonomies:

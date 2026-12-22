@@ -2,7 +2,6 @@ package site_test
 
 import (
 	"encoding/xml"
-	"errors"
 	"fmt"
 	"slices"
 	"strings"
@@ -36,18 +35,20 @@ type feedItem struct {
 	Content     string `xml:"http://purl.org/rss/1.0/modules/content/ encoded"`
 }
 
+func isFeedFile(name string) bool { return name == "index.xml" }
+
 // parseFeeds parses every index.xml in public/ once.
 var parseFeeds = sync.OnceValues(func() ([]*rssFeed, error) {
-	var out []*rssFeed
-	err := walkPublic(func(name string) bool { return name == "index.xml" }, func(file string, b []byte) error {
-		f := &rssFeed{path: file}
-		out = append(out, f)
-		if err := xml.Unmarshal(b, f); err != nil {
+	var feeds []*rssFeed
+	err := walkPublic(isFeedFile, func(file string, content []byte) error {
+		feed := &rssFeed{path: file}
+		if err := xml.Unmarshal(content, feed); err != nil {
 			return fmt.Errorf("parse %s: %w", file, err)
 		}
+		feeds = append(feeds, feed)
 		return nil
 	})
-	return out, err
+	return feeds, err
 })
 
 // feeds returns every RSS feed in public/ and stops the test if there is none.
@@ -62,84 +63,126 @@ func feeds(t *testing.T) []*rssFeed {
 
 func TestFeeds(t *testing.T) {
 	all := feeds(t)
-	var failures []string
-	for _, f := range all {
-		if err := checkFeed(f); err != nil {
-			failures = append(failures, f.path+": "+err.Error())
-		}
-	}
-	report(t, len(all), failures)
-}
 
-func checkFeed(f *rssFeed) error {
-	c := f.Channel
-	if len(c.AtomLinks) != 1 || c.AtomLinks[0].Rel != "self" || c.AtomLinks[0].Href != siteURL+f.path {
-		return fmt.Errorf("atom self link %v, want %s", c.AtomLinks, siteURL+f.path)
-	}
-	if _, err := time.Parse(time.RFC1123Z, c.LastBuildDate); err != nil {
-		return fmt.Errorf("lastBuildDate: %w", err)
-	}
-	if len(c.Items) == 0 {
-		return errors.New("no items")
-	}
-	guids := map[string]bool{}
-	var prev time.Time
-	for _, it := range c.Items {
-		file, _, ok := resolve("/", it.Link)
-		date, err := time.Parse(time.RFC1123Z, it.PubDate)
-		switch {
-		case it.Title == "" || strings.TrimSpace(it.Description) == "":
-			return fmt.Errorf("item %s has no title or description", it.Link)
-		case !strings.HasPrefix(it.Link, siteURL+"/") || !ok || !publicExists(file):
-			return fmt.Errorf("item link %q is not a built page", it.Link)
-		case it.GUID == "" || guids[it.GUID]:
-			return fmt.Errorf("item guid %q is empty or repeated", it.GUID)
-		case err != nil:
-			return fmt.Errorf("item %s pubDate: %w", it.Link, err)
-		case !prev.IsZero() && date.After(prev):
-			return fmt.Errorf("item %s is newer than the one above it", it.Link)
+	t.Run("every section has a feed", func(t *testing.T) {
+		for _, section := range siteSections(t) {
+			if !publicExists(section + "/index.xml") {
+				t.Errorf("/%s/ has no index.xml feed", section)
+			}
 		}
-		guids[it.GUID], prev = true, date
-	}
-	return nil
+	})
+
+	t.Run("each feed links itself and has a build date", func(t *testing.T) {
+		for _, feed := range all {
+			selfURL := siteURL + feed.path
+			atomLinks := feed.Channel.AtomLinks
+			isSelf := len(atomLinks) == 1 && atomLinks[0].Rel == "self" &&
+				atomLinks[0].Href == selfURL
+			if !isSelf {
+				t.Errorf("%s: atom links are %v, want one self link to %s",
+					feed.path, atomLinks, selfURL)
+			}
+			if _, err := time.Parse(time.RFC1123Z, feed.Channel.LastBuildDate); err != nil {
+				t.Errorf("%s: lastBuildDate: %v", feed.path, err)
+			}
+		}
+	})
+
+	t.Run("items are complete and link built pages", func(t *testing.T) {
+		for _, feed := range all {
+			if len(feed.Channel.Items) == 0 {
+				t.Errorf("%s: no items", feed.path)
+			}
+			guids := map[string]bool{}
+			for _, item := range feed.Channel.Items {
+				if item.Title == "" || strings.TrimSpace(item.Description) == "" {
+					t.Errorf("%s: item %s has no title or description",
+						feed.path, item.Link)
+				}
+				onSite := strings.HasPrefix(item.Link, siteURL+"/")
+				if !onSite || !builtTarget("/", item.Link) {
+					t.Errorf("%s: item link %q is not a built page", feed.path, item.Link)
+				}
+				if item.GUID == "" || guids[item.GUID] {
+					t.Errorf("%s: item guid %q is empty or repeated", feed.path, item.GUID)
+				}
+				guids[item.GUID] = true
+			}
+		}
+	})
+
+	t.Run("items are dated newest first", func(t *testing.T) {
+		for _, feed := range all {
+			var previous time.Time
+			for _, item := range feed.Channel.Items {
+				published, err := time.Parse(time.RFC1123Z, item.PubDate)
+				if err != nil {
+					t.Errorf("%s: item %s pubDate: %v", feed.path, item.Link, err)
+					continue
+				}
+				if !previous.IsZero() && published.After(previous) {
+					t.Errorf("%s: item %s is newer than the one above it",
+						feed.path, item.Link)
+				}
+				previous = published
+			}
+		}
+	})
 }
 
 func TestHomeFeed(t *testing.T) {
 	all := feeds(t)
-	i := slices.IndexFunc(all, func(f *rssFeed) bool { return f.path == "/index.xml" })
-	if i < 0 {
+	index := slices.IndexFunc(all, func(feed *rssFeed) bool {
+		return feed.path == "/index.xml"
+	})
+	if index < 0 {
 		t.Fatal("no /index.xml")
 	}
-	feed := all[i]
+	feed := all[index]
 	home := pageAt(t, "/")
-	var items []string
-	for _, it := range feed.Channel.Items {
-		items = append(items, it.Link)
-	}
-	if d := diff(homePosts(home), items); d != "" {
-		t.Errorf("feed items differ from the home page 1 posts:\n%s", d)
-	}
-	if got, want := feed.Channel.ImageURL, meta(home.doc, "og:image"); got != want {
-		t.Errorf("feed image %q, want home og:image %q", got, want)
-	}
 
-	for _, it := range feed.Channel.Items {
-		file, _, _ := resolve("/", it.Link)
-		body := findAll(pageAt(t, urlPath(file)).doc, is("div", "article-content"))
-		if len(body) != 1 {
-			t.Errorf("%s: %d .article-content elements, want 1", it.Link, len(body))
-			continue
+	t.Run("items are the home page posts", func(t *testing.T) {
+		var items []string
+		for _, item := range feed.Channel.Items {
+			items = append(items, item.Link)
 		}
-		div := &html.Node{Type: html.ElementNode, Data: "div", DataAtom: atom.Div}
-		nodes, err := html.ParseFragment(strings.NewReader(it.Content), div)
-		must(t, err)
-		for _, n := range nodes {
-			div.AppendChild(n)
+		if posts := homePosts(home); !slices.Equal(items, posts) {
+			t.Errorf("feed items are\n%q\nwant the home page 1 posts\n%q", items, posts)
 		}
-		if d := diff(summarize(body[0]), summarize(div)); d != "" {
-			t.Errorf("%s: content:encoded differs from the article:\n%s", it.Link, d)
+	})
+
+	t.Run("the image is the home social card", func(t *testing.T) {
+		if got, want := feed.Channel.ImageURL, meta(home.doc, "og:image"); got != want {
+			t.Errorf("feed image is %q, want the home og:image %q", got, want)
 		}
-	}
+	})
+
+	t.Run("items carry the full article", func(t *testing.T) {
+		for _, item := range feed.Channel.Items {
+			file, _, _ := resolve("/", item.Link)
+			bodies := findAll(pageAt(t, urlPath(file)).doc, is("div", "article-content"))
+			if len(bodies) != 1 {
+				t.Errorf("%s: %d .article-content elements, want 1", item.Link, len(bodies))
+				continue
+			}
+			want := summarize(bodies[0])
+			got := summarize(parseFragment(t, item.Content))
+			for _, part := range []struct {
+				name      string
+				got, want []string
+			}{
+				{"words", got.Words, want.Words},
+				{"links", got.Links, want.Links},
+				{"images", got.Images, want.Images},
+			} {
+				if index, differs := firstDifference(part.got, part.want); differs {
+					t.Errorf("%s: content:encoded %s differ from the article "+
+						"from index %d:\ngot  %q\nwant %q", item.Link, part.name, index,
+						window(part.got, index), window(part.want, index))
+				}
+			}
+		}
+	})
 }
 
 // contentSummary is what a feed reader shows: the words, where links go and
@@ -147,27 +190,46 @@ func TestHomeFeed(t *testing.T) {
 type contentSummary struct{ Words, Links, Images []string }
 
 func summarize(root *html.Node) contentSummary {
-	var s contentSummary
-	for n := range root.Descendants() {
+	var summary contentSummary
+	for node := range root.Descendants() {
 		switch {
-		case n.Type == html.TextNode && !insideAny(n, "script", "style", "template"):
-			s.Words = append(s.Words, strings.Fields(n.Data)...)
-		case is("a")(n):
-			s.Links = append(s.Links, strings.TrimPrefix(attr(n, "href"), siteURL))
-		case is("img")(n):
-			s.Images = append(s.Images, strings.TrimPrefix(attr(n, "src"), siteURL))
+		case node.Type == html.TextNode && !insideAny(node, "script", "style", "template"):
+			summary.Words = append(summary.Words, strings.Fields(node.Data)...)
+		case is("a")(node):
+			href := strings.TrimPrefix(attr(node, "href"), siteURL)
+			summary.Links = append(summary.Links, href)
+		case is("img")(node):
+			src := strings.TrimPrefix(attr(node, "src"), siteURL)
+			summary.Images = append(summary.Images, src)
 		}
 	}
-	return s
+	return summary
 }
 
-// homePosts returns the absolute URL of every post the home page lists.
-func homePosts(home *builtPage) []string {
-	var posts []string
-	for _, a := range findAll(home.doc, is("a")) {
-		if is("article", "post")(a.Parent) && insideAny(a, "main") {
-			posts = append(posts, siteURL+attr(a, "href"))
+// parseFragment parses an HTML fragment into a <div>.
+func parseFragment(t *testing.T, fragment string) *html.Node {
+	t.Helper()
+	div := &html.Node{Type: html.ElementNode, Data: "div", DataAtom: atom.Div}
+	nodes, err := html.ParseFragment(strings.NewReader(fragment), div)
+	must(t, err)
+	for _, node := range nodes {
+		div.AppendChild(node)
+	}
+	return div
+}
+
+// firstDifference returns the first index where got and want differ.
+func firstDifference(got, want []string) (index int, differs bool) {
+	for index = 0; index < min(len(got), len(want)); index++ {
+		if got[index] != want[index] {
+			return index, true
 		}
 	}
-	return posts
+	return index, len(got) != len(want)
+}
+
+// window returns up to five values from index on, so a long list does not
+// flood the failure.
+func window(values []string, index int) []string {
+	return values[min(index, len(values)):min(index+5, len(values))]
 }
