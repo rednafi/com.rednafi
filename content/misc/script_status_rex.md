@@ -13,7 +13,7 @@ discussions: []
 mermaid: false
 type_label: ""
 atprotoPath: /misc/script-status-rex/
-atUri: ""
+atUri: "at://did:plc:fgtm2c26vfcj74rfmeggbyqj/site.standard.document/3n5essbeb5v26"
 ---
 
 Since October, I've been using [Rex] as my primary terminal emulator. When I have a
