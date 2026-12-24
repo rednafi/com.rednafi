@@ -21,11 +21,11 @@ long-running script that I need to tail, I add a `--rex` flag to it. The flag ma
 script run in its own tab and show its progress on the tab's icon. I don't remember where I
 learned this trick, but I've found it very useful.
 
-For example, I have a script called `linkrot.py` that finds dead links on this blog:
+For example, I have a script called `linkrot.py` that finds dead links on this blog. It:
 
-- It reads the Markdown files in the `content` directory.
-- It makes a request to every link in them.
-- It prints the links that are dead.
+- reads the Markdown files in the `content` directory
+- makes a request to every link in them
+- prints the dead ones
 
 It takes roughly three minutes, so I like to tail it in a separate tab in Rex:
 
@@ -36,17 +36,20 @@ uv run linkrot.py content --rex
 ![linkrot opens in its own tab, and the tab's icon fills up while I use the shell][image_1]
 
 The script runs in a background tab named `linkrot` while I stay in my shell. The icon of
-that tab is a small pie that fills up as the links get checked. I can open the tab whenever
-I want to see the output, and I can even close Rex's window without stopping the script. I
-think this is worth doing for any script that runs long enough to make you wonder if it's
-still working.
+that tab is a small pie that fills up as the links get checked.
+
+I can open the tab whenever I want to see the output, and I can even close Rex's window
+without stopping the script. I think this is worth doing for any script that runs long
+enough to make you wonder if it's still working.
 
 ## Reporting progress
 
 Rex can't tell how far along a script is unless the script reports it. The script does that
 with an escape sequence called [OSC 7501], which was designed by the Rex team. The script
 writes a few bytes to the terminal to say what it's doing, and the terminal decides how to
-show that. You can try it without a script by pasting this into a new Rex tab:
+show that.
+
+You can try it without a script by pasting this into a new Rex tab:
 
 ```sh
 printf '\e]7501;state=working:progress=41\a'; sleep 5
@@ -57,11 +60,10 @@ printf '\e]7501;state=working:progress=41\a'; sleep 5
 You won't see any output in the terminal, because the sequence only turns the tab's icon
 into a pie that's 41% full. Here's what each part of it means:
 
-- `\e]7501;` starts the sequence and `\a` ends it. The number tells the terminal that this
-  is a status report.
-- `state` says what the program is doing, and it's the only field that's required. It can be
-  `idle`, `working`, `blocked`, `done`, or `error`.
-- `progress` is a percentage from 0 to 100, which is what the pie shows.
+- `\e]7501;` starts the sequence and marks it as a status report, and `\a` ends it
+- `state` is the only required field and says what the program is doing: `idle`, `working`,
+  `blocked`, `done`, or `error`
+- `progress` is a percentage from 0 to 100, which is what the pie shows
 
 Rex can clear the `working` state as soon as your prompt is back, so the `sleep` keeps the
 command running long enough for you to see the icon.
@@ -84,10 +86,10 @@ OSC 7501 spec requires it.
 
 The state that the script reports depends on how the run is going:
 
-- `working` after each request, together with the current percentage.
-- `done` once it has checked every link.
-- `error` if it raises an exception, with the text of the exception as the message.
-- `idle` if I stop it with Ctrl+C.
+- `working` after each request, together with the current percentage
+- `done` once it has checked every link
+- `error` if it raises an exception, with the text of the exception as the message
+- `idle` if I stop it with Ctrl+C
 
 It's easy to miss a script that crashes in a background tab. Rex's sidebar has an Activity
 view that helps with this. It groups programs by their state, and the ones that report
@@ -124,11 +126,11 @@ def open_rex_tab(root: Path) -> None:
 
 Here's what each part of the command does:
 
-- `rex window new linkrot` opens a new tab named `linkrot`. The `rex` command calls a tab a
-  window.
-- `--focus=false` keeps me in the tab that I'm already in.
-- `--keep-open` leaves the output on the screen after the script exits.
-- `--status` goes to the second copy of the script and makes it print the escape sequence.
+- `rex window new linkrot` opens a new tab named `linkrot`, since the `rex` command calls a
+  tab a window
+- `--focus=false` keeps me in the tab that I'm already in
+- `--keep-open` leaves the output on the screen after the script exits
+- `--status` goes to the second copy of the script and makes it print the escape sequence
 
 ## Detaching and reattaching
 
