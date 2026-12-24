@@ -1477,9 +1477,9 @@
       "slug": "agent-reconciliation-loop"
     },
     "content/misc/script_status_rex.md": {
-      "contentHash": "e8ad7f4fb446c055d8e349670650b92d2cb3abd4d83b9df4049fd9603aad790e",
+      "contentHash": "5d88913936131f792a529f3cc7e70a7fef9692bbd847d61da206ce2169a31925",
       "atUri": "at://did:plc:fgtm2c26vfcj74rfmeggbyqj/site.standard.document/3n5essbeb5v26",
-      "lastPublished": "2026-12-24T00:21:31.599Z",
+      "lastPublished": "2026-12-24T00:41:23.072Z",
       "slug": "script-status-rex"
     }
   },
