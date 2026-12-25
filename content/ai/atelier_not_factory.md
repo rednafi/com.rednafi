@@ -17,6 +17,8 @@ atprotoPath: /ai/atelier-not-factory/
 atUri: "at://did:plc:fgtm2c26vfcj74rfmeggbyqj/site.standard.document/3n5je2tgw7726"
 ---
 
+![A wooden workbench with hand tools laid out on it, in front of old machines in a vaulted underground room][image_8]
+
 Lately I've been reading a lot about software factories, mostly to understand what the hype
 is about and what I'm missing. So far I've been through:
 
@@ -339,6 +341,12 @@ forth on a plan or reading more blobs of slop from the agents.
 
 [reification]:
     https://en.wikipedia.org/wiki/Reification_(fallacy)
+
+<!-- a workbench in front of old machines -->
+[image_8]:
+    https://blob.rednafi.com/ai/atelier-not-factory/workbench-ae44e1bd8b17.webp
+
+<!-- image_8: Photo by Peter Herrmann on Unsplash: https://unsplash.com/photos/txBz9oWJUsM -->
 
 <!-- charlie chaplin sprawled over a giant machine in modern times -->
 [image_1]:
