@@ -115,7 +115,7 @@ infrastructure, I talk to the people who will actually be using it.
 
 Once I know what to build, I write an RFC that says what will change and which systems are
 involved. When the right people have approved it, we turn it into tickets. Each ticket says
-what we want, why we want it, and roughly how we'd verify it. We keep them short on purpose,
+what we want, why we want it, and roughly how we'd verify it. I keep them short on purpose,
 so that anyone overseeing the work can check the broad strokes without getting buried in
 details.
 
