@@ -205,7 +205,8 @@ left me:
 - a lot of slop text from the agents
 
 When I don't understand something in the slop, I run [`x-repeat`] to have the agent explain
-it again in plainer words.
+it again in plainer words, with lots of ASCII diagrams and bullet points. That usually makes
+the text tractable.
 
 Reading the diff goes a lot faster when the plan was good and the subagent has already
 reviewed the code. But the subagent isn't fully independent, because it works from the same
