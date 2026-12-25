@@ -154,9 +154,12 @@ attached to the ticket, on Linear or wherever the tickets are.
 None of it is set in stone, because I still don't know everything upfront. If I miss
 something, the agent can still build the thing with what we know. But this time it's only
 one ticket, and the pull request shows me what I got wrong before it turns into a huge pile
-of code. Then I update the plan, including the checks, and have the agent start anew. It's
-kind of like Bayesian statistics. The plan is my prior, the best guess I have before
-anything gets built, and the pull request is the evidence that I update it with.
+of code. Then I update the plan, including the checks, and have the agent start anew.
+
+> [!PULL]
+>
+> It's kind of like Bayesian statistics. The plan is my prior, and every pull request,
+> staging run, and failure is new evidence to update it with.
 
 ## I reify, therefore I am
 
