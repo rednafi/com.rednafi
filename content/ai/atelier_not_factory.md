@@ -75,7 +75,7 @@ I like deciding what to make, and I care about how it's put together. That's my 
 part of this job, and I still get to do it when an agent writes the code. Calling my setup a
 factory pulverizes all that agency and intention into something mind-numbing. So I call it
 an atelier, the kind of workshop where an artist works with a few assistants and is
-responsible for everything they make. I picked up the word from Armin Ronacher's talk,
+responsible for everything they make. Armin Ronacher reaches for the same word in his talk,
 [Build the Workshop Before the Software Factory].
 
 ## Factories can work if you're an oracle
