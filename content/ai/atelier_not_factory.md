@@ -95,8 +95,10 @@ describes it well in his post on [spec-driven development]:
 
 I threw a swarm of agents at my work anyway. I got back a huge pile of code that was
 somewhat correct, but when we tried to connect one part of the system to another, it didn't
-work. We didn't have the requirements right, and fixing the code took me longer than going
-step by step would have.
+work. Fixing it took me longer than going step by step would have. When we planned the work,
+we didn't have the requirements right, and we didn't fully know how to verify it either. We
+only figured that out once we started building. A factory needs pretty much all of that
+upfront, and on my projects, I rarely have it.
 
 ## Living in ambiguity
 
@@ -149,11 +151,12 @@ don't know what would convince me that the result is right. So I take the rough 
 the ticket and refine them with everything I've learned since. The whole plan then gets
 attached to the ticket, on Linear or wherever the tickets are.
 
-None of it is set in stone. If I miss something, the agent can still build the thing with
-what we know. Then the pull request shows me what I got wrong, and I update the plan,
-including the checks, and have the agent start anew. It's kind of like Bayesian statistics.
-The plan is my prior, the best guess I have before anything gets built, and the pull request
-is the evidence that I update it with.
+None of it is set in stone, because I still don't know everything upfront. If I miss
+something, the agent can still build the thing with what we know. But this time it's only
+one ticket, and the pull request shows me what I got wrong before it turns into a huge pile
+of code. Then I update the plan, including the checks, and have the agent start anew. It's
+kind of like Bayesian statistics. The plan is my prior, the best guess I have before
+anything gets built, and the pull request is the evidence that I update it with.
 
 ## I reify, therefore I am
 
@@ -233,12 +236,12 @@ order too:
 ![Armin Ronacher's slide: Before the factory, the atelier. Everyone is trying to build software factories. Most of us, me included, have not learned to use these tools well in the workshop. I care about excellent software that aims higher, not mass-produced slop][image_5]
 
 If I built a factory, it would be the flow from my atelier at a larger scale. I'd only do it
-for a greenfield project where I already know what correct looks like. My skills know
-nothing about a project like that right now. I'd have to hone them for that one goal first,
-because every agent would repeat the mistakes that are still in them. Then one agent would
-split up the work into independent pieces, and many others would each run [`x-reify`] on one
-of them. I'd stop reading every diff, and the end-to-end verification would have to catch
-what I normally catch:
+for a greenfield project where I already know what correct looks like and how to verify it.
+My skills know nothing about a project like that right now. I'd have to hone them for that
+one goal first, because every agent would repeat the mistakes that are still in them. Then
+one agent would split up the work into independent pieces, and many others would each run
+[`x-reify`] on one of them. I'd stop reading every diff, and the end-to-end verification
+would have to catch what I normally catch:
 
 ![In the atelier, I plan, x-reify builds, and I read the diff and merge, or go back to the plan. In a factory, the work is split across many x-reify loops that run on their own, and the result is deployed and verified end to end until it's done][image_6]
 
