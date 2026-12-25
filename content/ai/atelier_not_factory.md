@@ -347,15 +347,15 @@ forth on a plan or reading more blobs of slop from the agents.
 
 <!-- the whole workflow, from a prd to production -->
 [image_2]:
-    https://blob.rednafi.com/ai/atelier-not-factory/whole-workflow-026876cfba81.svg
+    https://blob.rednafi.com/ai/atelier-not-factory/whole-workflow-d3d9c42b7bce.svg
 
 <!-- inside x-reify -->
 [image_3]:
-    https://blob.rednafi.com/ai/atelier-not-factory/inside-x-reify-882982c7ab87.svg
+    https://blob.rednafi.com/ai/atelier-not-factory/inside-x-reify-44d3e9824748.svg
 
 <!-- staging and production -->
 [image_4]:
-    https://blob.rednafi.com/ai/atelier-not-factory/staging-and-production-f342b1c3b93d.svg
+    https://blob.rednafi.com/ai/atelier-not-factory/staging-and-production-1f2a88cbb446.svg
 
 <!-- armin ronacher's slide: before the factory, the atelier -->
 [image_5]:
@@ -365,7 +365,7 @@ forth on a plan or reading more blobs of slop from the agents.
 
 <!-- a factory built out of the atelier -->
 [image_6]:
-    https://blob.rednafi.com/ai/atelier-not-factory/atelier-to-factory-3517b71efca0.svg
+    https://blob.rednafi.com/ai/atelier-not-factory/atelier-to-factory-aa2774269d1d.svg
 
 <!-- a computer can never be held accountable -->
 [image_7]:
