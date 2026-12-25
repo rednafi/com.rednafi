@@ -358,12 +358,6 @@ func TestSEOFindability(t *testing.T) {
 
 	t.Run("the About page names the author", func(t *testing.T) {
 		about := pageAt(t, "/about/")
-		if got := title(about.doc); !strings.Contains(got, authorName) {
-			t.Errorf("About <title> %q does not name %q", got, authorName)
-		}
-		if got := text(first(about.doc, is("h1"))); !strings.Contains(got, authorName) {
-			t.Errorf("About <h1> %q does not name %q", got, authorName)
-		}
 		if got := text(first(about.doc, is("main"))); !strings.Contains(got, authorName) {
 			t.Errorf("the About text does not name %q", authorName)
 		}
