@@ -242,7 +242,7 @@ article {
 /* Code, kbd, codeblock, copy button, mermaid */
 :is(pre, code) {
   font-family: var(--font-mono);
-  font-size: var(--fs-sm);
+  font-size: var(--fs-code);
   font-feature-settings: normal;
 }
 
@@ -629,7 +629,7 @@ table {
   border-spacing: 0;
   border: 1px solid var(--border);
   border-radius: var(--radius);
-  font-size: var(--fs-sm);
+  font-size: var(--fs-code);
   font-variant-numeric: tabular-nums;
 
   thead th {
@@ -723,10 +723,9 @@ hr {
 /* One quiet label style: related/discussion headings and the home and 404 lists. */
 :is(.related-posts h2, .discussion-links h2, .home-section-title) {
   color: var(--muted);
-  font-size: var(--fs-2xs);
+  font-size: var(--fs-h4);
   font-weight: var(--fw-semibold);
   line-height: var(--lh-tight);
-  letter-spacing: 0.04em;
 }
 
 :is(.related-posts, .discussion-links) {
@@ -750,7 +749,7 @@ hr {
     display: block;
     padding: var(--space-3) 0;
     color: var(--text);
-    font-size: 0.95rem;
+    font-size: var(--fs-aside);
     line-height: var(--lh-snug);
     text-decoration: none;
 
@@ -767,7 +766,7 @@ hr {
 .discussion-links p {
   margin: 0 0 var(--space-3);
   color: var(--muted);
-  font-size: var(--fs-md);
+  font-size: var(--fs-aside);
   line-height: var(--lh-snug);
 }
 
@@ -848,14 +847,13 @@ details {
 
 .toc {
   margin: var(--space-5) 0 0;
-  font-size: var(--fs-sm);
-  line-height: var(--lh-compact);
+  font-size: var(--fs-aside);
+  line-height: var(--lh-snug);
 
   /* Lighter than the default disclosure: a hairline on the page, soft fill on hover. */
   & > summary {
     min-height: 40px;
-    font-size: var(--fs-sm);
-    line-height: var(--lh-compact);
+    font-size: inherit;
     background-color: transparent;
 
     /* Touch widths: a 44px target, like the other controls. */
@@ -893,7 +891,7 @@ details {
     }
 
     li {
-      margin-bottom: var(--space-1);
+      margin-block: 6px;
 
       &::marker {
         color: var(--faint);
@@ -906,7 +904,7 @@ details {
   }
 
   a {
-    color: var(--muted);
+    color: var(--faint);
     text-decoration: none;
 
     &:hover {

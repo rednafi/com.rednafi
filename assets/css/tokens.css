@@ -23,7 +23,7 @@
   --amber-900: #985700;
   --red-900: #cb2a2f;
 
-  /* Type scale factor for UI and headings: 1 on desktop/tablet, 16.5/18 at <=640px. */
+  /* Scale factor for list titles, large UI text and line heights: 1 on desktop/tablet, 16.5/18 at <=640px. */
   --k: 1;
 
   /* Spacing — modular 0.25rem step */
@@ -42,10 +42,11 @@
   /* Typography — fixed px steps avoid rem-rounding drift against Vercel's scale. */
   --fs-2xs: 12px;
   --fs-xs: 13px;
-  --fs-sm: max(13px, calc(14px * var(--k)));
-  --lh-compact: calc(20px * var(--k));
+  --fs-sm: 14px;
+  --fs-code: 14px; /* code and tables; smaller on phones, to scroll sideways less */
+  --lh-compact: 20px;
   --lh-code: calc(22px * var(--k));
-  --fs-md: calc(16px * var(--k));
+  --fs-md: 16px; /* also the root size, so rem spacing follows it */
   --fs-lg: calc(20px * var(--k));
   --fs-list-title: calc(24px * var(--k));
   /* Headings pinned outside --k on a ~1.25 step over the 17px body; phones override below. */
@@ -55,6 +56,8 @@
   --fs-h4: 18px;
   /* Article body is pinned outside --k: 17px desktop/tablet, 16.75px on phones. */
   --fs-article: 17px;
+  /* Contents, related posts and discussion links: a step under the body at every width. */
+  --fs-aside: 15px;
   --lh-article: calc(28 / 18);
   --lh-display: 1.1;
 
@@ -149,6 +152,8 @@
   @media (width <= 640px) {
     --k: calc(16.5 / 18);
     --pre-pad: 16px; /* a few more columns of code on phones */
+    --fs-code: 13px;
+    --fs-md: 15px;
     --fs-article: 16.75px;
     --fs-h1: 32px;
     --fs-h2: 23px;

@@ -498,43 +498,42 @@ main::after {
 .site-footer {
   display: flex;
   flex-direction: column;
-  align-items: center;
-  text-align: center;
-  gap: var(--space-3);
-  padding: var(--space-10) var(--rail) var(--space-8);
+  gap: var(--space-2);
+  padding: var(--space-8) var(--rail);
   font-family: var(--font-mono);
   font-size: var(--fs-2xs);
-  letter-spacing: 0.04em;
+  letter-spacing: 0.06em;
+  line-height: var(--lh-ui);
+  text-transform: uppercase;
   color: var(--faint);
   border-inline: 1px solid var(--border);
   border-bottom: 1px solid var(--border);
   transition: border-color var(--motion);
 
+  /* Centered rows in the article column at every width; they wrap when they run out
+     of room, so a new link needs no layout change. */
+  & > * {
+    width: 100%;
+    max-width: var(--content-width);
+    margin-inline: auto;
+  }
+
   :is(ul, .footer-byline) {
     display: flex;
     flex-wrap: wrap;
     justify-content: center;
-    gap: var(--space-1) var(--space-2);
-    margin: 0;
+    gap: 0 var(--space-6);
   }
 
   ul {
     list-style: none;
+    margin: 0;
     padding: 0;
   }
 
-  li + li::before {
-    content: "·";
-    content: "·" / "";
-    margin-inline-end: var(--space-2);
-    color: var(--border-strong);
-  }
-
-  .footer-sep {
-    color: var(--border-strong);
-  }
-
   a {
+    display: inline-block;
+    padding-block: 6px;
     text-decoration: none;
     color: var(--muted);
 
@@ -553,28 +552,5 @@ main::after {
 
   @media (width < 1024px) {
     border-inline: 0;
-  }
-
-  /* Phones wrap the row; a wider gap replaces the dots so no line starts with one. */
-  @media (width <= 640px) {
-    padding: var(--space-8) var(--rail) var(--space-6);
-
-    :is(ul, .footer-byline) {
-      gap: var(--space-2) var(--space-4);
-    }
-
-    li + li::before {
-      content: none;
-    }
-
-    /* Room for four links, not five, so the seven wrap as two even rows, not 5 + 2;
-       flex items can't text-wrap: balance. */
-    ul {
-      max-width: 25em;
-    }
-
-    .footer-sep {
-      display: none;
-    }
   }
 }
