@@ -1483,9 +1483,9 @@
       "slug": "script-status-rex"
     },
     "content/ai/atelier_not_factory.md": {
-      "contentHash": "da8d1d4975bb841ae84a15a9adf003bacd0ab4e66237f95593285ff1575101ef",
+      "contentHash": "42cdccdf21ae6efb75c9acb31b90c5fce88dbc1cdb926758ebbf3ed48dd72b28",
       "atUri": "at://did:plc:fgtm2c26vfcj74rfmeggbyqj/site.standard.document/3n5je2tgw7726",
-      "lastPublished": "2026-12-25T20:23:43.743Z",
+      "lastPublished": "2026-12-25T20:31:31.779Z",
       "slug": "atelier-not-factory"
     }
   },
