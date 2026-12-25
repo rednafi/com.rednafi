@@ -1481,6 +1481,12 @@
       "atUri": "at://did:plc:fgtm2c26vfcj74rfmeggbyqj/site.standard.document/3n5essbeb5v26",
       "lastPublished": "2026-12-24T00:41:23.072Z",
       "slug": "script-status-rex"
+    },
+    "content/ai/atelier_not_factory.md": {
+      "contentHash": "450bd4acd2540c1995736d7a5d513d4efba597136346dfaaff5f992499e52e41",
+      "atUri": "at://did:plc:fgtm2c26vfcj74rfmeggbyqj/site.standard.document/3n5je2tgw7726",
+      "lastPublished": "2026-12-25T19:41:11.580Z",
+      "slug": "atelier-not-factory"
     }
   },
   "publication": {
