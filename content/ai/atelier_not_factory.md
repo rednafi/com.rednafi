@@ -84,7 +84,7 @@ So I call it an atelier, the kind of workshop where an artist works with a few a
 and is responsible for everything they make. Armin Ronacher reaches for the same word in his
 talk, [Build the Workshop Before the Software Factory].
 
-## Factories can work if you're an oracle
+## Factories can work if you have an oracle
 
 A factory does make a lot of sense when there's something to check the work against.
 Anthropic's agents could compare their C compiler with GCC, and AWS Emulator is checked
