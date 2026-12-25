@@ -58,11 +58,10 @@ loop. Building that environment is now the team's job:
 > reliable work.
 
 So it's basically [feng shui]. You arrange the room to make sure that the agents behave. I
-do a bit of it too, and for me, the room is a set of written instructions called [agent
-skills]. When an agent keeps making the same mistake, I fix the skill it was following
-instead of the code. By now, an agent can take a finished plan and turn it into a pull
-request on its own. But I'm not trying to take myself out of the loop, and a factory would
-leave very little for me to do.
+do a bit of it too, with my [agent skills]. When an agent keeps making the same mistake, I
+fix the skill it was following instead of the code. By now, an agent can take a finished
+plan and turn it into a pull request on its own. But I'm not trying to take myself out of
+the loop, and a factory would leave very little for me to do.
 
 ## But I don't want to work in a factory
 
