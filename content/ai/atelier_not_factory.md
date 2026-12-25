@@ -39,19 +39,22 @@ for me. A factory goes one step further and has them do it without me around.
 
 When I take on a large project, the requirements are usually unclear at first, and it's on
 me to clear them up. So what works for me is a workshop, or an atelier if you're feeling
-fancy. I read the PRD, talk to people, write an RFC, and break it up into tickets. My
-manager and I sort out the estimates and who else is going to work on it. Then I pick up one
-or two tickets at a time and plan each of them with an agent before it builds anything. I
-read what comes back, and I stay involved until it's running in production.
+fancy.
+
+I read the PRD, talk to people, write an RFC, and break it up into tickets. My manager and I
+sort out the estimates and who else is going to work on it. Then I pick up one or two
+tickets at a time and plan each of them with an agent before it builds anything. I read what
+comes back, and I stay involved until it's running in production.
 
 ## Apparently, my job is feng shui now
 
 When coding agents first came out, I didn't trust them at all. I'd steer them line by line,
-because otherwise they'd make a mess of my whole diff. The models have gotten much better
-since then. In OpenAI's [harness engineering] post, a single Codex run can go on for more
-than six hours, often while the team is asleep. Since nobody is there to correct the agent,
-the environment has to be convivial enough for it to verify its own work and fix it in a
-loop. Building that environment is now the team's job:
+because otherwise they'd make a mess of my whole diff.
+
+The models have gotten much better since then. In OpenAI's [harness engineering] post, a
+single Codex run can go on for more than six hours, often while the team is asleep. Since
+nobody is there to correct the agent, the environment has to be convivial enough for it to
+verify its own work and fix it in a loop. Building that environment is now the team's job:
 
 > [A] software engineering team's primary job is no longer to write code, but to design
 > environments, specify intent, and build feedback loops that allow Codex agents to do
@@ -59,9 +62,11 @@ loop. Building that environment is now the team's job:
 
 So it's basically [feng shui]. You arrange the room to make sure that the agents behave. I
 do a bit of it too, with my [agent skills]. When an agent keeps making the same mistake, I
-fix the skill it was following instead of the code. By now, an agent can take a finished
-plan and turn it into a pull request on its own. But I'm not trying to take myself out of
-the loop, and a factory would leave very little for me to do.
+fix the skill it was following instead of the code.
+
+By now, an agent can take a finished plan and turn it into a pull request on its own. But
+I'm not trying to take myself out of the loop, and a factory would leave very little for me
+to do.
 
 ## But I don't want to work in a factory
 
@@ -73,10 +78,11 @@ keep the line moving.
 
 I like deciding what to make, and I care about how it's put together. That's my favorite
 part of this job, and I still get to do it when an agent writes the code. Calling my setup a
-factory pulverizes all that agency and intention into something mind-numbing. So I call it
-an atelier, the kind of workshop where an artist works with a few assistants and is
-responsible for everything they make. Armin Ronacher reaches for the same word in his talk,
-[Build the Workshop Before the Software Factory].
+factory pulverizes all that agency and intention into something mind-numbing.
+
+So I call it an atelier, the kind of workshop where an artist works with a few assistants
+and is responsible for everything they make. Armin Ronacher reaches for the same word in his
+talk, [Build the Workshop Before the Software Factory].
 
 ## Factories can work if you're an oracle
 
@@ -95,10 +101,11 @@ describes it well in his post on [spec-driven development]:
 
 I threw a swarm of agents at my work anyway. I got back a huge pile of code that was
 somewhat correct, but when we tried to connect one part of the system to another, it didn't
-work. Fixing it took me longer than going step by step would have. When we planned the work,
-we didn't have the requirements right, and we didn't fully know how to verify it either. We
-only figured that out once we started building. A factory needs pretty much all of that
-upfront, and on my projects, I rarely have it.
+work. Fixing it took me longer than going step by step would have.
+
+When we planned the work, we didn't have the requirements right, and we didn't fully know
+how to verify it either. We only figured that out once we started building. A factory needs
+pretty much all of that upfront, and on my projects, I rarely have it.
 
 ## Living in ambiguity
 
@@ -110,7 +117,9 @@ Once I know what to build, I write an RFC that says what will change and which s
 involved. When the right people have approved it, we turn it into tickets. Each ticket says
 what we want, why we want it, and roughly how we'd verify it. We keep them short on purpose,
 so that anyone overseeing the work can check the broad strokes without getting buried in
-details. Agents help me write the RFC and the tickets with two of [my skills], [`x-rfc`] and
+details.
+
+Agents help me write the RFC and the tickets with two of [my skills], [`x-rfc`] and
 [`x-ticket`]. I have `x-` skills for planning, building, and merging too, all written as
 [standard operating procedures] in the format that AWS's Strands team published.
 
@@ -171,10 +180,12 @@ in the workflow picture, it looks like this:
 
 The main agent builds the change with [`x-impl`] and verifies it with the tests and the
 checks from the plan. I have it commit locally with [`x-commit`] before the review, so that
-the review covers one exact version of the code. Then [`x-review`] starts a subagent with a
-fresh context. It never sees the main agent's reasoning and has to make up its own mind, and
-it runs the tests and the checks again itself. The main agent fixes whatever the review says
-has to be fixed, and then [`x-pr`] pushes the change and opens a draft pull request.
+the review covers one exact version of the code.
+
+Then [`x-review`] starts a subagent with a fresh context. It never sees the main agent's
+reasoning and has to make up its own mind, and it runs the tests and the checks again
+itself. The main agent fixes whatever the review says has to be fixed, and then [`x-pr`]
+pushes the change and opens a draft pull request.
 
 > [!NOTE]
 >
@@ -194,10 +205,12 @@ left me:
 - a lot of slop text from the agents
 
 When I don't understand something in the slop, I run [`x-repeat`] to have the agent explain
-it again in plainer words. Reading the diff goes a lot faster when the plan was good and the
-subagent has already reviewed the code. But the subagent isn't fully independent, because it
-works from the same plan as the main agent. If the plan was wrong, the subagent can miss it
-too, and I only find out when I read the diff.
+it again in plainer words.
+
+Reading the diff goes a lot faster when the plan was good and the subagent has already
+reviewed the code. But the subagent isn't fully independent, because it works from the same
+plan as the main agent. If the plan was wrong, the subagent can miss it too, and I only find
+out when I read the diff.
 
 I take a lot of pride in my work, and I don't run [`x-merge`] until the change is good
 enough to put my name on. After that, I'm the one who has to answer for it, because I get
@@ -241,9 +254,10 @@ order too:
 If I built a factory, it would be the flow from my atelier at a larger scale. I'd only do it
 for a greenfield project where I already know what correct looks like and how to verify it.
 My skills know nothing about a project like that right now. I'd have to hone them for that
-one goal first, because every agent would repeat the mistakes that are still in them. Then
-one agent would split up the work into independent pieces, and many others would each run
-[`x-reify`] on one of them. I'd stop reading every diff, and the end-to-end verification
+one goal first, because every agent would repeat the mistakes that are still in them.
+
+Then one agent would split up the work into independent pieces, and many others would each
+run [`x-reify`] on one of them. I'd stop reading every diff, and the end-to-end verification
 would have to catch what I normally catch:
 
 ![In the atelier, I plan, x-reify builds, and I read the diff and merge, or go back to the plan. In a factory, the work is split across many x-reify loops that run on their own, and the result is deployed and verified end to end until it's done][image_6]
