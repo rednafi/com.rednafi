@@ -1,4 +1,8 @@
-{{- if eq .Type "alert" -}}
+{{- if and (eq .Type "alert") (eq .AlertType "pull") -}}
+<div class="pull-quote">
+  {{ .Text }}
+</div>
+{{- else if eq .Type "alert" -}}
 {{- $alertType := .AlertType -}}
 {{- if eq $alertType "gist" -}}
   {{- $alertType = "note" -}}

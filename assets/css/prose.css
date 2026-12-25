@@ -546,7 +546,7 @@ div.mermaid {
   --note-icon: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M7.86 2h8.28L22 7.86v8.28L16.14 22H7.86L2 16.14V7.86L7.86 2Z'/%3E%3Cpath d='M12 8v4'/%3E%3Cpath d='M12 16h.01'/%3E%3C/svg%3E");
 }
 
-/* Pull quote: a hairline rule and Geist italic; no box, so it reads as part of the prose. */
+/* Blockquote: a hairline rule and Geist italic; no box, so it reads as part of the prose. */
 blockquote:not(.alert) {
   margin: calc(var(--article-gap) * 1.5) 0;
   padding: 0.1em 0 0.1em var(--space-5);
@@ -576,6 +576,34 @@ blockquote:not(.alert) {
     &::before {
       content: "\2014\00a0";
     }
+  }
+}
+
+/* Pull quote (> [!PULL]): the post's own words in italics, a bit smaller than an h2,
+   between two hairlines and with a large quote mark. */
+.pull-quote {
+  margin: calc(var(--article-gap) * 1.75) 0;
+  padding: var(--space-6) 0;
+  display: flex;
+  gap: var(--space-4);
+  border-block: 1px solid var(--border);
+
+  &::before {
+    content: "\201C" / ""; /* decorative, so screen readers skip it */
+    height: 0;
+    font-size: 56px;
+    line-height: var(--lh-none);
+    color: var(--muted);
+  }
+
+  p {
+    margin: 0;
+    font-size: calc(var(--fs-h2) * 23 / 26);
+    font-style: italic;
+    font-weight: var(--fw-normal);
+    line-height: var(--lh-snug);
+    letter-spacing: -0.04em;
+    text-wrap: balance;
   }
 }
 
