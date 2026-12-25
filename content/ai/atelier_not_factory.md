@@ -213,9 +213,8 @@ plan as the main agent. If the plan was wrong, the subagent can miss it too, and
 out when I read the diff.
 
 I take a lot of pride in my work, and I don't run [`x-merge`] until the change is good
-enough to put my name on. After that, I'm the one who has to answer for it, because I get
-paid for this and the agents don't. There's a photo of an old page that [people keep passing
-around], supposedly from an internal IBM training in 1979, and it makes a similar point:
+enough to put my name on. After all, I'm the one who has to answer for it once it goes live,
+and I'm the one on-call for it.
 
 ![A page that says: A computer can never be held accountable, therefore a computer must never make a management decision][image_7]
 
@@ -336,9 +335,6 @@ forth on a plan or reading more blobs of slop from the agents.
 
 [standard operating procedures]:
     https://strandsagents.com/blog/introducing-strands-agent-sops/
-
-[people keep passing around]:
-    https://simonwillison.net/2025/Feb/3/a-computer-can-never-be-held-accountable/
 
 [reification]:
     https://en.wikipedia.org/wiki/Reification_(fallacy)
