@@ -263,9 +263,8 @@
   }
 }
 
-/* Tags, tag index, pagination, empty state. Article tag chips and the /tags/
-   index share one mono type. */
-:is(.post-tags, .tag-index) a {
+/* Article tag chips, tag index, pagination, empty state. */
+.post-tags a {
   font-family: var(--font-mono);
   font-size: var(--fs-2xs);
   font-weight: var(--fw-medium);
@@ -321,59 +320,59 @@
   }
 }
 
-/* /tags/: an archive-style index, name left and count right. */
+/* /tags/: outlined pills, name then count, that wrap the same way at every width. */
 .tag-index {
   list-style: none;
-  display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
-  column-gap: var(--space-8);
-  margin: var(--space-4) 0 0;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px var(--space-2);
+  margin: var(--space-6) 0 0;
   padding: 0;
 
+  li {
+    max-width: 100%;
+    margin: 0;
+  }
+
   a {
+    position: relative;
     display: flex;
     align-items: center;
-    justify-content: space-between;
     gap: var(--space-2);
     min-height: 40px;
-    border-bottom: 1px solid var(--border);
+    padding: 0 14px;
+    border: 1px solid var(--border);
+    border-radius: var(--radius-pill);
     color: var(--text);
+    font-size: var(--fs-md);
+    line-height: var(--lh-snug);
+    letter-spacing: -0.011em;
+    text-decoration: none;
+    transition: var(--transition-control);
 
     &:visited {
       color: var(--text);
     }
 
     &:hover {
-      color: var(--link);
+      border-color: var(--border-strong);
+      background-color: var(--surface);
     }
-  }
 
-  .tag-name {
-    min-width: 0;
-    overflow: hidden;
-    text-overflow: ellipsis;
-    white-space: nowrap;
+    /* Grows the tap area into the row gap, past 44px, without overlapping the next row. */
+    &::after {
+      content: "";
+      position: absolute;
+      inset: -5px 0;
+    }
   }
 
   .tag-count {
-    flex: none;
     color: var(--faint);
-    font-size: 0.82em;
+    font-family: var(--font-mono);
+    font-size: var(--fs-xs);
+    letter-spacing: 0;
     font-variant-numeric: tabular-nums;
-  }
-
-  /* Two columns on phones; below ~350px one, so names aren't cut to a few letters. */
-  @media (width <= 640px) {
-    grid-template-columns: repeat(auto-fill, minmax(min(100%, 160px), 1fr));
-    column-gap: var(--space-4);
-
-    a {
-      min-height: 44px;
-    }
-
-    .tag-count {
-      font-size: inherit;
-    }
   }
 }
 
