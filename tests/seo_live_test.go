@@ -25,9 +25,39 @@ func TestSEOLive(t *testing.T) {
 	if liveURL == "" {
 		t.Skip("set SEO_LIVE_URL to check the deployed site")
 	}
-	for _, problem := range checkLive(strings.TrimSuffix(liveURL, "/"), sampleLive(t)) {
+	liveURL = strings.TrimSuffix(liveURL, "/")
+	for _, problem := range checkLive(liveURL, sampleLive(t), livePause) {
 		t.Error(problem)
 	}
+
+	// Without these redirects, Google can index a second copy of each page.
+	host := strings.TrimPrefix(liveURL, "https://")
+	for _, origin := range []string{"http://" + host, "https://www." + host} {
+		for _, path := range []string{"/", "/archive/"} {
+			if err := checkRedirect(origin+path, liveURL+path); err != nil {
+				t.Error(err)
+			}
+		}
+	}
+}
+
+// livePause spaces the requests, so the check does not trip a rate limit.
+const livePause = 200 * time.Millisecond
+
+// checkRedirect returns an error unless from redirects permanently to want.
+func checkRedirect(from, want string) error {
+	resp, err := liveClient.Get(from)
+	if err != nil {
+		return fmt.Errorf("GET %s: %w", from, err)
+	}
+	defer resp.Body.Close()
+
+	location := resp.Header.Get("Location")
+	if resp.StatusCode != http.StatusMovedPermanently || location != want {
+		return fmt.Errorf("%s: status %d to %q, want 301 to %q",
+			from, resp.StatusCode, location, want)
+	}
+	return nil
 }
 
 // liveSample is what the live check fetches.
@@ -36,18 +66,13 @@ type liveSample struct {
 	aliases map[string]string // alias URL path -> its redirect in this build
 }
 
-// sampleLive picks the hubs, every section, every 25th sitemap URL and every
-// 25th alias, with the known old URLs, from this build.
+// sampleLive picks every sitemap URL and every 25th alias, with the known old
+// URLs, from this build.
 func sampleLive(t *testing.T) liveSample {
 	t.Helper()
-	sample := liveSample{pages: slices.Clone(hubPages), aliases: map[string]string{}}
-	for _, section := range siteSections(t) {
-		sample.pages = append(sample.pages, "/"+section+"/")
-	}
-	for i, entry := range sitemapURLs(t) {
-		if i%25 == 0 {
-			sample.pages = append(sample.pages, strings.TrimPrefix(entry.Loc, siteURL))
-		}
+	sample := liveSample{aliases: map[string]string{}}
+	for _, entry := range sitemapURLs(t) {
+		sample.pages = append(sample.pages, strings.TrimPrefix(entry.Loc, siteURL))
 	}
 	for i, alias := range aliasPages(t) {
 		if i%25 == 0 || alias.path == "/articles/" ||
@@ -58,13 +83,13 @@ func sampleLive(t *testing.T) liveSample {
 	return sample
 }
 
-// checkLive fetches the sample from liveURL and returns every problem: a
+// checkLive fetches the sample from liveURL, with a pause before each page, and returns every problem: a
 // redirect or error status on a real page, a noindex header or meta, a
 // robots.txt rule that blocks a page, a broken alias, or a body that is not
 // this build's. The last means a stale CDN copy or a failed deploy: GitHub
 // Pages caches for max-age=600 and its CDN ignores the cache-busting query,
 // so CI retries for longer than that.
-func checkLive(liveURL string, sample liveSample) []string {
+func checkLive(liveURL string, sample liveSample, pause time.Duration) []string {
 	var problems []string
 	report := func(format string, args ...any) {
 		problems = append(problems, fmt.Sprintf(format, args...))
@@ -86,6 +111,7 @@ func checkLive(liveURL string, sample liveSample) []string {
 	}
 
 	for _, path := range sample.pages {
+		time.Sleep(pause)
 		resp, err := fetchLive(liveURL + path)
 		if err != nil {
 			report("%v", err)
@@ -197,7 +223,7 @@ func TestSEOLiveCheck(t *testing.T) {
 	}
 
 	t.Run("passes on this build", func(t *testing.T) {
-		if problems := checkLive(serve(t, files.ServeHTTP), sample); len(problems) > 0 {
+		if problems := checkLive(serve(t, files.ServeHTTP), sample, 0); len(problems) > 0 {
 			t.Errorf("problems on this build: %s", brief(problems))
 		}
 	})
@@ -241,7 +267,7 @@ func TestSEOLiveCheck(t *testing.T) {
 					files.ServeHTTP(w, r)
 				}
 			})
-			problems := checkLive(url, sample)
+			problems := checkLive(url, sample, 0)
 			found := slices.ContainsFunc(problems, func(problem string) bool {
 				return strings.Contains(problem, tc.want)
 			})
@@ -250,4 +276,11 @@ func TestSEOLiveCheck(t *testing.T) {
 			}
 		})
 	}
+
+	t.Run("fails on a second copy without a redirect", func(t *testing.T) {
+		url := serve(t, files.ServeHTTP)
+		if err := checkRedirect(url+"/archive/", siteURL+"/archive/"); err == nil {
+			t.Error("a page served with status 200 passed as a redirect")
+		}
+	})
 }

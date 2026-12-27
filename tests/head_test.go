@@ -55,14 +55,18 @@ func TestHead(t *testing.T) {
 				t.Errorf("%s: twitter:image is %q, want the og:image %q",
 					page.path, got, image)
 			}
-			// Only the generated covers have a known size; a wrong size distorts
-			// the card, so any other image claims none.
-			width, errW := strconv.Atoi(meta(page.doc, "og:image:width"))
-			height, errH := strconv.Atoi(meta(page.doc, "og:image:height"))
-			sized := errW == nil && errH == nil && width > 0 && height > 0
-			if cover := coverImage.MatchString(image); sized != cover {
-				t.Errorf("%s: og:image %s claims a %dx%d size %t, want %t",
-					page.path, image, width, height, sized, cover)
+			// Width and height must come as a positive pair when present, and
+			// the site cover always declares its 4080x2142 size.
+			wRaw, hRaw := meta(page.doc, "og:image:width"), meta(page.doc, "og:image:height")
+			if wRaw != "" || hRaw != "" {
+				width, errW := strconv.Atoi(wRaw)
+				height, errH := strconv.Atoi(hRaw)
+				if errW != nil || errH != nil || width <= 0 || height <= 0 {
+					t.Errorf("%s: og:image %s has invalid size %q x %q",
+						page.path, image, wRaw, hRaw)
+				}
+			} else if coverImage.MatchString(image) {
+				t.Errorf("%s: cover og:image %s lacks width and height", page.path, image)
 			}
 		}
 	})

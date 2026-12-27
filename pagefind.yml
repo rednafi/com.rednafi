@@ -8,6 +8,5 @@ glob: "{ai,python,go,zephyr,misc,javascript,typescript,system,shards,about,blogr
 exclude_selectors:
   - ".breadcrumbs"
   - ".post-meta"
-  - ".post-tags"
   - ".toc"
   - ".related-posts"

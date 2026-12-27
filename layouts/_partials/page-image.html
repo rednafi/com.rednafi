@@ -1,0 +1,28 @@
+{{- /* The image that represents a page to search engines and social cards: "url" and
+       "alt", plus "width" and "height" when known. Google asks for a relevant image and
+       not a logo, so the site cover, a 4080x2142 logo card, is the last choice:
+       https://developers.google.com/search/docs/appearance/google-images */ -}}
+{{- $isPost := and .IsPage (or (in site.MainSections .Section) (eq site.Params.notesSection .Section)) -}}
+{{- $image := dict "url" (index site.Params.images 0) "alt" site.Title "width" 4080 "height" 2142 -}}
+{{- if .Params.images -}}
+  {{- $image = dict "url" (index .Params.images 0) "alt" .Title -}}
+{{- else if .Params.profilePage -}}
+  {{- $image = dict "url" site.Params.schema.image "alt" site.Params.author -}}
+{{- else if $isPost -}}
+  {{- /* The first image with a size, from Markdown or raw HTML. Social cards reject SVG,
+         and Google advises against an extreme ratio; 3:1 is this site's limit. */ -}}
+  {{- range findRE `<img\s[^>]*src="https://blob\.rednafi\.com/[^"]+\.(?:png|jpe?g|gif|webp)"[^>]*>` .Content -}}
+    {{- $attrs := dict "alt" "" "width" 0 "height" 0 -}}
+    {{- $tag := . -}}
+    {{- range slice `\s(src|alt)="([^"]*)"` `\s(width|height)="(\d+)"` -}}
+      {{- range findRESubmatch . $tag }}{{ $attrs = merge $attrs (dict (index . 1) (index . 2)) }}{{ end -}}
+    {{- end -}}
+    {{- $width := int $attrs.width -}}
+    {{- $height := int $attrs.height -}}
+    {{- if and $width $height (le $width (mul 3 $height)) (le $height (mul 3 $width)) -}}
+      {{- $image = dict "url" $attrs.src "alt" (htmlUnescape $attrs.alt) "width" $width "height" $height -}}
+      {{- break -}}
+    {{- end -}}
+  {{- end -}}
+{{- end -}}
+{{- return $image -}}

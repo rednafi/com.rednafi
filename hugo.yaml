@@ -4,6 +4,9 @@ title: Redowan's Reflections
 pluralizeListTitles: false
 
 enableRobotsTXT: true
+# Bare YYYY-MM-DD dates are midnight UTC, so a post pushed just after midnight in Berlin
+# would be treated as future and silently dropped without this.
+buildFuture: true
 
 # Local and CI builds must use the same Hugo; update-deps bumps both.
 module:
@@ -78,9 +81,10 @@ params:
       - "https://bsky.app/profile/rednafi.com"
       - "https://fosstodon.org/@rednafi"
       - "https://x.com/rednafi"
+    # Google may show these as the site name; never list a person here.
     websiteAlternateName:
       - "rednafi"
-      - "Redowan Delowar"
+      - "rednafi.com"
   description: >-
     Software engineering blog by Redowan Delowar covering platform engineering, backend
     systems, distributed systems, reliability, databases, Go, Python, TypeScript, and

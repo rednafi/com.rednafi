@@ -4,7 +4,8 @@ Go tests over the built `public/`: static checks of every page and feed, and Pla
 tests of the browser behaviour. The tests of each tool in `scripts/` live next to it, since
 Go keeps a `main` package's tests in its own directory.
 
-- `seo_test.go`: indexing, findability, titles, structured data and redirects.
+- `seo_test.go`: indexing, the head, reachability, rendering, findability, titles,
+  structured data and redirects.
 - `seo_live_test.go`: the deployed site; runs only with `SEO_LIVE_URL` set.
 - `links_test.go`: internal links, fragments, new tabs and http subresources.
 - `head_test.go`: the `<head>` of every page: meta, social card and discovery.

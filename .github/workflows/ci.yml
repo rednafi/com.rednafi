@@ -223,16 +223,18 @@ jobs:
         uses: actions/deploy-pages@v5
 
       # What the host serves: status codes, X-Robots-Tag and robots meta on the
-      # live hubs and a sample of posts, and that it serves this build. The CDN
-      # caches for max-age=600 and ignores query strings, so the attempts span
-      # 750s: a stale copy cannot outlast them, and it never passes, since the
-      # check compares each body with public/.
+      # live sitemap URLs, the redirects from http and www, and that it serves
+      # this build. The CDN caches for max-age=600 and ignores query strings, so
+      # the attempts span 750s: a stale copy cannot outlast them, and it never
+      # passes, since the check compares each body with public/.
       - name: Live SEO check
         env:
           SEO_LIVE_URL: https://rednafi.com
         run: |
           for attempt in 1 2 3 4 5 6; do
-            go test -count=1 ./tests -run '^TestSEOLive$' && exit 0
+            go test -v -count=1 ./tests -run '^TestSEOLive$' | tee /tmp/seo-live.log
+            # A skipped or renamed test exits 0, so look for the pass itself.
+            grep -q '^--- PASS: TestSEOLive ' /tmp/seo-live.log && exit 0
             [ "$attempt" -lt 6 ] && sleep 150
           done
           exit 1

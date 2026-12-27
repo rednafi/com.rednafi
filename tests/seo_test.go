@@ -236,23 +236,113 @@ func TestSEOIndexing(t *testing.T) {
 	})
 }
 
-// renderedRobots returns the content of every robots meta in the live DOM,
-// after the page's scripts ran; crawler names match by prefix.
-const renderedRobots = `crawlers => [...document.querySelectorAll("meta[name]")]
-	.filter(m => crawlers.some(c => m.name.toLowerCase().startsWith(c)))
-	.map(m => m.content)`
+// TestSEOHead checks what ends or overrides the head for a crawler. Google
+// ignores every tag after the first element that does not belong in <head>.
+func TestSEOHead(t *testing.T) {
+	valid := []string{"title", "meta", "link", "script", "style", "base", "template"}
+	isCanonical := func(node *html.Node) bool {
+		return is("link")(node) && slices.Contains(relTokens(node), "canonical")
+	}
+	noSnippet := func(node *html.Node) bool { return hasAttr(node, "data-nosnippet") }
 
-// TestSEORenderedRobots reads the robots metas once scripts ran, since Google
-// renders pages and obeys a noindex that JavaScript adds.
-func TestSEORenderedRobots(t *testing.T) {
-	paths := append(slices.Clone(hubPages), "/go/", "/go/rate-limiting-via-nginx/")
+	for _, page := range builtPages(t) {
+		head := first(page.doc, is("head"))
+		for node := range head.ChildNodes() {
+			if node.Type == html.ElementNode && !slices.Contains(valid, node.Data) {
+				t.Errorf("%s: <%s> ends the head for Google", page.path, node.Data)
+			}
+		}
+		if all, inHead := findAll(page.doc, isCanonical), findAll(head, isCanonical); len(all) != 1 || len(inHead) != 1 {
+			t.Errorf("%s: %d canonicals, %d inside <head>, want 1 and 1",
+				page.path, len(all), len(inHead))
+		}
+		if len(robotsMetas(head)) != 1 {
+			t.Errorf("%s: want one robots meta inside <head>", page.path)
+		}
+		if first(page.doc, noSnippet) != nil {
+			t.Errorf("%s: data-nosnippet keeps text out of search results", page.path)
+		}
+	}
+}
+
+// TestSEOReachability follows links from the home page as a crawler does. Every
+// page must be reachable, and no internal link may tell a crawler to skip it.
+func TestSEOReachability(t *testing.T) {
+	pages, byPath := builtPages(t), map[string]*builtPage{}
+	for _, page := range pages {
+		byPath[page.path] = page
+	}
+
+	seen, queue := map[string]bool{"/": true}, []string{"/"}
+	for len(queue) > 0 {
+		from := queue[0]
+		queue = queue[1:]
+		for _, link := range findAll(byPath[from].doc, is("a")) {
+			file, _, internal := resolve(from, attr(link, "href"))
+			if !internal || insideAny(link, "template") {
+				continue
+			}
+			unfollowed := func(rel string) bool {
+				return slices.Contains([]string{"nofollow", "ugc", "sponsored"}, rel)
+			}
+			if slices.ContainsFunc(relTokens(link), unfollowed) {
+				t.Errorf("%s: internal link %s has rel %q",
+					from, attr(link, "href"), attr(link, "rel"))
+				continue
+			}
+			if to := urlPath(file); byPath[to] != nil && !seen[to] {
+				seen[to] = true
+				queue = append(queue, to)
+			}
+		}
+	}
+
+	for _, page := range pages {
+		if !seen[page.path] && !slices.Contains(notInSitemap, page.path) {
+			t.Errorf("%s: no crawlable link path from the home page", page.path)
+		}
+	}
+}
+
+// relTokens returns the lowercase rel values of a link.
+func relTokens(node *html.Node) []string {
+	return strings.Fields(strings.ToLower(attr(node, "rel")))
+}
+
+// renderedPage returns what Google indexes after the page's scripts ran: the
+// path, the canonicals, the robots metas (crawler names match by prefix) and
+// whether <main> has text.
+const renderedPage = `crawlers => [
+	location.pathname,
+	[...document.querySelectorAll('link[rel~="canonical" i]')].map(l => l.href).join(" "),
+	[...document.querySelectorAll("meta[name]")]
+		.filter(m => crawlers.some(c => m.name.toLowerCase().startsWith(c)))
+		.map(m => m.content).join(" | "),
+	document.querySelector("main")?.textContent.trim() ? "content" : "empty",
+]`
+
+// TestSEORenderedPage reads each kind of page once scripts ran, since Google
+// renders pages and obeys a noindex, canonical or redirect from JavaScript.
+func TestSEORenderedPage(t *testing.T) {
+	paths := append(slices.Clone(hubPages), "/page/2/", "/tags/go/")
+	for _, section := range siteSections(t) {
+		sectionPath := "/" + section + "/"
+		paths = append(paths, sectionPath)
+		firstPost := slices.IndexFunc(builtPages(t), func(page *builtPage) bool {
+			return isPost(page) && strings.HasPrefix(page.path, sectionPath)
+		})
+		if firstPost < 0 {
+			t.Fatalf("%s has no post", sectionPath)
+		}
+		paths = append(paths, builtPages(t)[firstPost].path)
+	}
+
 	for _, path := range paths {
 		t.Run(path, func(t *testing.T) {
 			t.Parallel()
-			page := open(t, path, view{})
-			got := evalJSON[[]string](t, page, renderedRobots, crawlerNames)
-			if want := []string{indexRobots}; !slices.Equal(got, want) {
-				t.Errorf("after scripts ran, robots metas are %q, want %q", got, want)
+			got := evalJSON[[]string](t, open(t, path, view{}), renderedPage, crawlerNames)
+			if want := []string{path, siteURL + path, indexRobots, "content"}; !slices.Equal(got, want) {
+				t.Errorf("after scripts ran, the page is %q, want %q", got, want)
 			}
 		})
 	}
@@ -310,14 +400,10 @@ func TestSEOFindability(t *testing.T) {
 		}
 	})
 
-	t.Run("the home page names the brand and the author", func(t *testing.T) {
+	t.Run("the home page title is the brand alone", func(t *testing.T) {
 		home := pageAt(t, "/")
-		pageTitle := title(home.doc)
-		if !strings.HasPrefix(pageTitle, brandName) {
-			t.Errorf("home <title> %q does not start with %q", pageTitle, brandName)
-		}
-		if !strings.Contains(pageTitle, authorName) {
-			t.Errorf("home <title> %q does not name %q", pageTitle, authorName)
+		if got := title(home.doc); got != brandName {
+			t.Errorf("home <title> is %q, want %q", got, brandName)
 		}
 		if got := meta(home.doc, "og:site_name"); got != brandName {
 			t.Errorf("home og:site_name is %q, want %q", got, brandName)
@@ -335,10 +421,14 @@ func TestSEOFindability(t *testing.T) {
 		if website.Name != brandName {
 			t.Errorf("WebSite.name is %q, want %q", website.Name, brandName)
 		}
-		for _, name := range []string{authorName, handle} {
+		for _, name := range []string{handle, "rednafi.com"} {
 			if !slices.Contains(website.AlternateName, name) {
 				t.Errorf("WebSite.alternateName %q lacks %q", website.AlternateName, name)
 			}
+		}
+		if slices.Contains(website.AlternateName, authorName) {
+			t.Errorf("WebSite.alternateName %q must not list the author %q as a site name",
+				website.AlternateName, authorName)
 		}
 
 		person, found := findLD(nodes, "Person")
@@ -358,6 +448,9 @@ func TestSEOFindability(t *testing.T) {
 
 	t.Run("the About page names the author", func(t *testing.T) {
 		about := pageAt(t, "/about/")
+		if got := title(about.doc); got != "About" {
+			t.Errorf("/about/ <title> is %q, want %q", got, "About")
+		}
 		if got := text(first(about.doc, is("main"))); !strings.Contains(got, authorName) {
 			t.Errorf("the About text does not name %q", authorName)
 		}
@@ -553,6 +646,7 @@ func TestSEOStructuredData(t *testing.T) {
 	})
 
 	t.Run("posts are complete BlogPostings", func(t *testing.T) {
+		siteCover := meta(pageAt(t, "/").doc, "og:image")
 		for _, page := range pages {
 			if !isPost(page) {
 				continue
@@ -562,9 +656,23 @@ func TestSEOStructuredData(t *testing.T) {
 				t.Errorf("%s: no BlogPosting", page.path)
 				continue
 			}
-			if post.Headline == "" || post.Author.Name == "" || post.Image == nil {
-				t.Errorf("%s: BlogPosting lacks a headline, author or image: %+v",
+			if post.Headline == "" || post.Author.Name == "" {
+				t.Errorf("%s: BlogPosting lacks a headline or author: %+v",
 					page.path, post)
+			}
+			// Posts without their own image omit BlogPosting.image rather than
+			// naming the site logo cover.
+			switch imgs := post.Image.(type) {
+			case string:
+				if imgs == siteCover {
+					t.Errorf("%s: BlogPosting.image uses the site logo cover: %s", page.path, imgs)
+				}
+			case []any:
+				for _, img := range imgs {
+					if s, ok := img.(string); ok && s == siteCover {
+						t.Errorf("%s: BlogPosting.image uses the site logo cover: %s", page.path, s)
+					}
+				}
 			}
 			if got, want := string(post.MainEntityOfPage), siteURL+page.path; got != want {
 				t.Errorf("%s: BlogPosting.mainEntityOfPage is %q, want %q",
