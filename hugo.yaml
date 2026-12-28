@@ -11,7 +11,7 @@ buildFuture: true
 # Local and CI builds must use the same Hugo; update-deps bumps both.
 module:
   hugoVersion:
-    min: "0.172.4"
+    min: "0.173.2"
 
 # No :git: a bulk edit would stamp every page as modified that day.
 frontmatter:

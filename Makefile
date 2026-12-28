@@ -9,7 +9,7 @@ BREW_PACKAGES := go hugo node oxipng
 
 PAGEFIND_VERSION ?= 1.6.0
 PRETTIER_VERSION ?= 3.10.3
-WRANGLER_VERSION ?= 4.176.2
+WRANGLER_VERSION ?= 4.177.0
 
 # screenshots render only in this image (linux/amd64, as on CI); keep it on the
 # Playwright version that go.sum pins for playwright-go
